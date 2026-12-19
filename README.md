@@ -1,6 +1,6 @@
 # NBA Legacy Lab
 
-NBA Legacy Lab is an R Shiny app for comparing players across eras, exploring the TallData Efficiency Score, and finding standout seasons that went without All-Star recognition.
+NBA Legacy Lab is an R Shiny app for comparing players across eras, exploring the TallData Player Value Index, and finding standout seasons that went without All-Star recognition.
 
 **Analysis status** — This retrospective analysis uses full-season totals and recorded NBA All-Star game appearances. Selected players who missed the game can appear in the candidate list.
 
@@ -39,9 +39,49 @@ The Shiny app and model export share [R/seasons.R](R/seasons.R). Run `Rscript te
 - We combine NBA team stints before calculating rates. For traded players, team shares use full-season team totals weighted by games played for each team. Players who crossed conferences appear under Multiple.
 - The All-Star file contains game appearances. We reconcile historical ID differences, including the shared Johnson ID. Years without NBA game records (1946–49, 1998, 2010 and 2011) remain visible as Unknown and are excluded from modeling. A year with records can still have incomplete coverage.
 
-## PER-inspired leaderboard
+## TallData Player Value Index (TPVI)
 
-The default leaderboard and top 20 chart compare production per minute. The full list allows repeat seasons. **Best season per player** keeps the highest qualifying season for each player after filtering. The original TallData Efficiency Score remains available and still drives the model.
+TPVI is the default leaderboard, chart and career rating. It combines six within-season percentiles into a 0–100 score. A score of 80 means a weighted average of 80 across components. It does not imply an 80th percentile overall rank. **Best season per player** is an optional display filter applied after scoring.
+
+Scores start in 1951–52. Eligibility requires 20 games, 10 minutes per game, valid true shooting and positive team shooting tempo. The comparison pool is fixed before dashboard filters. Each component uses average ranks for ties, scaled from 0 to 100. Weights are provisional.
+
+| Component | Initial | Current | Input and rationale |
+|---|---:|---:|---|
+| Scoring | 25% | 15% | Points per minute adjusted for team shooting tempo. Limits rewards for extra opportunities. |
+| Efficiency | 20% | 22⅔% | True shooting percentage captures points per shooting opportunity. |
+| Playmaking | 15% | 17% | Assists per tempo-adjusted minute credit shot creation. |
+| Possession | 15% | 17% | Rebounds per tempo-adjusted minute. From 1977–78, blend 75% rebound percentile with 25% ball security percentile where available. |
+| Responsibility | 15% | 17% | Minutes per game approximate rotation workload without directly reusing scoring. Coaching decisions still affect this measure. |
+| Availability | 10% | 11⅓% | Games played relative to peers in the same season, including shortened schedules. |
+
+Tempo uses team shooting opportunities per player-minute as described below. Ball security ranks lower turnovers per involvement higher. Involvements approximate FGA + 0.44 × FTA + assists + turnovers. Earlier possession scores use rebounding alone, so comparisons across the change in coverage need care.
+
+### Validation and limitations
+
+We tested the initial weights and then reduced scoring to 15%, distributing the balance proportionally. This improved agreement with both regular-season WAR and total RAPTOR across both periods while retaining the same MVP result. The evaluation is exploratory. Both periods informed the choice, so neither is an untouched test set.
+
+| Variant | MVP in top five out of 57 | All-Star appearances among top 24 | WAR correlation 1976–99 | WAR correlation 2000–11 |
+|---|---:|---:|---:|---:|
+| Provisional TPVI | 40 | 63.7% | .819 | .798 |
+| Initial weights | 40 | 64.2% | .780 | .756 |
+| Team production share instead of minutes per game | 40 | 61.5% | .810 | .782 |
+| Remove responsibility and rescale | 41 | 55.9% | .763 | .750 |
+| Internal PER-inspired benchmark | 45 | 63.4% | .681 | .634 |
+
+- **External comparison.** We matched 10,471 of 10,810 overlapping seasons by unique exact name and season, converting end years to start years. Spearman correlations with total RAPTOR were .755 and .743 versus .652 and .604 for the benchmark. FiveThirtyEight is an external source but shares box-score inputs. WAR also rewards minutes. Neither measure establishes causal impact. All-Star comparisons exclude unknown years and measure appearances.
+- **Overlap.** Scoring correlates .62 with the original team production share percentile and .51 with minutes per game. Role and availability correlate .47. Playmaking and possession correlate −.64. Removing scoring entirely raised pooled WAR correlation from .811 to .837. We retain scoring as a distinct basketball contribution pending independent testing.
+- **Position.** Using the first listed position, centers averaged 49.4, forwards 50.1 and guards 50.2. Their respective shares reaching the overall top decile were 12.6%, 10.3% and 8.7%. Nine seasons lacked position. Similar means do not establish parity at the top.
+- **Defense.** A separate trial assigned 5% each to steal and block rates per minute, retaining 90% TPVI. Defensive RAPTOR correlation rose from .247 to .318 in 1977–99 and .160 to .227 in 2000–11. These events miss positioning and deterrence. The trial stays outside the main score until coverage and broader defensive evidence improve.
+- **Next test.** Freeze these weights before testing 2012–13 onward with new seasons and lineup-based impact data. Compare position and era gaps again. Player identities and top-20 diversity are diagnostic only.
+
+Reproduce with the [FiveThirtyEight historical RAPTOR file](https://github.com/fivethirtyeight/data/tree/master/nba-raptor) and the bundled NBA data. The app does not download external data.
+
+```sh
+curl -fL https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-raptor/historical_RAPTOR_by_player.csv -o /tmp/raptor.csv
+Rscript scripts/validate_tpvi.R /tmp/raptor.csv
+```
+
+## Internal PER-inspired benchmark
 
 This custom rating borrows the 15-point league average from PER and uses a simplified Game Score formula. It is not official PER.
 
@@ -51,7 +91,7 @@ This custom rating borrows the 15-point league average from PER and uses a simpl
 
 ## TallData Efficiency Score
 
-The project now includes a branded custom metric: **TallData Efficiency Score**.
+The legacy All-Star classifier and similarity features still use this earlier score. TPVI is calculated separately.
 
 The score is season-normalized so players are compared against their own league environment instead of only raw totals. It blends:
 
@@ -190,7 +230,7 @@ The app and export scripts produce shareable visual assets for the core story.
 
 ### Top 20 Efficiency Seasons
 
-![Top 20 PER-inspired seasons](outputs/charts/top_20_efficiency_seasons.png)
+![Top 20 TPVI seasons](outputs/charts/top_20_efficiency_seasons.png)
 
 ### Efficiency By Era
 
@@ -222,8 +262,8 @@ The main app experience is **NBA Legacy Lab** in `app/app.R`. It lets users:
 
 - Filter historical player seasons by year, conference, games played, and minutes per game
 - Rank player seasons by simple efficiency, scoring, true shooting, assist-to-turnover ratio, and team point share
-- Rank and compare seasons using TallData Efficiency Score
-- Compare TallData Efficiency Score against All-Star and Hall of Fame outcomes
+- Rank and compare seasons using TPVI
+- Compare TPVI against All-Star and Hall of Fame outcomes
 - Explore five shareable visual stories: top efficiency seasons, efficiency by era, player clusters, team production share, and similar player map
 - Review All-Star predictor results, confusion matrices, and top prediction misses
 - Find high-probability non-selections in the "Who should have been an All-Star?" view

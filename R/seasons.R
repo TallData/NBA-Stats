@@ -161,7 +161,7 @@ build_seasons <- function(data_dir) {
     ) %>%
     ungroup() %>%
     filter(!is.na(year), !is.na(GP), GP > 0)
-  rate_seasons(player_seasons)
+  add_tpvi(rate_seasons(player_seasons))
 }
 
 model_features <- c(
@@ -187,4 +187,43 @@ rank_seasons <- function(data, metric, best_only = FALSE) {
     filter(is.finite(.data[[metric]])) %>%
     arrange(desc(.data[[metric]]), desc(minutes), playerID, year)
   if (best_only) distinct(ranked, playerID, .keep_all = TRUE) else ranked
+}
+
+initial_weights <- c(scoring = .25, efficiency = .20, playmaking = .15,
+                  possession = .15, responsibility = .15, availability = .10)
+
+# Preserve relative weights among the five other components.
+tpvi_weights <- initial_weights * .85 / .75
+tpvi_weights["scoring"] <- .15
+
+# Average ranks give tied players identical credit.
+percentile <- function(x) {
+  n <- sum(is.finite(x))
+  if (n < 2) return(ifelse(is.finite(x), 50, NA_real_))
+  100 * (rank(replace(x, !is.finite(x), NA), na.last = "keep") - 1) / (n - 1)
+}
+
+add_tpvi <- function(data) {
+  eligible <- data %>%
+    filter(GP >= 20, minutes_per_game >= 10, is.finite(true_shooting),
+           is.finite(shot_tempo), shot_tempo > 0) %>%
+    group_by(year) %>%
+    mutate(
+      exposure = minutes * shot_tempo,
+      scoring = percentile(points / exposure),
+      efficiency = percentile(true_shooting),
+      playmaking = percentile(assists / exposure),
+      boards = percentile(rebounds / exposure),
+      security = percentile(-safe_divide(turnovers,
+        fgAttempted + .44 * ftAttempted + assists + turnovers)),
+      possession = if_else(year >= 1977 & is.finite(security),
+                           .75 * boards + .25 * security, boards),
+      # Rotation workload avoids explicitly rewarding scoring a second time.
+      responsibility = percentile(minutes_per_game),
+      availability = percentile(GP)
+    ) %>%
+    ungroup()
+  eligible$tpvi <- as.vector(as.matrix(eligible[names(tpvi_weights)]) %*% tpvi_weights)
+  left_join(data, select(eligible, playerID, year, all_of(names(tpvi_weights)), tpvi),
+            by = c("playerID", "year"))
 }

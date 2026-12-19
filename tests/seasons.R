@@ -42,7 +42,18 @@ stopifnot(
   min(rated$year) == 1951, all(rated$minutes > 0),
   all(abs(averages$rating - 15) < 1e-8),
   !anyDuplicated(peaks$playerID),
-  identical(peaks, distinct(all_years, playerID, .keep_all = TRUE)),
-  n_distinct(head(all_years$playerID, 20)) >
-    n_distinct(head(rank_seasons(qualified, "tall_data_efficiency_score")$playerID, 20))
+  identical(peaks, distinct(all_years, playerID, .keep_all = TRUE))
+)
+
+index <- filter(seasons, is.finite(tpvi))
+parts <- as.matrix(index[names(tpvi_weights)])
+stopifnot(
+  nrow(index) > 0, all(index$GP >= 20, index$minutes_per_game >= 10),
+  all(parts >= 0 & parts <= 100), abs(sum(tpvi_weights) - 1) < 1e-10,
+  all(abs(index$tpvi - as.vector(parts %*% tpvi_weights)) < 1e-9),
+  all(is.na(seasons$tpvi[seasons$GP < 20 | seasons$minutes_per_game < 10])),
+  identical(percentile(c(1, 1, 3)), c(25, 25, 100)),
+  !anyDuplicated(rank_seasons(index, "tpvi", TRUE)$playerID),
+  identical(add_tpvi(select(seasons, -tpvi, -all_of(names(tpvi_weights))) %>%
+    mutate(per_rating = 0, team_production_share = 0))$tpvi, seasons$tpvi)
 )

@@ -5,35 +5,35 @@ library(ggplot2)
 source("../R/seasons.R", local = TRUE)
 
 plot_top_efficiency_seasons <- function(data, best_only = FALSE) {
-  top_seasons <- rank_seasons(data, "per_rating", best_only) %>%
+  top_seasons <- rank_seasons(data, "tpvi", best_only) %>%
     head(20) %>%
     mutate(season_label = sprintf("%s   %d–%02d", player_name, year, (year + 1) %% 100))
 
-  ggplot(top_seasons, aes(x = reorder(season_label, per_rating), y = per_rating)) +
+  ggplot(top_seasons, aes(x = reorder(season_label, tpvi), y = tpvi)) +
     geom_col(width = 0.72, fill = "#175878") +
-    geom_hline(yintercept = 15, colour = "#ED983B", linetype = "dashed") +
-    geom_text(aes(label = sprintf("%.1f", per_rating)), hjust = -0.2, size = 3.5) +
+    geom_hline(yintercept = 50, colour = "#ED983B", linetype = "dashed") +
+    geom_text(aes(label = sprintf("%.1f", tpvi)), hjust = -0.2, size = 3.5) +
     scale_y_continuous(expand = expansion(mult = c(0, 0.12))) +
     coord_flip() +
     labs(
-      x = NULL, y = "TallData rating",
-      title = if (best_only) "Peak seasons by player" else "Top efficiency seasons",
-      subtitle = "PER-inspired rating  •  Dashed line marks the league average of 15"
+      x = NULL, y = "TPVI",
+      title = if (best_only) "Peak seasons by player" else "Top TPVI seasons",
+      subtitle = "TallData Player Value Index  •  Reference line at 50"
     ) +
     theme_minimal(base_size = 13)
 }
 
 plot_efficiency_by_era <- function(data) {
   ggplot(
-    data %>% filter(!is.na(tall_data_efficiency_score), !is.na(era)),
-    aes(x = era, y = tall_data_efficiency_score)
+    data %>% filter(!is.na(tpvi), !is.na(era)),
+    aes(x = era, y = tpvi)
   ) +
     geom_boxplot(fill = "#d8e7f3", color = "#264653", outlier.alpha = 0.15) +
     stat_summary(fun = median, geom = "point", color = "#d1495b", size = 2.5) +
     labs(
       x = "Era",
-      y = "TallData Efficiency Score",
-      title = "Efficiency by Era"
+      y = "TPVI",
+      title = "TPVI by Era"
     ) +
     theme_minimal(base_size = 13)
 }
@@ -61,15 +61,15 @@ plot_all_star_clusters <- function(data) {
 
 plot_team_production_share <- function(data) {
   ggplot(
-    data %>% filter(!is.na(team_production_share), !is.na(tall_data_efficiency_score)),
-    aes(x = team_production_share, y = tall_data_efficiency_score, color = all_star)
+    data %>% filter(!is.na(team_production_share), !is.na(tpvi)),
+    aes(x = team_production_share, y = tpvi, color = all_star)
   ) +
     geom_point(alpha = 0.58, size = 2) +
     geom_smooth(method = "lm", se = FALSE, color = "#222222", linewidth = 0.7) +
     scale_x_continuous(labels = scales::percent_format(accuracy = 1)) +
     labs(
       x = "Share of team production",
-      y = "TallData Efficiency Score",
+      y = "TPVI",
       color = "Selection",
       title = "Team Production Share vs Player Value"
     ) +
@@ -190,7 +190,7 @@ ui <- fluidPage(
     "Explore historical NBA player value, compare eras, and predict All-Star-level production."
   ),
   tags$p(
-    "Core question: can the data identify valuable players before the league officially recognizes them?"
+    "TallData Player Value Index (TPVI) compares each season with its peers. Defensive coverage is limited."
   ),
   sidebarLayout(
     sidebarPanel(
@@ -214,8 +214,7 @@ ui <- fluidPage(
         "metric",
         "Leaderboard metric",
         choices = c(
-          "PER-inspired rating" = "per_rating",
-          "TallData Efficiency Score" = "tall_data_efficiency_score",
+          "TallData Player Value Index" = "tpvi",
           "Simple efficiency" = "simple_efficiency",
           "Points per game" = "points_per_game",
           "Points per 48" = "points_per_48",
@@ -223,7 +222,7 @@ ui <- fluidPage(
           "Assist / turnover" = "assist_turnover",
           "Team point share" = "team_point_share"
         ),
-        selected = "per_rating"
+        selected = "tpvi"
       ),
       checkboxInput("best_only", "Best season per player", FALSE),
       selectInput("player", "Highlight player", choices = NULL),
@@ -234,25 +233,25 @@ ui <- fluidPage(
         tabPanel(
           "Leaderboard",
           h3("Top value seasons"),
-          tags$p("The PER-inspired rating measures production per minute with a team tempo adjustment. The league average is 15 each season. Ratings start in 1951–52 and differ from official PER."),
+          tags$p("TPVI combines six season percentiles on a 0–100 scale. Provisional weights. Minimum 20 games and 10 minutes per game from 1951–52. See Player Detail for the breakdown."),
           tableOutput("leaderboard")
         ),
         tabPanel(
           "Value Map",
-          h3("Scoring vs. TallData Efficiency Score"),
+          h3("Scoring vs. TPVI"),
           plotOutput("efficiency_plot", height = 520)
         ),
         tabPanel(
           "Recognition Gap",
-          h3("TallData score by recognition outcome"),
+          h3("TPVI by recognition outcome"),
           plotOutput("all_star_plot", height = 360),
           plotOutput("hall_of_fame_plot", height = 360)
         ),
         tabPanel(
           "Visual Stories",
-          h3("Top 20 efficiency seasons"),
+          h3("Top 20 TPVI seasons"),
           plotOutput("top_efficiency_seasons_plot", height = 620),
-          h3("Efficiency by era"),
+          h3("TPVI by era"),
           plotOutput("efficiency_by_era_plot", height = 420),
           h3("All-Star vs non-All-Star player clusters"),
           plotOutput("all_star_clusters_plot", height = 520),
@@ -280,6 +279,9 @@ ui <- fluidPage(
           "Player Detail",
           h3(textOutput("player_heading")),
           tableOutput("player_summary"),
+          h4("TPVI by season"),
+          tags$p("Each component is a percentile among qualifying players. Role measures minutes per game. Possession uses rebounding and adds ball security from 1977–78. These measures do not capture all defense."),
+          tableOutput("tpvi_detail"),
           plotOutput("player_trend", height = 420)
         )
       ),
@@ -324,7 +326,7 @@ server <- function(input, output, session) {
       transmute(
         Season = year,
         Player = player_name,
-        `PER-inspired` = round(per_rating, 1),
+        `TPVI` = round(tpvi, 1),
         Team = tmID,
         Conference = conference,
         `All-Star` = all_star,
@@ -334,7 +336,6 @@ server <- function(input, output, session) {
         PPG = round(points_per_game, 1),
         RPG = round(rebounds_per_game, 1),
         APG = round(assists_per_game, 1),
-        `TallData Score` = round(tall_data_efficiency_score, 1),
         Efficiency = round(simple_efficiency, 2),
         `True Shooting` = round(true_shooting, 3),
         `Team Point Share` = round(team_point_share, 3)
@@ -344,11 +345,11 @@ server <- function(input, output, session) {
 
   output$efficiency_plot <- renderPlot({
     data <- filtered_data() %>%
-      filter(!is.na(points_per_game), !is.na(tall_data_efficiency_score))
+      filter(!is.na(points_per_game), !is.na(tpvi))
 
     req(nrow(data) > 0)
 
-    ggplot(data, aes(x = points_per_game, y = tall_data_efficiency_score, color = all_star)) +
+    ggplot(data, aes(x = points_per_game, y = tpvi, color = all_star)) +
       geom_point(alpha = 0.65, size = 2) +
       geom_point(
         data = data %>% filter(player_name == input$player),
@@ -360,24 +361,24 @@ server <- function(input, output, session) {
       ) +
       labs(
         x = "Points per game",
-        y = "TallData Efficiency Score",
+        y = "TPVI",
         color = "Selection",
-        caption = "TallData Efficiency Score blends season-normalized scoring, assists, rebounds, minutes, shooting efficiency, ball security, shot volume, and team production share."
+        caption = "TPVI reflects scoring, efficiency, playmaking, possession, role and availability."
       ) +
       theme_minimal(base_size = 13)
   })
 
   output$all_star_plot <- renderPlot({
     data <- filtered_data() %>%
-      filter(!is.na(tall_data_efficiency_score))
+      filter(!is.na(tpvi))
 
     req(nrow(data) > 0)
 
-    ggplot(data, aes(x = all_star, y = tall_data_efficiency_score, fill = all_star)) +
+    ggplot(data, aes(x = all_star, y = tpvi, fill = all_star)) +
       geom_boxplot(alpha = 0.75, outlier.alpha = 0.25) +
       labs(
         x = NULL,
-        y = "TallData Efficiency Score",
+        y = "TPVI",
         fill = "Selection"
       ) +
       theme_minimal(base_size = 13) +
@@ -386,15 +387,15 @@ server <- function(input, output, session) {
 
   output$hall_of_fame_plot <- renderPlot({
     data <- filtered_data() %>%
-      filter(!is.na(tall_data_efficiency_score))
+      filter(!is.na(tpvi))
 
     req(nrow(data) > 0)
 
-    ggplot(data, aes(x = hall_of_fame, y = tall_data_efficiency_score, fill = hall_of_fame)) +
+    ggplot(data, aes(x = hall_of_fame, y = tpvi, fill = hall_of_fame)) +
       geom_boxplot(alpha = 0.75, outlier.alpha = 0.25) +
       labs(
         x = NULL,
-        y = "TallData Efficiency Score",
+        y = "TPVI",
         fill = "Hall of Fame"
       ) +
       theme_minimal(base_size = 13) +
@@ -404,7 +405,7 @@ server <- function(input, output, session) {
   output$top_efficiency_seasons_plot <- renderPlot({
     data <- filtered_data()
     req(nrow(data) > 0)
-    validate(need(any(is.finite(data$per_rating)), "Ratings require recorded minutes from 1951–52 onward."))
+    validate(need(any(is.finite(data$tpvi)), "TPVI requires 20 games and 10 minutes per game from 1951–52 onward."))
     plot_top_efficiency_seasons(data, isTRUE(input$best_only))
   })
 
@@ -478,7 +479,7 @@ server <- function(input, output, session) {
         PPG = round(points_per_game, 1),
         RPG = round(rebounds_per_game, 1),
         APG = round(assists_per_game, 1),
-        `TallData Score` = round(tall_data_efficiency_score, 1),
+        `Legacy model score` = round(tall_data_efficiency_score, 1),
         `Logistic All-Star Probability` = round(logistic_probability, 3),
         `Random Forest Probability` = ifelse(
           is.na(random_forest_probability),
@@ -508,7 +509,7 @@ server <- function(input, output, session) {
         Actual = all_star,
         Miss = miss_type,
         PPG = round(points_per_game, 1),
-        `TallData Score` = round(tall_data_efficiency_score, 1),
+        `Legacy model score` = round(tall_data_efficiency_score, 1),
         `Logistic Probability` = round(logistic_probability, 3)
       ) %>%
       head(20)
@@ -535,25 +536,35 @@ server <- function(input, output, session) {
         `Career GP` = sum(GP, na.rm = TRUE),
         `Career Points` = sum(points, na.rm = TRUE),
         `Best PPG` = round(max(points_per_game, na.rm = TRUE), 1),
-        `Best TallData Score` = round(max(tall_data_efficiency_score, na.rm = TRUE), 1),
+        `Best TPVI` = if (any(is.finite(tpvi))) round(max(tpvi, na.rm = TRUE), 1) else NA_real_,
         `Best Efficiency` = round(max(simple_efficiency, na.rm = TRUE), 2),
         `All-Star Seasons` = sum(all_star == "All-Star", na.rm = TRUE),
         `Hall of Fame` = ifelse(any(hall_of_fame == "Hall of Fame"), "Hall of Fame", "Not Hall of Fame")
       )
   }, bordered = TRUE, spacing = "s")
 
+  output$tpvi_detail <- renderTable({
+    rows <- filter(selected_player_data(), is.finite(tpvi))
+    validate(need(nrow(rows), "No qualifying TPVI seasons."))
+    fields <- names(tpvi_weights)
+    labels <- sprintf("%s %.1f%%", c("Scoring", "Efficiency", "Playmaking",
+      "Possession", "Role", "Availability"), 100 * tpvi_weights)
+    cbind(data.frame(Season = rows$year, TPVI = round(rows$tpvi, 1)),
+          setNames(round(rows[fields], 1), labels))
+  }, digits = 1, striped = TRUE)
+
   output$player_trend <- renderPlot({
     data <- selected_player_data() %>%
-      filter(!is.na(tall_data_efficiency_score))
+      filter(!is.na(tpvi))
 
     req(nrow(data) > 0)
 
-    ggplot(data, aes(x = year, y = tall_data_efficiency_score)) +
+    ggplot(data, aes(x = year, y = tpvi)) +
       geom_line(color = "#1f77b4", linewidth = 1) +
       geom_point(aes(size = points_per_game, fill = all_star), shape = 21, color = "#111111") +
       labs(
         x = "Season",
-        y = "TallData Efficiency Score",
+        y = "TPVI",
         size = "PPG",
         fill = "Selection"
       ) +
