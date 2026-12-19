@@ -328,7 +328,7 @@ Generated model outputs are written to `outputs/`.
 
 ## Roadmap
 
-**First research priority — [TallData Defensive Index](outputs/defense/README.md).** Validate eight defensive measures on independent lineup data before replacing any TPVI component. The four-season prototype remains separate from the dashboard.
+**First research priority — [TallData Defensive Index](outputs/defense/README.md).** Validate eight defensive measures on independent lineup data before replacing any TPVI component. The four-season beta runs independently and is also available in the dashboard. Classic rankings exclude TDI.
 
 The first release should let a reader pick a season, compare a player with that year's All-Stars, and trace the result to a verified roster and score calculation.
 
