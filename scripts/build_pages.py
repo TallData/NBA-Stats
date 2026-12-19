@@ -7,7 +7,7 @@ from pathlib import Path
 
 dest = Path(sys.argv[1])
 dest.mkdir(exist_ok=True)
-for source in [Path('app/www/lab.css'), *Path('web').glob('*')]:
+for source in [Path('app/www/lab.css'), Path('app/www/methods.html'), *Path('web').glob('*')]:
     shutil.copy(source, dest)
 
 def load(name, fields):

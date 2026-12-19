@@ -1,0 +1,66 @@
+<article class="guide">
+<div class="eyebrow">TallData / Model notes</div>
+<h2>What does a great season look like?</h2>
+<p>Magic Johnson led the Lakers to a title in 1986–87. Kobe Bryant scored 35.4 points per game in 2005–06. How much of either story can a regular-season box score tell us?</p>
+<p><strong>TPVI 2.0 Classic measures how a player combined production, efficiency and workload relative to that season’s peers.</strong> It describes a season already played. It cannot tell us how many wins a player caused, how he would perform in another era or how his career will unfold. Playoffs, championships and awards carry no weight.</p>
+<h3>1. Build the comparison group</h3>
+<p>Combine team stints before computing rates. Require 20 games, 10 minutes per game, a defined true shooting percentage and positive team shooting tempo. These thresholds screen out short appearances but can exclude injured stars. A 20-game season still carries more uncertainty than an 82-game season. Classic applies no statistical shrinkage for small samples.</p>
+<p>Each qualifying player counts once within a season. A percentile equals 100 × (rank − 1) ÷ (player count − 1), ranked from low to high with ties averaged. A 90 means the player ranks above roughly nine in ten peers. Filtering the leaderboard leaves this group fixed.</p>
+<h3>2. Adjust for opportunity</h3>
+<p>A fast team gives players more chances to accumulate points, assists and rebounds. We estimate shooting tempo as team field goal attempts plus 0.44 times free throw attempts, divided by summed player minutes. For traded players we weight team tempos by minutes played.</p>
+<p>Divide a player’s points, assists or rebounds by minutes played × shooting tempo. This approximates opportunity. The 0.44 factor estimates how often free throws consume a shooting opportunity. It assumes similar foul patterns across eras. Offensive rebounds, turnovers and lineup changes make this an imperfect substitute for measured possessions.</p>
+<h3>3. Give exceptional scoring room to stand out</h3>
+<div class="panelbox"><strong>Scoring = ½ × percentile + ½ × (50 + 20 × z)</strong>
+<p>For the adjusted scoring rate, z is the distance from the qualifying season mean in sample standard deviations. A zero spread gives z = 0. The percentile preserves order while the second term measures the size of the gap. The 50/50 blend and 20-point scale are design choices tested against alternatives.</p>
+<p>In 2005–06 Bryant led the group at about 3.97 standard deviations above average. His scoring component reached 114.74 using unrounded inputs. At a 15% weight that supplied 17.21 points toward his 82.67 Classic score. We leave exceptional values uncapped. The final score is an index, not a percentile or a probability.</p></div>
+<h3>4. Combine six signals</h3>
+<p>Multiply each component by its weight and add. Except for scoring, the inputs are percentiles or weighted averages of percentiles.</p>
+<p><b>Scoring · 15%</b> rewards volume per adjusted minute. Efficiency and playing time already capture some of a scorer’s value, so additional volume has a limited weight.</p>
+<p><b>Efficiency · 22⅔%</b> rewards converting shooting opportunities into points. True shooting equals points ÷ [2 × (field goal attempts + 0.44 × free throw attempts)]. Low-volume finishers can excel here even if teammates create most of their shots.</p>
+<p><b>Playmaking · 17%</b> rewards assists per adjusted minute. Recorded assists miss passes before the assist, shooting gravity and chances that teammates miss.</p>
+<p><b>Possession · 17%</b> combines 75% adjusted rebounding and 25% ball security. Security ranks lower turnover rates higher. The denominator is field goal attempts + 0.44 × free throw attempts + assists + turnovers. Before 1977–78 or when security is unavailable, rebounding takes the full weight. That changes the role advantage across eras.</p>
+<p><b>Responsibility · 17%</b> uses minutes per game as a proxy for rotation workload. Coaching choices and roster depth matter. Minutes cannot measure the difficulty of a player’s assignments.</p>
+<p><b>Availability · 11⅓%</b> rewards games played relative to peers, which accommodates shortened seasons. Games and minutes overlap, so durability affects the score through two related measures.</p>
+<h3>5. Read two peaks side by side</h3>
+<p>These are the highest Classic seasons for each player. The league rank compares everyone that year. The peak rank compares one best season per player across NBA history.</p>
+<table class="table"><thead><tr><th>Signal</th><th>Magic Johnson<br>1986–87</th><th>Kobe Bryant<br>2002–03</th></tr></thead>
+<tbody>
+<tr><td>Scoring</td><td>91.21</td><td>104.74</td></tr>
+<tr><td>Efficiency</td><td>92.91</td><td>79.82</td></tr>
+<tr><td>Playmaking</td><td>99.61</td><td>84.04</td></tr>
+<tr><td>Possession</td><td>55.22</td><td>53.54</td></tr>
+<tr><td>Responsibility</td><td>90.16</td><td>99.10</td></tr>
+<tr><td>Availability</td><td>72.64</td><td>93.07</td></tr>
+<tr><td><b>Classic</b></td><td><b>84.62</b></td><td><b>84.59</b></td></tr>
+<tr><td>League rank</td><td>2</td><td>3</td></tr>
+<tr><td>Peak rank</td><td>39</td><td>40</td></tr>
+</tbody></table>
+<p>Johnson’s playmaking nearly reaches the percentile ceiling. Even a large assist lead earns little extra credit there. Bryant’s 2002–03 season beat his higher-scoring 2005–06 season through stronger efficiency, playmaking, possession, workload and availability scores. Ranks use full precision.</p>
+<p><strong>How sensitive are those ranks?</strong> Rebounding alone accounts for 12.75% of Classic when security is available. We moved every player’s rebounding percentile halfway toward 50 and recalculated every peak. Johnson moved to 28th and Bryant to 25th. This experiment shows that the ordering depends on rebounding. It does not establish that a smaller weight is more accurate. Published scores remain unchanged.</p>
+<h3>How much offense ran through Magic?</h3>
+<p>In 1986–87 Johnson scored 1,909 points and recorded 977 assists. Counting two points per assist gives 3,863 points scored or assisted. Teammates made 156 threes, so even if he assisted every one, the upper bound is 4,019. That is <b>40.0–41.6% of the Lakers’ 9,656 full-season points</b>. This counts made baskets and his own free throws. It misses screens, passes before assists and free throws he helped teammates earn.</p>
+<p>He played 73.6% of available court minutes. If the Lakers scored at the same rate with and without him, his share while playing would be <b>54.4–56.6%</b>. That assumption may overstate his share if Los Angeles scored faster with him. We lack exact on-court totals here. Standard usage estimates the share of plays a player finishes through shots, free throws or turnovers. It excludes assists, so his estimated 26.4% usage answers a different question. His true shooting was 60.2%.</p>
+<p>Johnson was at the 51st percentile in adjusted rebounding and 3.29 standard deviations above the mean in adjusted assists. Moving rebounds toward average barely changes his own score. It narrows the advantage of players who collected many more rebounds. Meanwhile his 99.61 playmaking percentile leaves only 0.39 points of headroom before weighting.</p>
+<p>What if exceptional playmaking received the same 50/50 treatment as scoring? We tested each change across all players, recalculating each player’s best season every time. Lower rank numbers indicate higher placement.</p>
+<table class="table"><thead><tr><th>Peak rank test</th><th>Johnson</th><th>Bryant</th></tr></thead><tbody>
+<tr><td>Classic</td><td>39</td><td>40</td></tr>
+<tr><td>Half rebound effect</td><td>28</td><td>25</td></tr>
+<tr><td>Hybrid assists</td><td>24</td><td>42</td></tr>
+<tr><td>Both changes</td><td>18</td><td>31</td></tr>
+</tbody></table>
+<p>With hybrid assists alone, Johnson’s peak shifts to 1988–89. Bryant moves down two places. These examples motivate a broader test against independent impact measures. Adding points scored or assisted as another component would count some scoring and playmaking twice.</p>
+<h3>6. Test the model against other evidence</h3>
+<p>We started with 25% scoring. Reducing it to 15% improved agreement with regular-season WAR in two time periods in the earlier percentile model. We preserved the other five weights in proportion. These weights reflect judgment and testing. They are not estimated causal effects.</p>
+<p>We compared Classic with an alternative that matches the spread of the scoring signals. Mean within-season Spearman correlations measure how similarly the models order players. Higher values indicate closer agreement.</p>
+<table class="table"><thead><tr><th>Benchmark</th><th>Classic</th><th>Alternative</th></tr></thead><tbody>
+<tr><td>RAPTOR WAR</td><td>0.821</td><td>0.815</td></tr>
+<tr><td>Box Plus/Minus</td><td>0.807</td><td>0.804</td></tr>
+<tr><td>Win Shares</td><td>0.879</td><td>0.871</td></tr></tbody></table>
+<p>The differences are small. These metrics share box-score inputs, and we used the comparisons to choose a model. Agreement alone cannot prove predictive accuracy or fairness. Before changing weights, we require held-out results and comparisons by role, era and data coverage.</p>
+<h3>7. Interpret careers and missing defense</h3>
+<p>Total adds rated season scores and rewards longevity. Average gives equal weight to each rated season and requires five. Peak selects the highest score. Prime averages the best five consecutive rated seasons. A missing season breaks the window. Totals are index points, not wins above replacement.</p>
+<p>Classic excludes steals and blocks across all eras. The separate TDI Beta covers 2017–18 through 2020–21. Missing tracking data never becomes a zero. TPVI Complete remains experimental until independent defensive validation is available.</p>
+<h3>Research roadmap · Career comparisons</h3>
+<p>Which earlier players looked similar at the same age? We plan to compare component profiles, career trends and playing time, then test whether height, weight and measured wingspan improve the matches. Each comparison would stop at the same career stage and disclose missing measurements. A match describes a past resemblance. A forecast would need testing on unseen careers.</p>
+<p><a href="https://github.com/TallData/NBA-Stats/blob/master/R/seasons.R">Calculation code</a> · <a href="https://github.com/TallData/NBA-Stats/tree/master/outputs/tpvi2">Benchmark tables</a> · <a href="https://github.com/TallData/NBA-Stats/blob/master/scripts/peak_sensitivity.R">Peak sensitivity test</a></p>
+</article>
