@@ -1,0 +1,159 @@
+safe_divide <- function(numerator, denominator) {
+  ifelse(is.na(denominator) | denominator == 0, NA_real_, numerator / denominator)
+}
+
+season_z <- function(value) {
+  value_sd <- sd(value, na.rm = TRUE)
+
+  if (is.na(value_sd) || value_sd == 0) {
+    return(rep(0, length(value)))
+  }
+
+  (value - mean(value, na.rm = TRUE)) / value_sd
+}
+
+
+build_seasons <- function(data_dir) {
+  players <- read.csv(file.path(data_dir, "basketball_players.csv"))
+  player_key <- read.csv(file.path(data_dir, "basketball_master.csv"))
+  teams <- read.csv(file.path(data_dir, "basketball_teams.csv"))
+  all_stars <- read.csv(file.path(data_dir, "basketball_player_allstar.csv"))
+  hall_of_fame <- read.csv(file.path(data_dir, "basketball_hof.csv"))
+
+  # The game log and player table use different IDs for some players.
+  # Magic and Marques even share an ID in the 1979 game log.
+  aliases <- c(
+    anderke02="anderke01", antonca01="anthoca01", beattze01="beatyze01",
+    eddleth01="eddledi01", floyder01="floydsl01", ginobma01="ginobem01",
+    hazzawa01="abdulma01", johnske01="johnske02", johnsla01="johnsla02",
+    johnsne02="johnsne01", jonesed01="jonesed02", leverla01="leverfa01",
+    lewisra01="lewisra02", maravpe02="maravpe01", "o'neaje01"="onealje01",
+    "o'neash01"="onealsh01", oneaje01="onealje01", oneash01="onealsh01",
+    oneash11="onealsh01", paxsoji01="paxsoji02", rutlaje01="rulanje01",
+    szczewa01="szczewa02", thomsda01="thompda01", walkean01="walkean02",
+    willike01="willike02"
+  )
+  all_star_flags <- all_stars %>%
+    filter(league_id == "NBA", games_played > 0) %>%
+    transmute(
+      playerID = case_when(
+        last_name == "Johnson" & first_name == "Magic" ~ "johnsma02",
+        last_name == "Johnson" & first_name == "Marques" ~ "johnsma01",
+        TRUE ~ coalesce(aliases[player_id], player_id)
+      ),
+      year = season_id,
+      all_star = "All-Star"
+    ) %>%
+    distinct()
+
+  hall_of_fame_flags <- hall_of_fame %>%
+    filter(category == "Player", !is.na(hofID), hofID != "") %>%
+    transmute(playerID = hofID, hall_of_fame = "Hall of Fame") %>%
+    distinct(playerID, .keep_all = TRUE)
+
+  player_seasons <- players %>%
+    filter(lgID == "NBA", GP > 0) %>%
+    left_join(
+      player_key %>%
+        transmute(
+          playerID = bioID,
+          player_name = trimws(paste(useFirst, lastName)),
+          position = pos
+        ),
+      by = "playerID"
+    ) %>%
+    left_join(
+      teams %>%
+        filter(lgID == "NBA") %>%
+        transmute(
+          year,
+          tmID,
+          conference = confID,
+          team_points = o_pts,
+          team_fga = o_fga,
+          team_assists = o_asts
+        ),
+      by = c("year", "tmID")
+    ) %>%
+    group_by(playerID, year) %>%
+    summarise(
+      player_name = first(player_name),
+      position = first(position),
+      tmID = paste(unique(tmID), collapse = "/"),
+      conference = if (n_distinct(conference) == 1) first(conference) else "Multiple",
+      # Estimate a blended full-season team denominator for traded players.
+      across(c(team_points, team_fga, team_assists), ~ weighted.mean(.x, GP)),
+      across(c(GP, minutes, points, rebounds, assists, steals, blocks, turnovers,
+               fgAttempted, fgMade, ftAttempted, ftMade), sum),
+      .groups = "drop"
+    ) %>%
+    left_join(all_star_flags, by = c("playerID", "year")) %>%
+    left_join(hall_of_fame_flags, by = "playerID") %>%
+    mutate(
+      player_name = ifelse(player_name == "" | is.na(player_name), playerID, player_name),
+      era = paste0(floor(year / 10) * 10, "s"),
+      all_star = case_when(
+        !year %in% all_star_flags$year ~ "Unknown",
+        is.na(all_star) ~ "Not All-Star",
+        TRUE ~ all_star
+      ),
+      hall_of_fame = ifelse(is.na(hall_of_fame), "Not Hall of Fame", hall_of_fame),
+      minutes_per_game = safe_divide(minutes, GP),
+      points_per_game = safe_divide(points, GP),
+      rebounds_per_game = safe_divide(rebounds, GP),
+      assists_per_game = safe_divide(assists, GP),
+      steals_per_game = safe_divide(steals, GP),
+      blocks_per_game = safe_divide(blocks, GP),
+      turnovers_per_game = safe_divide(turnovers, GP),
+      field_goal_attempts_per_game = safe_divide(fgAttempted, GP),
+      points_per_48 = safe_divide(points, minutes) * 48,
+      true_shooting = safe_divide(points, 2 * (fgAttempted + 0.44 * ftAttempted)),
+      assist_turnover = safe_divide(assists, turnovers),
+      team_point_share = safe_divide(points, team_points),
+      team_assist_share = safe_divide(assists, team_assists),
+      team_shot_share = safe_divide(fgAttempted, team_fga),
+      team_production_share = rowMeans(
+        cbind(team_point_share, team_assist_share, team_shot_share),
+        na.rm = TRUE
+      ),
+      simple_efficiency = safe_divide(
+        points + rebounds + assists + steals + blocks - (fgAttempted - fgMade) -
+          (ftAttempted - ftMade) - turnovers,
+        GP
+      )
+    ) %>%
+    group_by(year) %>%
+    mutate(
+      tall_data_efficiency_score = 50 + 10 * (
+        0.30 * season_z(points_per_game) +
+          0.18 * season_z(assists_per_game) +
+          0.18 * season_z(rebounds_per_game) +
+          0.12 * season_z(minutes_per_game) +
+          0.15 * season_z(team_production_share) +
+          0.12 * season_z(true_shooting) -
+          0.14 * season_z(turnovers_per_game) -
+          0.10 * season_z(field_goal_attempts_per_game)
+      )
+    ) %>%
+    ungroup() %>%
+    filter(!is.na(year), !is.na(GP), GP > 0)
+  player_seasons
+}
+
+model_features <- c(
+  "tall_data_efficiency_score",
+  "points_per_game",
+  "rebounds_per_game",
+  "assists_per_game",
+  "turnovers_per_game",
+  "field_goal_attempts_per_game",
+  "minutes_per_game",
+  "team_production_share",
+  "true_shooting"
+)
+
+model_rows <- function(player_seasons) {
+  player_seasons %>%
+    filter(all_star != "Unknown", if_all(all_of(model_features), is.finite)) %>%
+    mutate(all_star_flag = all_star == "All-Star")
+}
