@@ -1,56 +1,48 @@
 <!doctype html>
-<html>
-  <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="chrome=1">
-    <title>Nba-stats by DataWizKid</title>
-    <link rel="stylesheet" href="stylesheets/styles.css">
-    <link rel="stylesheet" href="stylesheets/github-dark.css">
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js"></script>
-    <script src="javascripts/main.js"></script>
-    <!--[if lt IE 9]>
-      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
-    <![endif]-->
-    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
-
-  </head>
-  <body>
-
-      <header>
-        <h1>Nba-stats</h1>
-        <p>NBA History Stats </p>
-      </header>
-
-      <div id="banner">
-        <span id="logo"></span>
-
-        <a href="https://github.com/DataWizKid/NBA-Stats" class="button fork"><strong>View On GitHub</strong></a>
-        <div class="downloads">
-          <span>Downloads:</span>
-          <ul>
-            <li><a href="https://github.com/DataWizKid/NBA-Stats/zipball/master" class="button">ZIP</a></li>
-            <li><a href="https://github.com/DataWizKid/NBA-Stats/tarball/master" class="button">TAR</a></li>
-          </ul>
-        </div>
-      </div><!-- end banner -->
-
-    <div class="wrapper">
-      <nav>
-        <ul></ul>
-      </nav>
-      <section>
-        <h3>
-<a id="welcome-to-github-pages" class="anchor" href="#welcome-to-github-pages" aria-hidden="true"><span class="octicon octicon-link"></span></a>Welcome to GitHub Pages.</h3>
-
-<p>This is my page holding the NBA stats data for my analysis into NBA trends. Data is easily findable online.
-<a href="https://github.com/DataWizKid" class="user-mention">@DataWizKid</a></p>
-      </section>
-      <footer>
-        <p>Project maintained by <a href="https://github.com/DataWizKid">DataWizKid</a></p>
-        <p><small>Hosted on GitHub Pages &mdash; Theme by <a href="https://twitter.com/michigangraham">mattgraham</a></small></p>
-      </footer>
-    </div>
-    <!--[if !IE]><script>fixScale(document);</script><![endif]-->
-    
-  </body>
-</html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NBA Legacy Lab · TallData</title>
+<meta name="description" content="Compare 19,057 NBA player seasons, career peaks and five-year primes with TallData's era-adjusted TPVI Classic.">
+<link rel="stylesheet" href="lab.css">
+<style>
+*{box-sizing:border-box}
+body{margin:auto}
+nav{display:flex;gap:6px;margin:14px 0;flex-wrap:wrap}
+nav a,button{padding:10px 17px;text-align:center;font-weight:650;text-decoration:none;border-radius:7px;color:#37515a}
+nav a:hover{background:#dfeae7}
+nav a[aria-current],button{background:#106354;color:white}
+button,select,input{border:1px solid #ccdcd8;border-radius:7px;font:inherit;padding:9px;max-width:100%}
+button,select{cursor:pointer}
+label{font-weight:600;font-size:14px}
+input,select{display:block;background:white;color:#122c35;font-weight:400;width:100%;margin-top:5px}
+.filters label{flex:1;min-width:140px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:12px;border-bottom:1px solid #e4ebe9}
+th{background:#f2f6f5;font-size:12px;text-transform:uppercase}
+td:last-child,th:last-child{text-align:right;font-weight:bold}
+td:last-child{color:#076353}
+.card h3{margin-top:7px}
+a{color:#076353}
+footer{margin:20px 0;font-size:14px}
+@media(max-width:700px){
+nav{display:grid;grid-template-columns:repeat(3,1fr)}
+nav a{font-size:13px;padding:12px 1px}
+th,td{padding:9px 3px;font-size:13px}
+.card{display:grid;grid-template-columns:1fr auto;align-items:center}
+.card strong{grid-column:2;grid-row:1/3}
+.card h3{font-size:16px;margin:0}
+.podium{gap:6px}
+.filters label{min-width:110px}
+.filters label:has(#left),.filters label:has(#right){flex-basis:100%}
+th,td,.card{overflow-wrap:anywhere}
+input,select{font-size:16px}
+}
+</style>
+<body class="container-fluid">
+<header class="mast"><div class="brand"><span>TD</span> TallData</div><h1>NBA Legacy Lab</h1><p>Regular season / 1951–52 to 2025–26</p></header>
+<nav><a href="#classic">Classic</a><a href="#careers">Careers</a><a href="#defense">TDI Beta</a><a href="#players">Player lab</a><a href="#analysis">Analysis</a><a href="#methods">Methods</a></nav>
+<main class="tab-content">Loading ratings…</main>
+<footer>Built by TallData · <a href="https://github.com/TallData/NBA-Stats">Source, data and full R Shiny app</a></footer>
+<script src="dashboard.js"></script>
+</body></html>
