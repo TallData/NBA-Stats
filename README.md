@@ -317,6 +317,8 @@ Generated model outputs are written to `outputs/`.
 
 ## Roadmap
 
+**First research priority — [TallData Defensive Index](outputs/defense/README.md).** Validate eight defensive measures on independent lineup data before replacing any TPVI component. The four-season prototype remains separate from the dashboard.
+
 The first release should let a reader pick a season, compare a player with that year's All-Stars, and trace the result to a verified roster and score calculation.
 
 1. **Validate the historical rankings** (#13, #14). Separate leagues, combine team stints before computing rates, and verify player IDs and season conventions against rosters. Of 18,295 NBA player-seasons with games played, 1,827 have multiple rows. Require one row per player and season. Mark missing or inapplicable honors as unknown and exclude them from rankings of non-selections. Test the 2010 Miami LeBron James case and the canceled 1998–99 game.
