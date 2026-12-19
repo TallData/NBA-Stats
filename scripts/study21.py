@@ -5,8 +5,9 @@ import sys, zipfile
 import numpy as np
 import pandas as pd
 
-base, archive, modern = sys.argv[1:]
-out = Path("outputs/tpvi21")
+blend = sys.argv[-1] == "--blend"
+base, archive, modern = sys.argv[1:-1] if blend else sys.argv[1:]
+out = Path("outputs/tpvi21b" if blend else "outputs/tpvi21")
 out.mkdir(exist_ok=True)
 def save(frame,name):
     frame.to_csv(out/(name+".csv"),index=False,float_format="%.7f")
@@ -80,6 +81,15 @@ for flags in product([0,1],repeat=4):
     if c:
         delta+=.16*creation-.075*d.scoring-.085*play
     d[name]=d.tpvi+delta+b*reb+u*security
+if blend:
+    models=["Classic","ACRT"]
+    for a,b in product([25,37.5,50],[25,50,75]):
+        name=f"A{a}R{b}"
+        models.append(name)
+        # CT includes creation and turnover corrections. The dedicated
+        # passing weight after adding creation is 8.5%.
+        d[name]=d.CT+.085*(a/50)*(passing-d.playmaking)+(b/100)*reb
+        assert np.allclose(d[name],d.CT+(a/50)*(d.ACT-d.CT)+(b/100)*(d.ACRT-d.ACT))
 metrics=["bpm","obpm","vorp","ws"]
 d=d.sort_values(["playerID","year"]).reset_index(drop=True)
 save(d[["playerID","player_name","year","role"]+models],"seasons")
@@ -108,12 +118,23 @@ for label,s,marks in [
     ("matched",d[(d.year>=1973)&(d.minutes>=1500)].dropna(subset=metrics),metrics),
     ("onoff",d[d.minutes>=1500].dropna(subset=["onoff"]),["onoff"])]:
     p=peaks(s,models+marks)
+    if blend:
+        ref=pd.read_csv("outputs/tpvi21/"+label+"_peaks.csv")
+        for model in ["Classic","ACRT"]:
+            cols=["playerID","rank","start"]
+            assert p.loc[p.model==model,cols].values.tolist()==ref.loc[ref.model==model,cols].values.tolist()
+        x=s[["playerID","year","role"]+models+marks].copy()
+        for metric in models+marks:
+            x[metric+"_pct"]=100*x.groupby("year")[metric].rank(pct=True)
+        fields=[m+"_pct" for m in models+marks]
+        save(x.groupby("role")[models+fields].mean().reset_index(),label+"_positions")
+        save(x.groupby([x.year//10*10,"role"])[fields].mean().reset_index(),label+"_decades")
     save(p,label+"_peaks")
     save(p[p["rank"]<=20],label+"_top20")
     f=p[p.playerID.isin(focus)].pivot(index="player_name",columns="model",values="rank")
     save(f.reset_index(),label+"_focus")
     print(label,len(s),s.year.min(),s.year.max(),len(p[p.model=="Classic"]))
-    print(f[["Classic","A","C","R","T","ACRT"]+marks].to_string())
+    print(f[models+marks].to_string())
     wide=p.pivot(index="playerID",columns="model",values="score")
     assert not wide.isna().any().any()
     if label=="history":
@@ -126,14 +147,24 @@ for label,s,marks in [
             results.append([label,mark,m,len(wide),wide[m].corr(wide[mark],method="spearman"),
                             len(top & set(wide[m].nlargest(20).index)),annual.mean()])
         from scipy.stats import rankdata
-        data=wide[["Classic","ACRT",mark]].to_numpy()
+        cols=models if blend else ["Classic","ACRT"]
+        data=wide[cols+[mark]].to_numpy()
         boot=[]
         for _ in range(10):
             z=rankdata(data[rng.integers(0,len(data),size=(100,len(data)))],axis=1)
             z=(z-z.mean(1,keepdims=True))/z.std(1,keepdims=True)
-            boot.extend(((z[:,:,1]-z[:,:,0])*z[:,:,2]).mean(1))
+            if blend:
+                boot.extend((z[:,:,:-1]*z[:,:,[-1]]).mean(1))
+            else:
+                boot.extend(((z[:,:,1]-z[:,:,0])*z[:,:,2]).mean(1))
+        if blend:
+            z=np.array(boot)
+            for j in [0,1]:
+                for i in range(2,len(models)):
+                    intervals.append([mark,models[i],models[j],*np.quantile(z[:,i]-z[:,j],[.025,.975])])
+            continue
         intervals.append([mark,*np.quantile(boot,[.025,.975])])
-save(pd.DataFrame(intervals,columns=["benchmark","lower","upper"]),"paired_delta")
+save(pd.DataFrame(intervals,columns=["benchmark"]+(["variant","baseline"] if blend else [])+["lower","upper"]),"paired_delta")
 res=pd.DataFrame(results,columns=["pool","benchmark","model","players","peak_rho","overlap20","annual_rho"])
 save(res,"agreement")
 print(res[res.model.isin(["Classic","ACRT"])].round(4).to_string(index=False))
@@ -142,6 +173,10 @@ print(res[res.model.isin(["Classic","ACRT"])].round(4).to_string(index=False))
 def md(frame):
     return "\n".join("| " + " | ".join(map(str,row))+" |" for row in
                      [frame.columns,["---"]*len(frame.columns),*frame.values.tolist()])
+if blend:
+    from report21b import render
+    render(out,models,res,md)
+    sys.exit()
 report=[]
 for pool,title,cols in [
     ("history","All-time peaks",["Classic","ACRT"]),
