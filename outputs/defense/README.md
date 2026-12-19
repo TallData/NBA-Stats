@@ -53,3 +53,9 @@ python -m unittest discover -s tests -p 'test_defensive_index.py'
 ```
 
 The downloader checks [snapshot hashes](sources.sha256). If an upstream latest release changes, retrieve the matching snapshot before comparing outputs. Inputs are [Sumitro Datta's Basketball Reference data](https://www.kaggle.com/datasets/sumitrodatta/nba-aba-baa-stats), [FiveThirtyEight RAPTOR](https://github.com/fivethirtyeight/data/tree/master/nba-raptor), [Michael Altschuler's NBA matchup archive](https://github.com/altschm1/nba-matchup-data) and [Max Hostetter's NBA shot tracking cache](https://github.com/maxhostetter-eng/nba-defensive-shot-tracking-analysis). Only input statistics are used from the shot archive. Its composite score and ranks are excluded.
+
+## Complete research trial
+
+The standalone beta is available via `shiny::runApp("defense")`. The Classic dashboard also includes a TDI tab. Neither exposes Complete ratings.
+
+Run `python scripts/complete_trial.py /tmp/tdi-inputs/teamsR.csv` after building the two snapshots. The [trial](complete_trial.csv) replaces 10%, 15% or 20% of Classic with TDI only for matched seasons. Among 1,120 returning observations, mean annual rank correlations with next-season overall on/off were .329 for Classic and .346, .352 and .360 for the three blends. Defensive correlations were −.006, .023, .039 and .057. TDI includes the same source's previous on/off signal. This is exploratory evidence of persistence over four seasons. No integration weight has been selected.

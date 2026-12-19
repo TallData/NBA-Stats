@@ -6,6 +6,17 @@ NBA Legacy Lab is an R Shiny app for comparing players across eras, exploring th
 
 **Topics:** `r`, `nba`, `sports-analytics`, `shiny`, `data-visualization`
 
+## Release candidates
+
+- **TPVI 2.0 Classic** is the default. Season and career rankings, player comparisons and charts share Candidate A. The [ranking audit](outputs/tpvi2/final/README.md) records why the same formula is used across eras.
+- **[TDI Beta](outputs/defense/README.md)** is available at `/?view=defense` and independently via `shiny::runApp("defense")`. For a standalone container use `docker run --rm -p 3838:3838 nba-legacy-lab R -e "shiny::runApp('defense',host='0.0.0.0',port=3838)"`.
+- **TPVI Complete** remains offline pending independent validation. The [research trial](outputs/defense/complete_trial.csv) covers only the seasons with both scores.
+- **Internal benchmarks** include Candidate B with matched dispersion and the PER-inspired approximation. Neither is selectable in the public dashboard.
+
+### Rating change policy
+
+Classic 2.0 weights are frozen. Each proposed revision needs a version, reproducible before/after results, held-out evidence and a documented review of positional and era differences, missing data and ranking sensitivity. No individual bonuses or quotas. Validate Complete using independently produced lineup data from new seasons and account for repeated players. Preserve the current release and research references for comparison.
+
 ## Project Goals
 
 - Build a clean historical NBA analytics dataset from player, team, playoff, award, Hall of Fame, and All-Star tables.
@@ -16,7 +27,7 @@ NBA Legacy Lab is an R Shiny app for comparing players across eras, exploring th
 
 ## Data
 
-The **Career TPVI** tab ranks players by summed TPVI or by mean TPVI over at least five qualifying seasons. Each qualifying season counts once. [Download the full career table](outputs/career_tpvi.csv). The first and last years in this table are qualifying season start years.
+The **Careers** tab compares Classic totals, averages (five rated seasons minimum), single-season peaks and the best five consecutive qualifying seasons. Each qualifying season counts once. [Download the full career table](outputs/career_tpvi.csv). The first and last years in this table are qualifying season start years.
 
 ### Regular-season data through 2025–26
 
@@ -59,9 +70,9 @@ The Shiny app and model export share [R/seasons.R](R/seasons.R). Run `Rscript te
 
 ## TallData Player Value Index (TPVI)
 
-TPVI is the default leaderboard, chart and career rating. It combines six within-season percentiles into a 0–100 score. A score of 80 means a weighted average of 80 across components. It does not imply an 80th percentile overall rank. **Best season per player** is an optional display filter applied after scoring.
+TPVI 2.0 Classic uses a weighted composite. Scoring is half seasonal percentile and half (50 + 20 × seasonal sample z-score) of the same tempo-adjusted scoring rate. No clipping is applied. The scoring component can exceed 100. The index is not an overall percentile. **Best season per player** is an optional display filter applied after scoring.
 
-Scores start in 1951–52. Eligibility requires 20 games, 10 minutes per game, valid true shooting and positive team shooting tempo. The comparison pool is fixed before dashboard filters. Each component uses average ranks for ties, scaled from 0 to 100. Weights are provisional.
+Scores start in 1951–52. Eligibility requires 20 games, 10 minutes per game, valid true shooting and positive team shooting tempo. The comparison pool is fixed before dashboard filters. Percentiles use average ranks for ties. The original percentile-only model remains reproducible via build_seasons. Use classic_seasons for published scores.
 
 | Component | Initial | Current | Input and rationale |
 |---|---:|---:|---|
@@ -74,7 +85,7 @@ Scores start in 1951–52. Eligibility requires 20 games, 10 minutes per game, v
 
 Tempo uses team shooting opportunities per player-minute as described below. Ball security ranks lower turnovers per involvement higher. Involvements approximate FGA + 0.44 × FTA + assists + turnovers. Earlier possession scores use rebounding alone, so comparisons across the change in coverage need care.
 
-### Validation and limitations
+### Historical validation of the earlier percentile-only formula
 
 We tested the initial weights and then reduced scoring to 15%, distributing the balance proportionally. This improved agreement with both regular-season WAR and total RAPTOR across both periods while retaining the same MVP result. The evaluation is exploratory. Both periods informed the choice, so neither is an untouched test set.
 

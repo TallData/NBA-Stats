@@ -24,6 +24,12 @@ jobs:
       - name: Validate historical NBA seasons
         run: docker run --rm nba-legacy-lab:test Rscript tests/seasons.R
 
+      - name: Check Classic rankings and dashboard interactions
+        run: docker run --rm nba-legacy-lab:test Rscript tests/dashboard.R
+
+      - name: Test standalone TDI Beta
+        run: docker run --rm nba-legacy-lab:test Rscript tests/defense.R
+
       - name: Launch Shiny app
         run: |
           docker run --detach             --name nba-legacy-lab             --publish 3838:3838             nba-legacy-lab:test

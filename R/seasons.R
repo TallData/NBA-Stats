@@ -251,3 +251,26 @@ career_ranks <- function(seasons) {
   stopifnot(!anyDuplicated(careers$playerID))
   careers
 }
+
+# Production score. Keep the percentile-only inputs intact for reproducible research.
+classic_seasons <- function(data_dir) {
+  x <- build_seasons(data_dir)
+  scores <- x %>% filter(is.finite(tpvi)) %>% group_by(year) %>%
+    mutate(scoring = (scoring + 50 + 20 * season_z(points / (minutes * shot_tempo))) / 2) %>%
+    ungroup()
+  scores$tpvi <- as.vector(as.matrix(scores[names(tpvi_weights)]) %*% tpvi_weights)
+  bind_rows(scores, filter(x, !is.finite(tpvi))) %>% arrange(playerID, year)
+}
+
+classic_careers <- function(x) {
+  rated <- x %>% filter(is.finite(tpvi)) %>% arrange(playerID, year) %>% group_by(playerID)
+  peaks <- rated %>% summarise(peak_year = year[which.max(tpvi)], peak = max(tpvi))
+  primes <- rated %>%
+    mutate(end = lead(year, 4),
+           value = (tpvi + lead(tpvi) + lead(tpvi, 2) + lead(tpvi, 3) + lead(tpvi, 4)) / 5) %>%
+    filter(end == year + 4) %>%
+    summarise(prime_start = year[which.max(value)], prime = max(value))
+  career_ranks(x) %>% left_join(peaks, by = "playerID") %>% left_join(primes, by = "playerID") %>%
+    mutate(peak_rank = min_rank(-peak), prime_rank = min_rank(-prime),
+           across(c(peak, prime), ~ round(.x, 2)))
+}

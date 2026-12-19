@@ -130,8 +130,9 @@ plot_similar_player_map <- function(data, selected_player) {
 }
 
 data_dir <- file.path("..", "data", "Stats_Extended_Before_2013")
-player_seasons <- build_seasons(data_dir)
-careers <- career_ranks(player_seasons)
+source("views.R", local = TRUE)
+player_seasons <- classic_seasons(data_dir)
+careers <- classic_careers(player_seasons)
 available_years <- sort(unique(player_seasons$year))
 model_data <- model_rows(player_seasons)
 
@@ -185,65 +186,72 @@ if (random_forest_available) {
     )
 }
 
-ui <- fluidPage(
-  titlePanel("NBA Legacy Lab"),
-  tags$p(
-    "Explore historical NBA player value, compare eras, and predict All-Star-level production."
-  ),
-  tags$p(
-    "TallData Player Value Index (TPVI) compares each season with its peers. Defensive coverage is limited."
-  ),
-  sidebarLayout(
-    sidebarPanel(
-      sliderInput(
-        "year_range",
-        "Season range",
-        min = min(available_years),
-        max = max(available_years),
-        value = range(available_years),
-        sep = ""
-      ),
-      selectInput(
-        "conference",
-        "Conference",
-        choices = c("All", sort(na.omit(unique(player_seasons$conference)))),
-        selected = "All"
-      ),
-      numericInput("min_games", "Minimum games played", value = 20, min = 1, max = 82),
-      numericInput("min_minutes", "Minimum minutes per game", value = 10, min = 0, max = 48),
-      selectInput(
-        "metric",
-        "Leaderboard metric",
-        choices = c(
-          "TallData Player Value Index" = "tpvi",
-          "Simple efficiency" = "simple_efficiency",
-          "Points per game" = "points_per_game",
-          "Points per 48" = "points_per_48",
-          "True shooting" = "true_shooting",
-          "Assist / turnover" = "assist_turnover",
-          "Team point share" = "team_point_share"
+ui <- function(request) {
+  beta <- identical(parseQueryString(request$QUERY_STRING)$view, "defense")
+  fluidPage(
+    tags$head(tags$title("NBA Legacy Lab · TallData"),tags$link(rel="stylesheet",href="lab.css")),
+    masthead(),
+    tabsetPanel(id="section", selected=if(beta) "defense" else "classic",
+      tabPanel("Classic", value="classic",
+        div(class="eyebrow","TPVI 2.0   /   Classic"),
+        h2("Season leaders"),
+        p("Rank seasons across eras. Each Classic score compares a player with peers from the same season."),
+        div(class="filters",
+          sliderInput(
+            "year_range",
+            "Season range",
+            min = min(available_years),
+            max = max(available_years),
+            value = range(available_years),
+            sep = ""
+          ),
+          selectInput(
+            "conference",
+            "Conference",
+            choices = c("All", sort(na.omit(unique(player_seasons$conference)))),
+            selected = "All"
+          ),
+          numericInput("min_games", "Minimum games played", value = 20, min = 1, max = 82),
+          numericInput("min_minutes", "Minimum minutes per game", value = 10, min = 0, max = 48),
+          selectInput(
+            "metric",
+            "Leaderboard metric",
+            choices = c(
+              "TallData Player Value Index" = "tpvi",
+              "Simple efficiency" = "simple_efficiency",
+              "Points per game" = "points_per_game",
+              "Points per 48" = "points_per_48",
+              "True shooting" = "true_shooting",
+              "Assist / turnover" = "assist_turnover",
+              "Team point share" = "team_point_share"
+            ),
+            selected = "tpvi"
+          ),
+          checkboxInput("best_only", "Best season per player", FALSE)
         ),
-        selected = "tpvi"
-      ),
-      checkboxInput("best_only", "Best season per player", FALSE),
-      selectInput("player", "Highlight player", choices = NULL),
-      width = 3
-    ),
-    mainPanel(
-      tabsetPanel(
-        tabPanel(
-          "Leaderboard",
-          h3("Top value seasons"),
-          tags$p("TPVI combines six season percentiles on a 0–100 scale. Provisional weights. Minimum 20 games and 10 minutes per game from 1951–52. See Player Detail for the breakdown."),
-          tableOutput("leaderboard")
-        ),
-        tabPanel(
-          "Career TPVI",
-          h3("Career leaders through 2025–26"),
-          tags$p("These rankings use all qualifying seasons regardless of sidebar filters. Averages require five rated seasons. Totals sum season scores and reward longevity."),
-          radioButtons("career_metric", NULL, c("Total" = "total_rank", "Average" = "average_rank"), inline = TRUE),
-          tableOutput("career_leaders")
-        ),
+        uiOutput("podium"),
+        div(class="pair",h3("Top 25"),downloadButton("season_csv","Export rankings")),
+        tableOutput("leaderboard")),
+      tabPanel("Careers",value="careers",
+        h2("Career leaders"),
+        p("All qualifying seasons through 2025–26. Average requires five rated seasons. Prime requires five consecutive rated seasons."),
+        div(class="pair",
+          radioButtons("career_metric",NULL,c("Total"="total_rank","Average"="average_rank",
+            "Peak season"="peak_rank","Five-year prime"="prime_rank"),inline=TRUE),
+          downloadButton("career_csv","Export careers")),
+        tableOutput("career_leaders")),
+      defense_tab(),
+      tabPanel("Player lab",value="players",
+        h2("Head to head"),
+        div(class="filters",selectizeInput("player","Player",NULL),selectizeInput("opponent","Compare with",NULL)),
+        tableOutput("comparison"), plotOutput("player_trend",height=340),
+        h3(textOutput("player_heading")),tableOutput("player_summary"),
+        h4("Classic by season"),
+        p("Scoring blends percentile and standardized production and may exceed 100. Other columns show percentiles. Headers show weights."),
+        tableOutput("tpvi_detail")),
+      tabPanel("Analysis",value="analysis",
+        p("Charts use Classic filters. Set the highlighted player in Player lab. The All-Star model uses its own historical test sample."),
+        tabsetPanel(
         tabPanel(
           "Value Map",
           h3("Scoring vs. TPVI"),
@@ -283,23 +291,28 @@ ui <- fluidPage(
           tableOutput("should_have_been_all_stars"),
           h3("Top prediction misses"),
           tableOutput("top_prediction_misses")
-        ),
-        tabPanel(
-          "Player Detail",
-          h3(textOutput("player_heading")),
-          tableOutput("player_summary"),
-          h4("TPVI by season"),
-          tags$p("Each component is a percentile among qualifying players. Role measures minutes per game. Possession uses rebounding and adds ball security from 1977–78. These measures do not capture all defense."),
-          tableOutput("tpvi_detail"),
-          plotOutput("player_trend", height = 420)
         )
-      ),
-      width = 9
+        )),
+      methods_tab()
     )
   )
-)
+}
 
 server <- function(input, output, session) {
+  defense_server(input,output,session)
+  choices <- player_seasons %>% distinct(playerID,player_name) %>% arrange(player_name) %>%
+    mutate(label=if_else(duplicated(player_name) | duplicated(player_name,fromLast=TRUE),
+                         paste(player_name,playerID),player_name))
+  ids <- setNames(choices$playerID,choices$label)
+  updateSelectizeInput(session,"player",choices=ids,selected="jamesle01",server=TRUE)
+  updateSelectizeInput(session,"opponent",choices=ids,selected="jordami01",server=TRUE)
+  picks <- reactive({req(input$player,input$opponent); unique(c(input$player,input$opponent))})
+  output$comparison <- renderTable({
+    careers %>% filter(playerID %in% picks()) %>%
+      transmute(Player=player_name, Seasons=seasons, Total=total, Average=average,
+                Peak=peak, Prime=prime, `Total rank`=total_rank)
+  }, digits=2)
+  output$career_csv <- downloadHandler("Classic-careers.csv",function(file) write.csv(careers,file,row.names=FALSE))
   filtered_data <- reactive({
     data <- player_seasons %>%
       filter(
@@ -316,50 +329,41 @@ server <- function(input, output, session) {
     data
   })
 
-  observe({
-    choices <- filtered_data() %>%
-      arrange(player_name) %>%
-      distinct(player_name) %>%
-      pull(player_name)
-
-    selected <- if (length(choices) > 0) choices[1] else character(0)
-    updateSelectizeInput(session, "player", choices = choices, selected = selected, server = TRUE)
-  })
-
   output$career_leaders <- renderTable({
     req(input$career_metric)
     careers %>%
       filter(.data[[input$career_metric]] <= 20) %>%
       arrange(.data[[input$career_metric]]) %>%
-      transmute(Rank = .data[[input$career_metric]], Player = player_name,
-                Seasons = seasons, Average = average, Total = total)
-  }, digits = 2, striped = TRUE)
+      transmute(Rank=.data[[input$career_metric]], Player=player_name, Seasons=seasons,
+        Total=total, Average=average, Peak=peak, Season=season_name(peak_year), Prime=prime,
+        `Prime starts`=ifelse(is.na(prime_start),"—",season_name(prime_start)))
+  }, digits=2)
 
-  output$leaderboard <- renderTable({
+  ranked <- reactive({
     req(input$metric)
-
-    ranked <- rank_seasons(filtered_data(), input$metric, isTRUE(input$best_only))
-    validate(need(nrow(ranked), "No rated seasons match these filters. Try a wider range or another metric."))
-    ranked %>%
-      transmute(
-        Season = year,
-        Player = player_name,
-        `TPVI` = round(tpvi, 1),
-        Team = tmID,
-        Conference = conference,
-        `All-Star` = all_star,
-        `Hall of Fame` = hall_of_fame,
-        GP = GP,
-        MPG = round(minutes_per_game, 1),
-        PPG = round(points_per_game, 1),
-        RPG = round(rebounds_per_game, 1),
-        APG = round(assists_per_game, 1),
-        Efficiency = round(simple_efficiency, 2),
-        `True Shooting` = round(true_shooting, 3),
-        `Team Point Share` = round(team_point_share, 3)
-      ) %>%
-      head(25)
-  }, striped = TRUE, bordered = TRUE, spacing = "s")
+    data <- rank_seasons(filtered_data(), input$metric, isTRUE(input$best_only))
+    validate(need(nrow(data)>0,"No qualifying seasons. Widen your filters."))
+    data
+  })
+  output$podium <- renderUI({
+    leaders <- head(ranked(),3)
+    div(class="podium", lapply(seq_len(nrow(leaders)),function(i) {
+      r <- leaders[i,]
+      div(class="card",span(class="eyebrow",sprintf("%02d   /   %s   ·   %s",i,season_name(r$year),r$tmID)),
+          h3(r$player_name), strong(sprintf("%.2f",r[[input$metric]])))
+    }))
+  })
+  season_rows <- reactive({
+    ranked() %>% transmute(Rank=row_number(), Player=player_name, Season=season_name(year),
+      Team=tmID, TPVI=round(tpvi,2), GP, MPG=round(minutes_per_game,1),
+      PPG=round(points_per_game,1), RPG=round(rebounds_per_game,1), APG=round(assists_per_game,1),
+      `Sorted value`=round(.data[[input$metric]],3))
+  })
+  output$season_csv <- downloadHandler("Classic-seasons.csv",function(file) write.csv(season_rows(),file,row.names=FALSE))
+  output$leaderboard <- renderTable({
+    rows <- head(season_rows(),25)
+    if(input$metric=="tpvi") select(rows,-`Sorted value`) else rows
+  },digits=2)
 
   output$efficiency_plot <- renderPlot({
     data <- filtered_data() %>%
@@ -370,7 +374,7 @@ server <- function(input, output, session) {
     ggplot(data, aes(x = points_per_game, y = tpvi, color = all_star)) +
       geom_point(alpha = 0.65, size = 2) +
       geom_point(
-        data = data %>% filter(player_name == input$player),
+        data = data %>% filter(playerID == input$player),
         color = "#111111",
         fill = "#ffcc33",
         shape = 21,
@@ -448,7 +452,7 @@ server <- function(input, output, session) {
   output$similar_player_map_plot <- renderPlot({
     data <- filtered_data()
     req(nrow(data) > 2, input$player)
-    plot_similar_player_map(data, input$player)
+    plot_similar_player_map(data, choices$player_name[match(input$player,choices$playerID)])
   })
 
   output$model_summary <- renderTable({
@@ -537,13 +541,13 @@ server <- function(input, output, session) {
     req(input$player)
 
     player_seasons %>%
-      filter(player_name == input$player) %>%
+      filter(playerID == input$player) %>%
       arrange(year)
   })
 
   output$player_heading <- renderText({
     req(input$player)
-    input$player
+    choices$label[match(input$player,choices$playerID)]
   })
 
   output$player_summary <- renderTable({
@@ -572,22 +576,17 @@ server <- function(input, output, session) {
   }, digits = 1, striped = TRUE)
 
   output$player_trend <- renderPlot({
-    data <- selected_player_data() %>%
-      filter(!is.na(tpvi))
-
-    req(nrow(data) > 0)
-
-    ggplot(data, aes(x = year, y = tpvi)) +
-      geom_line(color = "#1f77b4", linewidth = 1) +
-      geom_point(aes(size = points_per_game, fill = all_star), shape = 21, color = "#111111") +
-      labs(
-        x = "Season",
-        y = "TPVI",
-        size = "PPG",
-        fill = "Selection"
-      ) +
-      theme_minimal(base_size = 13)
+    d <- player_seasons %>% filter(playerID %in% picks(),is.finite(tpvi)) %>%
+      mutate(label=choices$label[match(playerID,choices$playerID)]) %>%
+      group_by(playerID) %>% arrange(year,.by_group=TRUE) %>%
+      mutate(segment=cumsum(year-lag(year,default=first(year))>1))
+    validate(need(nrow(d)>0,"No eligible seasons for these players."))
+    ggplot(d,aes(year,tpvi,color=label,group=interaction(label,segment))) +
+      geom_line(linewidth=1.1) + geom_point(size=2.5) +
+      scale_color_manual(values=c("#007266","#c45222")) +
+      labs(x="Season start",y="TPVI Classic",color=NULL) +
+      theme_minimal(base_size=13) + theme(legend.position="top")
   })
 }
 
-shinyApp(ui, server)
+shinyApp(ui,server)

@@ -4,4 +4,12 @@
 .Rhistory
 .Rproj.user
 .DS_Store
-outputs
+outputs/*
+!outputs/defense/
+outputs/defense/*
+!outputs/defense/ratings.csv
+!outputs/tpvi2/
+outputs/tpvi2/*
+!outputs/tpvi2/all_seasons.csv
+!outputs/tpvi2/career_*.csv
+!outputs/tpvi2/prime.csv
