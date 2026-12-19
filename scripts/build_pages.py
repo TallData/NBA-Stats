@@ -1,0 +1,23 @@
+"""Build the public GitHub Pages edition from reviewed Classic and TDI exports."""
+import csv
+import json
+import shutil
+import sys
+from pathlib import Path
+
+dest = Path(sys.argv[1])
+dest.mkdir(exist_ok=True)
+for source in [Path('app/www/lab.css'), *Path('web').glob('*')]:
+    shutil.copy(source, dest)
+
+def load(name, fields):
+    with open('outputs/' + name + '.csv', encoding='utf-8') as file:
+        return [{key: row[key] for key in fields.split()} for row in csv.DictReader(file)]
+
+data = dict(
+    seasons=load('tpvi2/all_seasons', 'playerID player_name year hybrid hybrid_rank'),
+    careers=load('career_tpvi', 'playerID player_name seasons total average peak prime total_rank average_rank peak_rank prime_rank peak_year prime_start'),
+    defense=load('defense/ratings', 'season player pos rank tdi events rebounding suppression rim onoff team versatility difficulty')
+)
+assert len(data['seasons']) == 19057 and len(data['defense']) == 1252
+(dest / 'ratings.json').write_text(json.dumps(data, separators=(',', ':')))

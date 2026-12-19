@@ -133,7 +133,7 @@ data_dir <- file.path("..", "data", "Stats_Extended_Before_2013")
 source("views.R", local = TRUE)
 player_seasons <- classic_seasons(data_dir)
 careers <- classic_careers(player_seasons)
-available_years <- sort(unique(player_seasons$year))
+available_years <- sort(unique(player_seasons$year[is.finite(player_seasons$tpvi)]))
 model_data <- model_rows(player_seasons)
 
 set.seed(42)
@@ -203,7 +203,7 @@ ui <- function(request) {
             min = min(available_years),
             max = max(available_years),
             value = range(available_years),
-            sep = ""
+            ticks = FALSE, sep = ""
           ),
           selectInput(
             "conference",
@@ -211,13 +211,13 @@ ui <- function(request) {
             choices = c("All", sort(na.omit(unique(player_seasons$conference)))),
             selected = "All"
           ),
-          numericInput("min_games", "Minimum games played", value = 20, min = 1, max = 82),
-          numericInput("min_minutes", "Minimum minutes per game", value = 10, min = 0, max = 48),
+          numericInput("min_games", "Min. games", value = 20, min = 1, max = 82),
+          numericInput("min_minutes", "Min. MPG", value = 10, min = 0, max = 48),
           selectInput(
             "metric",
-            "Leaderboard metric",
+            "Rank by",
             choices = c(
-              "TallData Player Value Index" = "tpvi",
+              "TPVI Classic" = "tpvi",
               "Simple efficiency" = "simple_efficiency",
               "Points per game" = "points_per_game",
               "Points per 48" = "points_per_48",
@@ -336,7 +336,7 @@ server <- function(input, output, session) {
       arrange(.data[[input$career_metric]]) %>%
       transmute(Rank=.data[[input$career_metric]], Player=player_name, Seasons=seasons,
         Total=total, Average=average, Peak=peak, Season=season_name(peak_year), Prime=prime,
-        `Prime starts`=ifelse(is.na(prime_start),"—",season_name(prime_start)))
+        `Prime starts`=ifelse(is.na(prime_start),"—",season_name(prime_start))) %>% relocate(all_of(switch(input$career_metric,total_rank="Total",average_rank="Average",peak_rank="Peak",prime_rank="Prime")), .after=Player)
   }, digits=2)
 
   ranked <- reactive({
@@ -362,7 +362,7 @@ server <- function(input, output, session) {
   output$season_csv <- downloadHandler("Classic-seasons.csv",function(file) write.csv(season_rows(),file,row.names=FALSE))
   output$leaderboard <- renderTable({
     rows <- head(season_rows(),25)
-    if(input$metric=="tpvi") select(rows,-`Sorted value`) else rows
+    if(input$metric=="tpvi") relocate(select(rows,-`Sorted value`),TPVI,.after=Player) else relocate(rows,`Sorted value`,.after=Player)
   },digits=2)
 
   output$efficiency_plot <- renderPlot({

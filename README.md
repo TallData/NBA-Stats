@@ -1,5 +1,9 @@
 # NBA Legacy Lab
 
+[Open the public NBA Legacy Lab](https://talldata.github.io/NBA-Stats/) · [TDI Beta](https://talldata.github.io/NBA-Stats/#defense)
+
+The GitHub Pages edition runs in the browser from published rankings. It includes season search, career rankings, head-to-head comparisons, defensive factors and decade counts. Run Shiny for advanced filters, downloads, plots and All-Star models. Build Pages with `python3 scripts/build_pages.py /tmp/nba-site` and serve with `python3 -m http.server 8000 --directory /tmp/nba-site`. Rebuild the gh-pages branch after changing exports or web assets.
+
 NBA Legacy Lab is an R Shiny app for comparing players across eras, exploring the TallData Player Value Index, and finding standout seasons that went without All-Star recognition.
 
 **Analysis status** — This retrospective analysis uses full-season totals and recorded NBA All-Star game appearances. Selected players who missed the game can appear in the candidate list.

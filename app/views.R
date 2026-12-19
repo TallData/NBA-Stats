@@ -40,7 +40,7 @@ defense_server <- function(input, output, session) {
     updateSelectizeInput(session,"def_player",choices=setNames(d$player_id,d$player),selected=picked)
   })
   output$def_table <- renderTable({
-    head(pool(),25) %>% transmute(Rank=rank, Player=player, Position=pos, TDI=tdi)
+    head(pool(),25) %>% transmute(Rank=rank, Player=player, TDI=tdi, Position=pos)
   }, digits=2)
   output$def_detail <- renderUI({
     req(input$def_player)

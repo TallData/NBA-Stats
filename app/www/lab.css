@@ -29,3 +29,17 @@ h2{margin:6px 0 8px}.filters,.pair{display:flex;flex-wrap:wrap;align-items:cente
 .table>tbody>tr:hover{background:#ecfbf5}.btn{border:0;border-radius:7px;padding:9px 16px}
 .meter{margin:12px 0}.track{height:7px;background:#e6eeeb;border-radius:5px}.track div{height:100%;border-radius:5px;background:#13866f}
 @media(max-width:760px){.podium{grid-template-columns:1fr}.mast{padding:20px}.mast:after{opacity:.4}.container-fluid{padding:10px}.card{padding:14px}.card strong{font-size:25px}.filters{padding:12px}.filters .shiny-input-container{flex-basis:125px}.panelbox{padding:12px}}
+.filters{align-items:flex-end}
+.filters .shiny-input-container:has(.irs){flex-basis:270px}
+.filters .selectize-control{height:auto}
+.pair{margin-bottom:14px}
+@media(max-width:760px){
+ .nav-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .tab-content .nav-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .nav-tabs>li>a,.nav-tabs>li.active>a,.nav-tabs>li.active>a:hover,.nav-tabs>li.active>a:focus{padding:12px 2px;font-size:13px;text-align:center;margin:0}
+ .filters .shiny-input-container:has(#player),.filters .shiny-input-container:has(#opponent),.filters .shiny-input-container:has(#metric){flex-basis:100%}
+ .filters input{font-size:16px}
+ .table>tbody>tr>td,.table>thead>tr>th{padding:10px 6px;font-size:13px}
+ .table>tbody>tr>td:nth-child(2){white-space:normal;min-width:125px}
+ #leaderboard td:nth-child(2),#career_leaders td:nth-child(2){position:sticky;left:0;background:#fff}
+}
