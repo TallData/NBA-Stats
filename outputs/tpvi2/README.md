@@ -1,5 +1,7 @@
 # TPVI 2.0 candidate comparison
 
+[Position, era and defense evaluation](AUDIT.md)
+
 The 50/50 hybrid is the lead candidate. Matched dispersion is the challenger. These are research results through 2025–26. The dashboard still uses the original TPVI.
 
 [Career totals](career_total.csv) · [Career averages](career_average.csv) · [Peak seasons](peak.csv) · [Five-year primes](prime.csv) · [All qualifying seasons](all_seasons.csv)
