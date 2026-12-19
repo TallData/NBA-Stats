@@ -382,3 +382,11 @@ The first release should let a reader pick a season, compare a player with that 
 ## Status
 
 This is now an early-stage sports analytics product with a clear hook: NBA Legacy Lab helps users explore which players' value may have appeared in the data before it appeared in the official record.
+
+### 2025–26 coverage audit
+
+The pinned archive contains 661 NBA team stints for 582 players. All 13 imported counting fields match. All 30 teams played 82 games (1,230 games), scoring 284,395 points. Player points, assists and field goal attempts reconcile by team. The [ESPN standings](https://site.api.espn.com/apis/v2/sports/basketball/nba/standings?season=2026) differ by one point in Cleveland and Utah points for and Denver and LA Lakers points against. Summing ESPN completed regular-season schedules for those four teams agrees with the archive. Exclude the postponed Denver–Memphis entry. The 406 qualifying IDs and scores match the live export. Of the other 176 players, 130 appeared in fewer than 20 games. This audit covers regular-season Classic only.
+
+### Career similarity research plan
+
+Extend the exploratory PCA map into an age-matched search. Start with a baseline using age and position, then compare standardized Classic profiles and their trajectories over the last three seasons. Exclude future information and self matches. Test whether height, weight and measured wingspan improve results over basketball-only profiles. Historical master records include height and weight. Modern season records provide age and experience in the upstream archive. Audit measurements, dates, units and missingness before use. Keep a performance-only option for players without measurements and disclose coverage. Never fill missing wingspan with zero. Evaluate match stability and next-season errors on later unseen cohorts by position and era before offering forecasts.

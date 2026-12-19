@@ -1,3 +1,4 @@
+let methods;
 const main = document.querySelector('main');
 const season = y => y + '–' + String(+y + 1).slice(-2);
 const score = n => Number(n).toFixed(2);
@@ -11,6 +12,10 @@ const normalize = s => s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().tr
 const metrics = [['total','Total'],['average','Average'],['peak','Peak'],['prime','Prime']];
 const search = '<label>Find a player<input id="query" type="search" placeholder="Player name"></label>';
 function view({seasons, careers, defense}) {
+  // Preserve source IDs and scores while making both names searchable.
+  for (const rows of [seasons, careers]) for (const row of rows) {
+    if (row.playerID === "johnsma02") row.player_name = "Magic Johnson (Earvin Johnson)";
+  }
   const links = [...document.querySelectorAll('nav a')];
   const active = links.find(a=>a.hash===location.hash) || links[0];
   links.forEach(a=>a.toggleAttribute('aria-current',a===active));
@@ -26,9 +31,7 @@ function view({seasons, careers, defense}) {
   }
   main.oninput=null;
   if(active.hash==='#methods'){
-    panel('How Classic works','Scores compare players with their own season. Eligibility requires 20 games, 10 minutes per game, valid true shooting and positive team shooting tempo. Filtering preserves the original comparison pool.').innerHTML=
-      table(['Component','Weight'],[['Scoring','15%'],['Efficiency','22⅔%'],['Playmaking','17%'],['Possession','17%'],['Responsibility','17%'],['Availability','11⅓%']])+
-      '<p>Scoring blends its seasonal percentile equally with 50 plus 20 times the seasonal z-score of tempo-adjusted scoring. Classic is a composite and can exceed 100. TDI remains separate pending independent validation.</p><a href="https://github.com/TallData/NBA-Stats#readme">Read the methodology and validation results</a>';
+    main.innerHTML=methods;
     return;
   }
   if(active.hash==='#analysis'){
@@ -102,7 +105,8 @@ function view({seasons, careers, defense}) {
     more.onclick();
   });
 }
-fetch('ratings.json').then(r=>r.json()).then(data=>{
+Promise.all([fetch('ratings.json').then(r=>r.json()), fetch('methods.html').then(r=>r.ok?r.text():'Methods unavailable.') .catch(()=>'Methods unavailable.')]).then(([data,guide])=>{
+  methods=guide;
   window.onhashchange=()=>view(data);
   view(data);
 }).catch(()=>main.textContent='Unable to load rankings. Please reload the page.');

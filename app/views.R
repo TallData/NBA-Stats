@@ -52,14 +52,4 @@ defense_server <- function(input, output, session) {
   output$def_csv <- downloadHandler(function() paste0("TDI-",input$def_year,".csv"),
     function(file) write.csv(pool(),file,row.names=FALSE))
 }
-methods_tab <- function() tabPanel("Methods",value="methods",
-  h2("How the ratings work"),
-  h3("TPVI 2.0 Classic"),
-  p("Qualifying seasons require 20 games, 10 minutes per game and valid shooting and tempo data. Each season has its own comparison pool. Filters never change a player’s score."),
-  p("Scoring averages two measures of points per tempo-adjusted minute. Half comes from percentile rank and half from 50 plus 20 times the seasonal z-score. Exceptional scoring can exceed 100. The other components use percentiles."),
-  p("Scoring 15% · efficiency 22.67% · playmaking 17% · possession 17% · workload 17% · availability 11.33%. Possession adds ball security from 1977–78. Classic uses no player-specific bonuses."),
-  h3("TDI Beta"),
-  p("The defensive index uses position-relative steals, blocks and rebounding, defended shots, lineup impact, team defense and matchup data. Its four-season evaluation is exploratory."),
-  h3("TPVI Complete · research only"),
-  p("Complete is withheld pending independent validation on new seasons, review of positional gaps and tests for historical coverage. No missing defensive score is replaced with zero."),
-  tags$a(href="https://github.com/TallData/NBA-Stats", "Source and methodology"))
+methods_tab <- function() tabPanel("Methods", value="methods", includeHTML("www/methods.html"))
