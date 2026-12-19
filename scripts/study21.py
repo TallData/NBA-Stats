@@ -174,6 +174,8 @@ def md(frame):
     return "\n".join("| " + " | ".join(map(str,row))+" |" for row in
                      [frame.columns,["---"]*len(frame.columns),*frame.values.tolist()])
 if blend:
+    from validation21b import evaluate
+    evaluate(d,read,modern,out)
     from report21b import render
     render(out,models,res,md)
     sys.exit()
