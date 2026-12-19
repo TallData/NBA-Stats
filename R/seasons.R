@@ -13,12 +13,38 @@ season_z <- function(value) {
 }
 
 
+# Use the same box-score categories across eras. Team shooting possessions
+# per player-minute proxy tempo where full possession records are absent.
+rate_seasons <- function(data) {
+  data %>%
+    group_by(year) %>%
+    mutate(
+      production = points + 0.4 * fgMade - 0.7 * fgAttempted -
+        0.4 * (ftAttempted - ftMade) + 0.45 * rebounds + 0.7 * assists - 0.4 * PF,
+      rate = safe_divide(production, minutes * shot_tempo),
+      per_rating = 15 * rate / weighted.mean(rate, minutes, na.rm = TRUE),
+      per_rating = if_else(is.finite(per_rating), per_rating, NA_real_)
+    ) %>%
+    ungroup() %>%
+    select(-production, -rate)
+}
+
 build_seasons <- function(data_dir) {
   players <- read.csv(file.path(data_dir, "basketball_players.csv"))
   player_key <- read.csv(file.path(data_dir, "basketball_master.csv"))
   teams <- read.csv(file.path(data_dir, "basketball_teams.csv"))
   all_stars <- read.csv(file.path(data_dir, "basketball_player_allstar.csv"))
   hall_of_fame <- read.csv(file.path(data_dir, "basketball_hof.csv"))
+
+  modern <- file.path(dirname(data_dir), "modern")
+  players <- bind_rows(players, read.csv(file.path(modern, "players.csv")) %>%
+                         mutate(lgID = "NBA"))
+  teams <- bind_rows(teams, read.csv(file.path(modern, "teams.csv")) %>%
+                       mutate(lgID = "NBA"))
+  newcomers <- read.csv(file.path(modern, "key.csv"), fileEncoding = "UTF-8") %>%
+    filter(startsWith(bioID, "modern_")) %>%
+    mutate(lastName = "")
+  player_key <- bind_rows(player_key, newcomers)
 
   # The game log and player table use different IDs for some players.
   # Magic and Marques even share an ID in the 1979 game log.
@@ -51,6 +77,12 @@ build_seasons <- function(data_dir) {
     transmute(playerID = hofID, hall_of_fame = "Hall of Fame") %>%
     distinct(playerID, .keep_all = TRUE)
 
+  tempo <- players %>%
+    filter(lgID == "NBA", GP > 0) %>%
+    group_by(year, tmID) %>%
+    summarise(shot_tempo = safe_divide(sum(fgAttempted + 0.44 * ftAttempted),
+                                       sum(minutes)), .groups = "drop")
+
   player_seasons <- players %>%
     filter(lgID == "NBA", GP > 0) %>%
     left_join(
@@ -75,6 +107,7 @@ build_seasons <- function(data_dir) {
         ),
       by = c("year", "tmID")
     ) %>%
+    left_join(tempo, by = c("year", "tmID")) %>%
     group_by(playerID, year) %>%
     summarise(
       player_name = first(player_name),
@@ -83,7 +116,8 @@ build_seasons <- function(data_dir) {
       conference = if (n_distinct(conference) == 1) first(conference) else "Multiple",
       # Estimate a blended full-season team denominator for traded players.
       across(c(team_points, team_fga, team_assists), ~ weighted.mean(.x, GP)),
-      across(c(GP, minutes, points, rebounds, assists, steals, blocks, turnovers,
+      shot_tempo = weighted.mean(shot_tempo, minutes),
+      across(c(GP, PF, minutes, points, rebounds, assists, steals, blocks, turnovers,
                fgAttempted, fgMade, ftAttempted, ftMade), sum),
       .groups = "drop"
     ) %>%
@@ -97,7 +131,7 @@ build_seasons <- function(data_dir) {
         is.na(all_star) ~ "Not All-Star",
         TRUE ~ all_star
       ),
-      hall_of_fame = ifelse(is.na(hall_of_fame), "Not Hall of Fame", hall_of_fame),
+      hall_of_fame = case_when(year >= 2012 ~ "Unknown", is.na(hall_of_fame) ~ "Not Hall of Fame", TRUE ~ hall_of_fame),
       minutes_per_game = safe_divide(minutes, GP),
       points_per_game = safe_divide(points, GP),
       rebounds_per_game = safe_divide(rebounds, GP),
@@ -137,7 +171,7 @@ build_seasons <- function(data_dir) {
     ) %>%
     ungroup() %>%
     filter(!is.na(year), !is.na(GP), GP > 0)
-  player_seasons
+  add_tpvi(rate_seasons(player_seasons))
 }
 
 model_features <- c(
@@ -156,4 +190,87 @@ model_rows <- function(player_seasons) {
   player_seasons %>%
     filter(all_star != "Unknown", if_all(all_of(model_features), is.finite)) %>%
     mutate(all_star_flag = all_star == "All-Star")
+}
+
+rank_seasons <- function(data, metric, best_only = FALSE) {
+  ranked <- data %>%
+    filter(is.finite(.data[[metric]])) %>%
+    arrange(desc(.data[[metric]]), desc(minutes), playerID, year)
+  if (best_only) distinct(ranked, playerID, .keep_all = TRUE) else ranked
+}
+
+initial_weights <- c(scoring = .25, efficiency = .20, playmaking = .15,
+                  possession = .15, responsibility = .15, availability = .10)
+
+# Preserve relative weights among the five other components.
+tpvi_weights <- initial_weights * .85 / .75
+tpvi_weights["scoring"] <- .15
+
+# Average ranks give tied players identical credit.
+percentile <- function(x) {
+  n <- sum(is.finite(x))
+  if (n < 2) return(ifelse(is.finite(x), 50, NA_real_))
+  100 * (rank(replace(x, !is.finite(x), NA), na.last = "keep") - 1) / (n - 1)
+}
+
+add_tpvi <- function(data) {
+  eligible <- data %>%
+    filter(GP >= 20, minutes_per_game >= 10, is.finite(true_shooting),
+           is.finite(shot_tempo), shot_tempo > 0) %>%
+    group_by(year) %>%
+    mutate(
+      exposure = minutes * shot_tempo,
+      scoring = percentile(points / exposure),
+      efficiency = percentile(true_shooting),
+      playmaking = percentile(assists / exposure),
+      boards = percentile(rebounds / exposure),
+      security = percentile(-safe_divide(turnovers,
+        fgAttempted + .44 * ftAttempted + assists + turnovers)),
+      possession = if_else(year >= 1977 & is.finite(security),
+                           .75 * boards + .25 * security, boards),
+      # Rotation workload avoids explicitly rewarding scoring a second time.
+      responsibility = percentile(minutes_per_game),
+      availability = percentile(GP)
+    ) %>%
+    ungroup()
+  eligible$tpvi <- as.vector(as.matrix(eligible[names(tpvi_weights)]) %*% tpvi_weights)
+  left_join(data, select(eligible, playerID, year, all_of(names(tpvi_weights)), tpvi),
+            by = c("playerID", "year"))
+}
+
+career_ranks <- function(seasons) {
+  careers <- seasons %>%
+    filter(is.finite(tpvi)) %>%
+    group_by(playerID, player_name) %>%
+    summarise(first_year = min(year), last_year = max(year), seasons = n(),
+              average = mean(tpvi), total = sum(tpvi), .groups = "drop") %>%
+    mutate(total_rank = min_rank(desc(total)),
+           average_rank = min_rank(desc(if_else(seasons >= 5, average, NA_real_))),
+           across(c(average, total), ~ round(.x, 2))) %>%
+    arrange(total_rank)
+  stopifnot(!anyDuplicated(careers$playerID))
+  careers
+}
+
+# Production score. Keep the percentile-only inputs intact for reproducible research.
+classic_seasons <- function(data_dir) {
+  x <- build_seasons(data_dir)
+  scores <- x %>% filter(is.finite(tpvi)) %>% group_by(year) %>%
+    mutate(scoring = (scoring + 50 + 20 * season_z(points / (minutes * shot_tempo))) / 2) %>%
+    ungroup()
+  scores$tpvi <- as.vector(as.matrix(scores[names(tpvi_weights)]) %*% tpvi_weights)
+  bind_rows(scores, filter(x, !is.finite(tpvi))) %>% arrange(playerID, year)
+}
+
+classic_careers <- function(x) {
+  rated <- x %>% filter(is.finite(tpvi)) %>% arrange(playerID, year) %>% group_by(playerID)
+  peaks <- rated %>% summarise(peak_year = year[which.max(tpvi)], peak = max(tpvi))
+  primes <- rated %>%
+    mutate(end = lead(year, 4),
+           value = (tpvi + lead(tpvi) + lead(tpvi, 2) + lead(tpvi, 3) + lead(tpvi, 4)) / 5) %>%
+    filter(end == year + 4) %>%
+    summarise(prime_start = year[which.max(value)], prime = max(value))
+  career_ranks(x) %>% left_join(peaks, by = "playerID") %>% left_join(primes, by = "playerID") %>%
+    mutate(peak_rank = min_rank(-peak), prime_rank = min_rank(-prime),
+           across(c(peak, prime), ~ round(.x, 2)))
 }

@@ -1,0 +1,17 @@
+"label","k","n","shared20","shared100","first_A","A","first_plus","plus","old_A","old_plus"
+"fallback","seasons",19057,13,84,"Wilt Chamberlain",93.8389769125463,"Wilt Chamberlain",93.8389769125463,20,26
+"fallback","total",3252,18,93,"LeBron James",1922.48309761022,"LeBron James",1889.9209929113,,
+"fallback","average",1676,19,88,"Nikola Jokić",87.2652099427968,"Wilt Chamberlain",85.2440587113678,,
+"fallback","prime",1545,16,86,"Nikola Jokić",92.1309905239974,"Wilt Chamberlain",89.821944338355,,
+"covered","seasons",16005,13,82,"Nikola Jokić",93.331415395311,"Michael Jordan",91.8460856336622,0,0
+"covered","total",2714,19,97,"LeBron James",1922.48309761022,"LeBron James",1889.9209929113,,
+"covered","average",1397,18,85,"Nikola Jokić",87.2652099427968,"Nikola Jokić",83.6907023968007,,
+"covered","prime",1282,17,87,"Nikola Jokić",92.1309905239974,"Michael Jordan",89.0224527390945,,
+"aligned","seasons",19057,13,82,"Wilt Chamberlain",93.8389769125463,"Michael Jordan",94.901351589479,20,15
+"aligned","total",3252,18,95,"LeBron James",1922.48309761022,"LeBron James",1956.2722658962,,
+"aligned","average",1676,19,88,"Nikola Jokić",87.2652099427968,"Nikola Jokić",86.8153623878882,,
+"aligned","prime",1545,17,88,"Nikola Jokić",92.1309905239974,"LeBron James",92.345571343149,,
+"from1973","seasons",19057,14,85,"Wilt Chamberlain",93.8389769125463,"Wilt Chamberlain",93.8389769125463,20,25
+"from1973","total",3252,18,93,"LeBron James",1922.48309761022,"LeBron James",1889.9209929113,,
+"from1973","average",1676,19,88,"Nikola Jokić",87.2652099427968,"Wilt Chamberlain",85.2440587113678,,
+"from1973","prime",1545,16,87,"Nikola Jokić",92.1309905239974,"Wilt Chamberlain",89.821944338355,,
