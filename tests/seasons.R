@@ -1,11 +1,11 @@
 library(dplyr)
 source("R/seasons.R")
 seasons <- build_seasons("data/Stats_Extended_Before_2013")
-unknown <- c(1946:1949, 1998, 2010, 2011)
+unknown <- c(1946:1949, 1998, 2010:2025)
 stopifnot(
-  nrow(seasons) == 18295,
+  sum(seasons$year <= 2011) == 18295,
   !anyDuplicated(seasons[c("playerID", "year")]),
-  sum(seasons$GP) == 1029284,
+  sum(seasons$GP[seasons$year <= 2011]) == 1029284,
   all((seasons$all_star == "Unknown") == (seasons$year %in% unknown)),
   !any(model_rows(seasons)$year %in% unknown),
   # 1,405 unique appearances minus four zero-GP seasons in the 1950s
@@ -56,4 +56,18 @@ stopifnot(
   !anyDuplicated(rank_seasons(index, "tpvi", TRUE)$playerID),
   identical(add_tpvi(select(seasons, -tpvi, -all_of(names(tpvi_weights))) %>%
     mutate(per_rating = 0, team_production_share = 0))$tpvi, seasons$tpvi)
+)
+
+modern <- filter(seasons, year >= 2012)
+careers <- career_ranks(seasons)
+stopifnot(
+  identical(sort(unique(modern$year)), 2012:2025),
+  nrow(modern) == 7411, sum(is.finite(modern$tpvi)) == 5436,
+  all(is.finite(modern$team_points)), all(modern$hall_of_fame == "Unknown"),
+  sum(modern$points) == sum(read.csv("data/modern/teams.csv")$o_pts),
+  identical(filter(careers, playerID == "jamesle01")$seasons, 23L),
+  identical(filter(careers, playerID == "curryst01")$seasons, 16L),
+  filter(modern, playerID == "curryst01", year == 2015)$points == 2375,
+  filter(modern, playerID == "jamesle01", year == 2012)$points == 2036,
+  filter(modern, playerID == "morrima03", year == 2012)$player_name == "Markieff Morris"
 )

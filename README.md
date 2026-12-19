@@ -16,7 +16,25 @@ NBA Legacy Lab is an R Shiny app for comparing players across eras, exploring th
 
 ## Data
 
-The repository includes two main data areas:
+The **Career TPVI** tab ranks players by summed TPVI or by mean TPVI over at least five qualifying seasons. Each qualifying season counts once. [Download the full career table](outputs/career_tpvi.csv). The first and last years in this table are qualifying season start years.
+
+### Regular-season data through 2025–26
+
+- `data/modern/` contains 2012–13 through 2025–26 regular-season team and player totals from [Sumitro Datta’s NBA, ABA & BAA Stats](https://www.kaggle.com/datasets/sumitrodatta/nba-aba-baa-stats) (Basketball Reference via Kaggle, CC0). The app uses the committed snapshot offline.
+- Source years are end years. The importer excludes the ongoing 2026–27 season and combined trade rows, checks all 30 teams and reconciles every team’s points to player stints. Known ID changes are mapped to historical IDs. Modern debuts use a separate ID namespace. The key stores the latest listed name and position.
+- Recognition coverage differs from stats coverage. Modern All-Star selections are not game appearances. Modern appearance and Hall of Fame labels remain unknown and the historical classifier excludes those seasons.
+
+To rebuild from the December 2026 snapshot, use the archive with SHA-256 `609982ccc316ebe60cf98289715aa61e313f64d03da6776d040820aad8dfe8b9`. The latest download may change.
+
+```sh
+curl -fL https://api.kaggle.com/v1/datasets/download/sumitrodatta/nba-aba-baa-stats -o /tmp/nba.zip
+python3 scripts/import_modern.py /tmp/nba.zip
+Rscript tests/seasons.R
+Rscript scripts/export_careers.R
+Rscript scripts/export_visuals.R
+```
+
+### Legacy sources
 
 - `data/Stats_Extended_Before_2013/` contains CSV files for historical NBA player, team, coach, award, playoff, Hall of Fame, draft, and All-Star records.
 - `data/Stats_Extended_2013_Beyond/` contains Excel files with player totals, per-game, per-36, per-100, and advanced statistics for 2013-14 and 2014-15.
@@ -35,9 +53,9 @@ Core historical files include:
 
 The Shiny app and model export share [R/seasons.R](R/seasons.R). Run `Rscript tests/seasons.R` from the project root to validate the bundled data.
 
-- Each year denotes the start of the season. The historical view covers 1946–47 through 2011–12. The later spreadsheets are separate.
+- Each year denotes the start of the season. The legacy CSVs cover 1946–47 through 2011–12. The later spreadsheets are separate.
 - We combine NBA team stints before calculating rates. For traded players, team shares use full-season team totals weighted by games played for each team. Players who crossed conferences appear under Multiple.
-- The All-Star file contains game appearances. We reconcile historical ID differences, including the shared Johnson ID. Years without NBA game records (1946–49, 1998, 2010 and 2011) remain visible as Unknown and are excluded from modeling. A year with records can still have incomplete coverage.
+- The All-Star file contains game appearances. We reconcile historical ID differences, including the shared Johnson ID. Years without NBA game records (1946–49, 1998 and 2010 onward) remain visible as Unknown and are excluded from modeling. A year with records can still have incomplete coverage.
 
 ## TallData Player Value Index (TPVI)
 
@@ -72,7 +90,7 @@ We tested the initial weights and then reduced scoring to 15%, distributing the 
 - **Overlap.** Scoring correlates .62 with the original team production share percentile and .51 with minutes per game. Role and availability correlate .47. Playmaking and possession correlate −.64. Removing scoring entirely raised pooled WAR correlation from .811 to .837. We retain scoring as a distinct basketball contribution pending independent testing.
 - **Position.** Using the first listed position, centers averaged 49.4, forwards 50.1 and guards 50.2. Their respective shares reaching the overall top decile were 12.6%, 10.3% and 8.7%. Nine seasons lacked position. Similar means do not establish parity at the top.
 - **Defense.** A separate trial assigned 5% each to steal and block rates per minute, retaining 90% TPVI. Defensive RAPTOR correlation rose from .247 to .318 in 1977–99 and .160 to .227 in 2000–11. These events miss positioning and deterrence. The trial stays outside the main score until coverage and broader defensive evidence improve.
-- **Next test.** Freeze these weights before testing 2012–13 onward with new seasons and lineup-based impact data. Compare position and era gaps again. Player identities and top-20 diversity are diagnostic only.
+- **Next test.** Keep the weights frozen while testing 2012–13 onward with new seasons and lineup-based impact data. Compare position and era gaps again. Player identities and top-20 diversity are diagnostic only.
 
 Reproduce with the [FiveThirtyEight historical RAPTOR file](https://github.com/fivethirtyeight/data/tree/master/nba-raptor) and the bundled NBA data. The app does not download external data.
 

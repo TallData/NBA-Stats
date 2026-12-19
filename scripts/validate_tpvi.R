@@ -1,7 +1,7 @@
 library(dplyr)
 source("R/seasons.R")
 dir <- "data/Stats_Extended_Before_2013"
-s <- filter(build_seasons(dir), is.finite(tpvi))
+s <- filter(build_seasons(dir), year < 2012, is.finite(tpvi))
 components <- names(tpvi_weights)
 s <- mutate(s,
   initial = as.vector(as.matrix(s[components]) %*% initial_weights),

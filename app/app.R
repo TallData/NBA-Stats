@@ -131,6 +131,7 @@ plot_similar_player_map <- function(data, selected_player) {
 
 data_dir <- file.path("..", "data", "Stats_Extended_Before_2013")
 player_seasons <- build_seasons(data_dir)
+careers <- career_ranks(player_seasons)
 available_years <- sort(unique(player_seasons$year))
 model_data <- model_rows(player_seasons)
 
@@ -237,6 +238,13 @@ ui <- fluidPage(
           tableOutput("leaderboard")
         ),
         tabPanel(
+          "Career TPVI",
+          h3("Career leaders through 2025–26"),
+          tags$p("These rankings use all qualifying seasons regardless of sidebar filters. Averages require five rated seasons. Totals sum season scores and reward longevity."),
+          radioButtons("career_metric", NULL, c("Total" = "total_rank", "Average" = "average_rank"), inline = TRUE),
+          tableOutput("career_leaders")
+        ),
+        tabPanel(
           "Value Map",
           h3("Scoring vs. TPVI"),
           plotOutput("efficiency_plot", height = 520)
@@ -244,6 +252,7 @@ ui <- fluidPage(
         tabPanel(
           "Recognition Gap",
           h3("TPVI by recognition outcome"),
+          tags$p("All-Star game appearances stop in 2009–10. Later seasons have unknown recognition status."),
           plotOutput("all_star_plot", height = 360),
           plotOutput("hall_of_fame_plot", height = 360)
         ),
@@ -314,8 +323,17 @@ server <- function(input, output, session) {
       pull(player_name)
 
     selected <- if (length(choices) > 0) choices[1] else character(0)
-    updateSelectInput(session, "player", choices = choices, selected = selected)
+    updateSelectizeInput(session, "player", choices = choices, selected = selected, server = TRUE)
   })
+
+  output$career_leaders <- renderTable({
+    req(input$career_metric)
+    careers %>%
+      filter(.data[[input$career_metric]] <= 20) %>%
+      arrange(.data[[input$career_metric]]) %>%
+      transmute(Rank = .data[[input$career_metric]], Player = player_name,
+                Seasons = seasons, Average = average, Total = total)
+  }, digits = 2, striped = TRUE)
 
   output$leaderboard <- renderTable({
     req(input$metric)
@@ -538,8 +556,8 @@ server <- function(input, output, session) {
         `Best PPG` = round(max(points_per_game, na.rm = TRUE), 1),
         `Best TPVI` = if (any(is.finite(tpvi))) round(max(tpvi, na.rm = TRUE), 1) else NA_real_,
         `Best Efficiency` = round(max(simple_efficiency, na.rm = TRUE), 2),
-        `All-Star Seasons` = sum(all_star == "All-Star", na.rm = TRUE),
-        `Hall of Fame` = ifelse(any(hall_of_fame == "Hall of Fame"), "Hall of Fame", "Not Hall of Fame")
+        `Known All-Star games` = if (all(all_star == "Unknown")) NA_integer_ else sum(all_star == "All-Star"),
+        `Hall of Fame` = ifelse(any(hall_of_fame == "Hall of Fame"), "Hall of Fame", "Unverified")
       )
   }, bordered = TRUE, spacing = "s")
 

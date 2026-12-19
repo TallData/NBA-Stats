@@ -1,0 +1,5 @@
+library(dplyr)
+source("R/seasons.R")
+seasons <- build_seasons("data/Stats_Extended_Before_2013")
+careers <- career_ranks(seasons)
+write.csv(careers, "outputs/career_tpvi.csv", row.names = FALSE, na = "")

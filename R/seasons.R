@@ -36,6 +36,16 @@ build_seasons <- function(data_dir) {
   all_stars <- read.csv(file.path(data_dir, "basketball_player_allstar.csv"))
   hall_of_fame <- read.csv(file.path(data_dir, "basketball_hof.csv"))
 
+  modern <- file.path(dirname(data_dir), "modern")
+  players <- bind_rows(players, read.csv(file.path(modern, "players.csv")) %>%
+                         mutate(lgID = "NBA"))
+  teams <- bind_rows(teams, read.csv(file.path(modern, "teams.csv")) %>%
+                       mutate(lgID = "NBA"))
+  newcomers <- read.csv(file.path(modern, "key.csv"), fileEncoding = "UTF-8") %>%
+    filter(startsWith(bioID, "modern_")) %>%
+    mutate(lastName = "")
+  player_key <- bind_rows(player_key, newcomers)
+
   # The game log and player table use different IDs for some players.
   # Magic and Marques even share an ID in the 1979 game log.
   aliases <- c(
@@ -121,7 +131,7 @@ build_seasons <- function(data_dir) {
         is.na(all_star) ~ "Not All-Star",
         TRUE ~ all_star
       ),
-      hall_of_fame = ifelse(is.na(hall_of_fame), "Not Hall of Fame", hall_of_fame),
+      hall_of_fame = case_when(year >= 2012 ~ "Unknown", is.na(hall_of_fame) ~ "Not Hall of Fame", TRUE ~ hall_of_fame),
       minutes_per_game = safe_divide(minutes, GP),
       points_per_game = safe_divide(points, GP),
       rebounds_per_game = safe_divide(rebounds, GP),
@@ -226,4 +236,18 @@ add_tpvi <- function(data) {
   eligible$tpvi <- as.vector(as.matrix(eligible[names(tpvi_weights)]) %*% tpvi_weights)
   left_join(data, select(eligible, playerID, year, all_of(names(tpvi_weights)), tpvi),
             by = c("playerID", "year"))
+}
+
+career_ranks <- function(seasons) {
+  careers <- seasons %>%
+    filter(is.finite(tpvi)) %>%
+    group_by(playerID, player_name) %>%
+    summarise(first_year = min(year), last_year = max(year), seasons = n(),
+              average = mean(tpvi), total = sum(tpvi), .groups = "drop") %>%
+    mutate(total_rank = min_rank(desc(total)),
+           average_rank = min_rank(desc(if_else(seasons >= 5, average, NA_real_))),
+           across(c(average, total), ~ round(.x, 2))) %>%
+    arrange(total_rank)
+  stopifnot(!anyDuplicated(careers$playerID))
+  careers
 }
