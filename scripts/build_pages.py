@@ -20,4 +20,11 @@ data = dict(
     defense=load('defense/ratings', 'season player pos rank tdi events rebounding suppression rim onoff team versatility difficulty')
 )
 assert len(data['seasons']) == 19057 and len(data['defense']) == 1252
+stats = {(r['playerID'],r['year']):r for r in load('season_lines','playerID year tmID GP points rebounds assists')}
+assert len(stats) == len(data['seasons'])
+for row in data['seasons']:
+    s = stats.pop((row['playerID'],row['year']))
+    row['team'] = s['tmID']
+    row['games'] = int(s['GP'])
+    row['line'] = [round(int(s[k])/row['games'], 1) for k in ('points','rebounds','assists')]
 (dest / 'ratings.json').write_text(json.dumps(data, separators=(',', ':')))

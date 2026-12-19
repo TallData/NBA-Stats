@@ -11,17 +11,54 @@ const table = (fields, rows) => '<table><thead><tr>'+fields.map(h=>'<th>'+h+'</t
 const normalize = s => s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().trim();
 const metrics = [['total','Total'],['average','Average'],['peak','Peak'],['prime','Prime']];
 const search = '<label>Find a player<input id="query" type="search" placeholder="Player name"></label>';
+function leaderboard(out, rows, seasons) {
+  out.innerHTML='<div class="meta"><b>'+rows.length.toLocaleString()+' seasons</b><span>Choose a player to see their career</span><a href="#methods">How TPVI works</a></div>'+
+    '<table class="leaders"><thead><tr><th>Rank</th><th>Player</th><th>Season</th><th>Team</th><th>GP</th><th>PPG</th><th>RPG</th><th>APG</th><th>TPVI ↓</th></tr></thead><tbody></tbody></table><button class="more">Show more seasons</button>';
+  const body=out.querySelector('tbody');
+  const more=out.querySelector('.more');
+  let limit=0;
+  more.onclick=()=>{
+    const page=rows.slice(limit,limit+25);
+    body.insertAdjacentHTML('beforeend',page.map(([rank,name,year,points,r],i)=>
+      '<tr><td>'+rank+'</td><td><button aria-expanded="false" data-index="'+(limit+i)+'">'+escapeText(name)+'</button></td><td>'+year+'</td><td>'+escapeText(r.team)+'</td><td>'+r.games+'</td>'+
+      r.line.map((n,j)=>'<td style="--heat:'+Math.min(.46,.46*n/[36,17,12][j])+'">'+n.toFixed(1)+'</td>').join('')+
+      '<td><b>'+points+'</b></td></tr>').join(''));
+    limit+=page.length;
+    more.hidden=limit>=rows.length;
+  };
+  more.onclick();
+  body.onclick=e=>{
+    const button=e.target.closest('button');
+    if(!button) return;
+    const close=button.getAttribute('aria-expanded')==='true';
+    body.querySelector('.curve')?.remove();
+    body.querySelector('[aria-expanded=true]')?.setAttribute('aria-expanded','false');
+    if(close) return;
+    button.setAttribute('aria-expanded','true');
+    const r=rows[+button.dataset.index][4];
+    const history=seasons.filter(s=>s.playerID===r.playerID).sort((a,b)=>a.year-b.year);
+    const first=+history[0].year, last=+history.at(-1).year;
+    const x=s=>last===first?260:34+450*(s.year-first)/(last-first);
+    const y=s=>115-s.hybrid;
+    const lines=history.map((s,i)=>((i&&s.year-history[i-1].year===1)?'L':'M')+x(s)+' '+y(s)).join(' ');
+    const marks=history.map(s=>'<circle cx="'+x(s)+'" cy="'+y(s)+'" r="'+(s===r?6:3.5)+'" fill="'+(s===r?'#eb581b':'#00766e')+'"><title>'+season(s.year)+' · '+score(s.hybrid)+'</title></circle>').join('');
+    const chart='<svg viewBox="0 0 520 142" role="img" aria-label="Career TPVI by season"><path stroke="#c9d5d2" d="M34 15H484 M34 65H484 M34 115H484"/><text x="1" y="19">100</text><text x="8" y="69">50</text><text x="17" y="119">0</text><path fill="none" stroke="#00766e" stroke-width="2.5" d="'+lines+'"/>'+marks+
+      '<text x="34" y="135">'+season(first)+'</text>'+(first===last?'':'<text x="484" y="135" text-anchor="end">'+season(last)+'</text>')+'</svg>';
+    button.closest('tr').insertAdjacentHTML('afterend','<tr class="curve"><td colspan="9"><div><aside><b>'+escapeText(r.player_name)+'</b><br>'+season(r.year)+' · '+escapeText(r.team)+' · '+r.games+' games<br>'+r.line.map((n,j)=>n+[' PPG',' RPG',' APG'][j]).join(' · ')+'<br><strong>● '+score(r.hybrid)+' TPVI</strong></aside>'+chart+'</div></td></tr>');
+  };
+}
+
 function view({seasons, careers, defense}) {
   // Preserve source IDs and scores while making both names searchable.
   for (const rows of [seasons, careers]) for (const row of rows) {
-    if (row.playerID === "johnsma02") row.player_name = "Magic Johnson (Earvin Johnson)";
+    if (row.playerID === "johnsma02") row.player_name = "Magic Johnson";
   }
   const links = [...document.querySelectorAll('nav a')];
   const active = links.find(a=>a.hash===location.hash) || links[0];
   links.forEach(a=>a.toggleAttribute('aria-current',a===active));
   active.setAttribute('aria-current','page');
-  function panel(title, note, controls='', label='TPVI 2.0 / Classic') {
-    main.innerHTML='<div class="eyebrow">'+label+'</div><h2>'+title+'</h2><p>'+note+'</p>'+
+  function panel(title, note, controls='', label='NBA   /   TPVI 2.0 Classic') {
+    main.innerHTML='<div class="intro"><div><div class="eyebrow">'+label+'</div><h1>'+title+'</h1><p>'+note+'</p></div><img src="arc.svg" alt=""></div>'+
       (controls?'<div class="filters">'+controls+'</div>':'')+'<div id="results"></div>';
     return document.getElementById('results');
   }
@@ -65,7 +102,7 @@ function view({seasons, careers, defense}) {
     select('Season','year',coverage.map(y=>[y,y]))+search,'Independent research / Beta'):
     career?panel('Career leaders','Average requires five rated seasons. Prime uses five consecutive rated seasons.',
       select('Rank by','metric',metrics)+search):
-    panel('Season leaders','Explore 19,057 rated seasons. Each Classic score compares a player with peers from the same season.',
+    panel('The Best Seasons In NBA History','Compare 19,057 player-seasons from 1951–52 through 2025–26. TallData’s Player Value Index (TPVI) rates each player against the league that year.',
       select('Season','year',[['','All seasons'],...years.map(y=>[y,season(y)])])+search+
       select('Show','scope',[['all','All performances'],['peak','Best per player']]));
   interactive(()=>{
@@ -81,11 +118,12 @@ function view({seasons, careers, defense}) {
     }else{
       const seen=new Set(), year=value('year'), peak=value('scope')==='peak';
       rows=seasons.filter(r=>(!year||r.year===year)&&(!peak||(!seen.has(r.playerID)&&seen.add(r.playerID))))
-        .map((r,i)=>[i+1,r.player_name,season(r.year),score(r.hybrid)]);
+        .map((r,i)=>[i+1,r.player_name,season(r.year),score(r.hybrid),r]);
     }
     const q=normalize(value('query'));
-    if(q) rows=rows.filter(r=>normalize(r[1]).includes(q));
+    if(q) rows=rows.filter(r=>normalize(r[1]+(r[1]==='Magic Johnson'?' Earvin Johnson':'')).includes(q));
     if(!rows.length){out.innerHTML='<p>No matching players. Try another name or filter.</p>';return;}
+    if(!tdi && !career) return leaderboard(out,rows,seasons);
     out.innerHTML='<div class="podium">'+rows.slice(0,3).map(([rank,name,detail,n])=>
       '<div class="card"><div class="eyebrow">#'+rank+' / '+detail+(career&&['total','average'].includes(metric)?' seasons':'')+'</div><h3>'+escapeText(name)+'</h3><strong>'+n+'</strong></div>').join('')+'</div>';
     if(tdi){
