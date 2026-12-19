@@ -39,6 +39,16 @@ The Shiny app and model export share [R/seasons.R](R/seasons.R). Run `Rscript te
 - We combine NBA team stints before calculating rates. For traded players, team shares use full-season team totals weighted by games played for each team. Players who crossed conferences appear under Multiple.
 - The All-Star file contains game appearances. We reconcile historical ID differences, including the shared Johnson ID. Years without NBA game records (1946–49, 1998, 2010 and 2011) remain visible as Unknown and are excluded from modeling. A year with records can still have incomplete coverage.
 
+## PER-inspired leaderboard
+
+The default leaderboard and top 20 chart compare production per minute. The full list allows repeat seasons. **Best season per player** keeps the highest qualifying season for each player after filtering. The original TallData Efficiency Score remains available and still drives the model.
+
+This custom rating borrows the 15-point league average from PER and uses a simplified Game Score formula. It is not official PER.
+
+1. Compute points + 0.4 × made field goals − 0.7 × field goal attempts − 0.4 × missed free throws + 0.45 × rebounds + 0.7 × assists − 0.4 × personal fouls. Use total rebounds and omit steals, blocks and turnovers because early records lack consistent coverage.
+2. Divide by minutes and by team shooting opportunities per player-minute, estimated as (FGA + 0.44 × FTA) / total team player-minutes. This approximates tempo without full possession data. Weight team rates by minutes for traded players.
+3. Multiply by 15 and divide by the season’s minutes-weighted mean rate before applying filters. Seasons without usable minutes or tempo remain unrated. Coverage starts in 1951–52.
+
 ## TallData Efficiency Score
 
 The project now includes a branded custom metric: **TallData Efficiency Score**.
@@ -180,7 +190,7 @@ The app and export scripts produce shareable visual assets for the core story.
 
 ### Top 20 Efficiency Seasons
 
-![Top 20 TallData Efficiency Seasons](outputs/charts/top_20_efficiency_seasons.png)
+![Top 20 PER-inspired seasons](outputs/charts/top_20_efficiency_seasons.png)
 
 ### Efficiency By Era
 

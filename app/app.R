@@ -4,21 +4,21 @@ library(ggplot2)
 
 source("../R/seasons.R", local = TRUE)
 
-plot_top_efficiency_seasons <- function(data) {
-  top_seasons <- data %>%
-    filter(!is.na(tall_data_efficiency_score)) %>%
-    arrange(desc(tall_data_efficiency_score)) %>%
+plot_top_efficiency_seasons <- function(data, best_only = FALSE) {
+  top_seasons <- rank_seasons(data, "per_rating", best_only) %>%
     head(20) %>%
-    mutate(season_label = paste(player_name, year, sep = ", "))
+    mutate(season_label = sprintf("%s   %d–%02d", player_name, year, (year + 1) %% 100))
 
-  ggplot(top_seasons, aes(x = reorder(season_label, tall_data_efficiency_score), y = tall_data_efficiency_score, fill = all_star)) +
-    geom_col(width = 0.72) +
+  ggplot(top_seasons, aes(x = reorder(season_label, per_rating), y = per_rating)) +
+    geom_col(width = 0.72, fill = "#175878") +
+    geom_hline(yintercept = 15, colour = "#ED983B", linetype = "dashed") +
+    geom_text(aes(label = sprintf("%.1f", per_rating)), hjust = -0.2, size = 3.5) +
+    scale_y_continuous(expand = expansion(mult = c(0, 0.12))) +
     coord_flip() +
     labs(
-      x = NULL,
-      y = "TallData Efficiency Score",
-      fill = "Selection",
-      title = "Top 20 TallData Efficiency Seasons"
+      x = NULL, y = "TallData rating",
+      title = if (best_only) "Peak seasons by player" else "Top efficiency seasons",
+      subtitle = "PER-inspired rating  •  Dashed line marks the league average of 15"
     ) +
     theme_minimal(base_size = 13)
 }
@@ -199,7 +199,7 @@ ui <- fluidPage(
         "Season range",
         min = min(available_years),
         max = max(available_years),
-        value = c(max(min(available_years), 1990), max(available_years)),
+        value = range(available_years),
         sep = ""
       ),
       selectInput(
@@ -214,6 +214,7 @@ ui <- fluidPage(
         "metric",
         "Leaderboard metric",
         choices = c(
+          "PER-inspired rating" = "per_rating",
           "TallData Efficiency Score" = "tall_data_efficiency_score",
           "Simple efficiency" = "simple_efficiency",
           "Points per game" = "points_per_game",
@@ -222,8 +223,9 @@ ui <- fluidPage(
           "Assist / turnover" = "assist_turnover",
           "Team point share" = "team_point_share"
         ),
-        selected = "tall_data_efficiency_score"
+        selected = "per_rating"
       ),
+      checkboxInput("best_only", "Best season per player", FALSE),
       selectInput("player", "Highlight player", choices = NULL),
       width = 3
     ),
@@ -232,6 +234,7 @@ ui <- fluidPage(
         tabPanel(
           "Leaderboard",
           h3("Top value seasons"),
+          tags$p("The PER-inspired rating measures production per minute with a team tempo adjustment. The league average is 15 each season. Ratings start in 1951–52 and differ from official PER."),
           tableOutput("leaderboard")
         ),
         tabPanel(
@@ -315,12 +318,13 @@ server <- function(input, output, session) {
   output$leaderboard <- renderTable({
     req(input$metric)
 
-    filtered_data() %>%
-      filter(!is.na(.data[[input$metric]])) %>%
-      arrange(desc(.data[[input$metric]])) %>%
+    ranked <- rank_seasons(filtered_data(), input$metric, isTRUE(input$best_only))
+    validate(need(nrow(ranked), "No rated seasons match these filters. Try a wider range or another metric."))
+    ranked %>%
       transmute(
         Season = year,
         Player = player_name,
+        `PER-inspired` = round(per_rating, 1),
         Team = tmID,
         Conference = conference,
         `All-Star` = all_star,
@@ -400,7 +404,8 @@ server <- function(input, output, session) {
   output$top_efficiency_seasons_plot <- renderPlot({
     data <- filtered_data()
     req(nrow(data) > 0)
-    plot_top_efficiency_seasons(data)
+    validate(need(any(is.finite(data$per_rating)), "Ratings require recorded minutes from 1951–52 onward."))
+    plot_top_efficiency_seasons(data, isTRUE(input$best_only))
   })
 
   output$efficiency_by_era_plot <- renderPlot({

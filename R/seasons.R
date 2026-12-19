@@ -13,6 +13,22 @@ season_z <- function(value) {
 }
 
 
+# Use the same box-score categories across eras. Team shooting possessions
+# per player-minute proxy tempo where full possession records are absent.
+rate_seasons <- function(data) {
+  data %>%
+    group_by(year) %>%
+    mutate(
+      production = points + 0.4 * fgMade - 0.7 * fgAttempted -
+        0.4 * (ftAttempted - ftMade) + 0.45 * rebounds + 0.7 * assists - 0.4 * PF,
+      rate = safe_divide(production, minutes * shot_tempo),
+      per_rating = 15 * rate / weighted.mean(rate, minutes, na.rm = TRUE),
+      per_rating = if_else(is.finite(per_rating), per_rating, NA_real_)
+    ) %>%
+    ungroup() %>%
+    select(-production, -rate)
+}
+
 build_seasons <- function(data_dir) {
   players <- read.csv(file.path(data_dir, "basketball_players.csv"))
   player_key <- read.csv(file.path(data_dir, "basketball_master.csv"))
@@ -51,6 +67,12 @@ build_seasons <- function(data_dir) {
     transmute(playerID = hofID, hall_of_fame = "Hall of Fame") %>%
     distinct(playerID, .keep_all = TRUE)
 
+  tempo <- players %>%
+    filter(lgID == "NBA", GP > 0) %>%
+    group_by(year, tmID) %>%
+    summarise(shot_tempo = safe_divide(sum(fgAttempted + 0.44 * ftAttempted),
+                                       sum(minutes)), .groups = "drop")
+
   player_seasons <- players %>%
     filter(lgID == "NBA", GP > 0) %>%
     left_join(
@@ -75,6 +97,7 @@ build_seasons <- function(data_dir) {
         ),
       by = c("year", "tmID")
     ) %>%
+    left_join(tempo, by = c("year", "tmID")) %>%
     group_by(playerID, year) %>%
     summarise(
       player_name = first(player_name),
@@ -83,7 +106,8 @@ build_seasons <- function(data_dir) {
       conference = if (n_distinct(conference) == 1) first(conference) else "Multiple",
       # Estimate a blended full-season team denominator for traded players.
       across(c(team_points, team_fga, team_assists), ~ weighted.mean(.x, GP)),
-      across(c(GP, minutes, points, rebounds, assists, steals, blocks, turnovers,
+      shot_tempo = weighted.mean(shot_tempo, minutes),
+      across(c(GP, PF, minutes, points, rebounds, assists, steals, blocks, turnovers,
                fgAttempted, fgMade, ftAttempted, ftMade), sum),
       .groups = "drop"
     ) %>%
@@ -137,7 +161,7 @@ build_seasons <- function(data_dir) {
     ) %>%
     ungroup() %>%
     filter(!is.na(year), !is.na(GP), GP > 0)
-  player_seasons
+  rate_seasons(player_seasons)
 }
 
 model_features <- c(
@@ -156,4 +180,11 @@ model_rows <- function(player_seasons) {
   player_seasons %>%
     filter(all_star != "Unknown", if_all(all_of(model_features), is.finite)) %>%
     mutate(all_star_flag = all_star == "All-Star")
+}
+
+rank_seasons <- function(data, metric, best_only = FALSE) {
+  ranked <- data %>%
+    filter(is.finite(.data[[metric]])) %>%
+    arrange(desc(.data[[metric]]), desc(minutes), playerID, year)
+  if (best_only) distinct(ranked, playerID, .keep_all = TRUE) else ranked
 }

@@ -31,3 +31,18 @@ stopifnot(
   iverson$points_per_game == 1709 / 65,
   setequal(strsplit(iverson$tmID, "/")[[1]], c("PHI", "DEN"))
 )
+
+rated <- filter(seasons, is.finite(per_rating))
+averages <- rated %>% group_by(year) %>%
+  summarise(rating = weighted.mean(per_rating, minutes))
+qualified <- filter(rated, GP >= 20, minutes_per_game >= 10)
+all_years <- rank_seasons(qualified, "per_rating")
+peaks <- rank_seasons(qualified, "per_rating", TRUE)
+stopifnot(
+  min(rated$year) == 1951, all(rated$minutes > 0),
+  all(abs(averages$rating - 15) < 1e-8),
+  !anyDuplicated(peaks$playerID),
+  identical(peaks, distinct(all_years, playerID, .keep_all = TRUE)),
+  n_distinct(head(all_years$playerID, 20)) >
+    n_distinct(head(rank_seasons(qualified, "tall_data_efficiency_score")$playerID, 20))
+)
