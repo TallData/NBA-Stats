@@ -43,3 +43,12 @@ h2{margin:6px 0 8px}.filters,.pair{display:flex;flex-wrap:wrap;align-items:cente
  .table>tbody>tr>td:nth-child(2){white-space:normal;min-width:125px}
  #leaderboard td:nth-child(2),#career_leaders td:nth-child(2){position:sticky;left:0;background:#fff}
 }
+.guide{max-width:780px;margin:auto;line-height:1.65}
+.guide h3{margin:32px 0 12px;font-size:22px}
+.guide p{max-width:none;margin:12px 0}
+.guide b,.guide strong{color:#103941}
+.guide .table{white-space:normal;width:100%;table-layout:fixed}
+.guide .table td,.guide .table th{overflow-wrap:anywhere;text-align:right;min-width:0}
+.guide .table :first-child:is(th,td){text-align:left}
+.guide .panelbox{background:#f4f7f6}
+@media(max-width:500px){.guide .table tr>:is(th,td){font-size:12px;padding:8px 3px}}

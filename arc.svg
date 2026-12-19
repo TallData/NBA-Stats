@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 202">
+<defs>
+ <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle r="1.15" cx="2" cy="2" fill="#112326"/></pattern>
+ <pattern id="grid" width="31" height="31" patternUnits="userSpaceOnUse"><path stroke="#cad5d4" fill="none" d="M0 31V0H31"/></pattern>
+ <clipPath id="ball"><circle r="68"/></clipPath>
+</defs>
+<path fill="url(#grid)" d="M18 19H398V186H18z"/>
+<path fill="#a9e3da" d="M18 186l51-50 40 15 58-64 39 20 72-69 48 35 67-49v162"/>
+<path stroke="#117d73" stroke-width="3" fill="none" d="M18 186l51-50 40 15 58-64 39 20 72-69 48 35 67-49"/>
+<g fill="white" stroke="#117d73" stroke-width="3"><circle cx="69" cy="136" r="5"/><circle cx="109" cy="151" r="5"/><circle cx="167" cy="87" r="5"/><circle cx="393" cy="24" r="5"/></g>
+<ellipse cx="270" cy="181" rx="96" ry="11" fill="url(#dots)"/>
+<g stroke="#15242a" stroke-width="2.5" fill="none"><path d="M87 76l93-26m-52 7 77-21M54 105l123-34m-32 60 41-11"/><path d="M325 20l9-15m4 31 24-13m-19 27 11-2"/></g>
+<g transform="translate(261 87) rotate(-30)" stroke="#15242a" stroke-width="4" fill="none">
+<circle r="68" fill="#ff7941"/>
+<g clip-path="url(#ball)">
+<path d="M-75 20Q-2 64 61-37L80 80H-80" fill="url(#dots)" stroke="none"/>
+<path d="M-75 2Q0-21 75 4M-1-75Q-26-10-2 75M-54-52C-12-34-23 27-53 55M51-55C-9-33 19 46 54 50"/>
+<path d="M-58-8Q-54-42-20-55" stroke="#ffcd93" stroke-width="5" stroke-linecap="round"/>
+</g></g></svg>
