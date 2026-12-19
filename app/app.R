@@ -2,19 +2,7 @@ library(shiny)
 library(dplyr)
 library(ggplot2)
 
-safe_divide <- function(numerator, denominator) {
-  ifelse(is.na(denominator) | denominator == 0, NA_real_, numerator / denominator)
-}
-
-season_z <- function(value) {
-  value_sd <- sd(value, na.rm = TRUE)
-
-  if (is.na(value_sd) || value_sd == 0) {
-    return(rep(0, length(value)))
-  }
-
-  (value - mean(value, na.rm = TRUE)) / value_sd
-}
+source("../R/seasons.R", local = TRUE)
 
 plot_top_efficiency_seasons <- function(data) {
   top_seasons <- data %>%
@@ -142,119 +130,9 @@ plot_similar_player_map <- function(data, selected_player) {
 }
 
 data_dir <- file.path("..", "data", "Stats_Extended_Before_2013")
-
-players <- read.csv(file.path(data_dir, "basketball_players.csv"))
-player_key <- read.csv(file.path(data_dir, "basketball_master.csv"))
-teams <- read.csv(file.path(data_dir, "basketball_teams.csv"))
-all_stars <- read.csv(file.path(data_dir, "basketball_player_allstar.csv"))
-hall_of_fame <- read.csv(file.path(data_dir, "basketball_hof.csv"))
-
-all_star_flags <- all_stars %>%
-  transmute(
-    playerID = player_id,
-    year = season_id,
-    all_star = ifelse(games_played > 0, "All-Star", "Not All-Star")
-  ) %>%
-  distinct(playerID, year, .keep_all = TRUE)
-
-hall_of_fame_flags <- hall_of_fame %>%
-  filter(category == "Player", !is.na(hofID), hofID != "") %>%
-  transmute(playerID = hofID, hall_of_fame = "Hall of Fame") %>%
-  distinct(playerID, .keep_all = TRUE)
-
-player_seasons <- players %>%
-  left_join(
-    player_key %>%
-      transmute(
-        playerID = bioID,
-        player_name = trimws(paste(useFirst, lastName)),
-        position = pos
-      ),
-    by = "playerID"
-  ) %>%
-  left_join(
-    teams %>%
-      transmute(
-        year,
-        tmID,
-        team_name = name,
-        conference = confID,
-        team_points = o_pts,
-        team_fga = o_fga,
-        team_assists = o_asts,
-        team_turnovers = o_to,
-        team_wins = won,
-        team_losses = lost
-      ),
-    by = c("year", "tmID")
-  ) %>%
-  left_join(all_star_flags, by = c("playerID", "year")) %>%
-  left_join(hall_of_fame_flags, by = "playerID") %>%
-  mutate(
-    player_name = ifelse(player_name == "" | is.na(player_name), playerID, player_name),
-    era = paste0(floor(year / 10) * 10, "s"),
-    all_star = ifelse(is.na(all_star), "Not All-Star", all_star),
-    hall_of_fame = ifelse(is.na(hall_of_fame), "Not Hall of Fame", hall_of_fame),
-    minutes_per_game = safe_divide(minutes, GP),
-    points_per_game = safe_divide(points, GP),
-    rebounds_per_game = safe_divide(rebounds, GP),
-    assists_per_game = safe_divide(assists, GP),
-    steals_per_game = safe_divide(steals, GP),
-    blocks_per_game = safe_divide(blocks, GP),
-    turnovers_per_game = safe_divide(turnovers, GP),
-    field_goal_attempts_per_game = safe_divide(fgAttempted, GP),
-    points_per_48 = safe_divide(points, minutes) * 48,
-    true_shooting = safe_divide(points, 2 * (fgAttempted + 0.44 * ftAttempted)),
-    assist_turnover = safe_divide(assists, turnovers),
-    team_point_share = safe_divide(points, team_points),
-    team_assist_share = safe_divide(assists, team_assists),
-    team_shot_share = safe_divide(fgAttempted, team_fga),
-    team_production_share = rowMeans(
-      cbind(team_point_share, team_assist_share, team_shot_share),
-      na.rm = TRUE
-    ),
-    simple_efficiency = safe_divide(
-      points + rebounds + assists + steals + blocks - (fgAttempted - fgMade) -
-        (ftAttempted - ftMade) - turnovers,
-      GP
-    )
-  ) %>%
-  group_by(year) %>%
-  mutate(
-    tall_data_efficiency_score = 50 + 10 * (
-      0.30 * season_z(points_per_game) +
-        0.18 * season_z(assists_per_game) +
-        0.18 * season_z(rebounds_per_game) +
-        0.12 * season_z(minutes_per_game) +
-        0.15 * season_z(team_production_share) +
-        0.12 * season_z(true_shooting) -
-        0.14 * season_z(turnovers_per_game) -
-        0.10 * season_z(field_goal_attempts_per_game)
-    )
-  ) %>%
-  ungroup() %>%
-  filter(!is.na(year), !is.na(GP), GP > 0)
-
+player_seasons <- build_seasons(data_dir)
 available_years <- sort(unique(player_seasons$year))
-
-model_features <- c(
-  "tall_data_efficiency_score",
-  "points_per_game",
-  "rebounds_per_game",
-  "assists_per_game",
-  "turnovers_per_game",
-  "field_goal_attempts_per_game",
-  "minutes_per_game",
-  "team_production_share",
-  "true_shooting"
-)
-
-model_data <- player_seasons %>%
-  mutate(
-    all_star_flag = all_star == "All-Star",
-    data_split_key = paste(playerID, year, tmID, sep = "_")
-  ) %>%
-  filter(if_all(all_of(model_features), ~ !is.na(.x)))
+model_data <- model_rows(player_seasons)
 
 set.seed(42)
 train_rows <- sample(seq_len(nrow(model_data)), size = floor(0.7 * nrow(model_data)))
@@ -383,14 +261,14 @@ ui <- fluidPage(
         tabPanel(
           "All-Star Predictor",
           h3("Model performance"),
-          tags$p("The model learns from recognized All-Star seasons, then flags players whose production looked similar even when they were not selected."),
+          tags$p("This retrospective model uses full-season totals and recorded All-Star game appearances. Seasons without game records are excluded. Selected players who missed the game may appear as nonparticipants."),
           tableOutput("model_summary"),
           h3("Logistic regression confusion matrix"),
           tableOutput("logistic_confusion"),
           h3("Random forest confusion matrix"),
           tableOutput("random_forest_confusion"),
           h3("Who should have been an All-Star?"),
-          tags$p("High-probability non-selections are the most shareable recognition-gap candidates."),
+          tags$p("These players had high model scores but no recorded appearance that season."),
           tableOutput("should_have_been_all_stars"),
           h3("Top prediction misses"),
           tableOutput("top_prediction_misses")
@@ -648,7 +526,7 @@ server <- function(input, output, session) {
     selected_player_data() %>%
       summarise(
         Seasons = n_distinct(year),
-        Teams = n_distinct(tmID),
+        Teams = n_distinct(unlist(strsplit(tmID, "/", fixed = TRUE))),
         `Career GP` = sum(GP, na.rm = TRUE),
         `Career Points` = sum(points, na.rm = TRUE),
         `Best PPG` = round(max(points_per_game, na.rm = TRUE), 1),
