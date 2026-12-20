@@ -106,7 +106,12 @@ def enrich(item, context, token):
     payload = {"model":"openai/gpt-4o-mini","temperature":0.2,"max_tokens":140,
                "messages":[{"role":"system","content":instruction},
                            {"role":"user","content":json.dumps({"recap":context,"facts":item["body"]})}]}
-    answer = request("https://models.github.ai/inference/chat/completions", payload, token)["choices"][0]["message"]["content"].strip()
+    if token=="local":
+        from local_writer import generate
+        response = generate(payload)
+    else:
+        response = request("https://models.github.ai/inference/chat/completions", payload, token)
+    answer = response["choices"][0]["message"]["content"].strip()
     if (not 10 <= len(answer.split()) <= 55 or re.search(r'[0-9<>*#@":/]|SKIP|www\.',answer,re.I)
         or not answer.endswith(".") or any(" ".join(answer.lower().split()[i:i+7]) in context.lower()
                                             for i in range(len(answer.split())-6))):
@@ -139,7 +144,7 @@ def refresh(path, day):
     old = json.loads(path.read_text()) if path.exists() else []
     index = {row["id"]:row for row in old}
     history = archive()
-    token = os.environ.get("MODELS_TOKEN")
+    token = "local" if os.environ.get("LOCAL_WRITER") else os.environ.get("MODELS_TOKEN")
     try:
         stories = list(coverage())
     except Exception:
