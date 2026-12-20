@@ -52,3 +52,5 @@ dialog{padding:14px}
 h2{font-size:30px}
 summary{font-size:20px}
 }
+.night,.insight{display:block;padding:14px 16px;border-left:4px solid #00857a;background:#eef7f5;margin-bottom:22px}
+.night{text-decoration:none}.night b{margin-right:14px}.night span{color:#47565b;font-size:14px;display:inline-block}

@@ -84,3 +84,18 @@ label:has(#left),label:has(#right){flex-basis:100%}
 .card h3{margin:4px 0 12px}
 footer{flex-wrap:wrap;gap:12px}.guide{margin:25px auto}
 }
+.league{gap:16px}
+.live-table td:first-child{font-weight:bold;color:#006e67}
+.live-table td:nth-child(2),.live-table th:nth-child(2){text-align:left}
+.live-table td:last-child{background:#fff1df;color:#963a08;font-weight:bold}
+.live-table tr:hover{background:#eff7f5}
+.live-table .gain{color:#006e67}.live-table .loss{color:#963a08}
+.live-table small{display:none}
+@media(max-width:1030px){.league+.edition{display:none}.league{gap:9px}}
+@media(max-width:760px){
+ .league{grid-template-columns:repeat(4,1fr);gap:0}
+ .league a{font-size:12px}
+ .live-table tr>:nth-child(n+3):nth-child(-n+7){display:none}
+ .live-table small{display:block;font:12px/1.4 Arial;color:#536165;text-transform:none}
+ .live-table td,.live-table th{padding:10px 3px}
+}
