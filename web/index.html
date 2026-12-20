@@ -5,7 +5,7 @@
 <title>TallData — Basketball, by the numbers</title>
 <meta name="description" content="Independent NBA research, game breakdowns and interactive rankings spanning 75 seasons of basketball.">
 <script>
-if(/^#(classic|careers|players|defense|analysis|methods)$/.test(location.hash)) location.replace('nba.html'+location.hash)
+if(/^#(current|classic|careers|players|defense|analysis|methods)$/.test(location.hash)) location.replace('nba.html'+location.hash)
 </script>
 <link rel="stylesheet" href="courtside.css">
 <link rel="stylesheet" href="publication.css">
@@ -32,16 +32,16 @@ if(/^#(classic|careers|players|defense|analysis|methods)$/.test(location.hash)) 
 <a class="story" href="nba.html#players"><div class="eyebrow">Interactive</div><h3>LeBron vs. Jordan, Season By Season →</h3></a>
 </aside>
 </div>
-<section id="tools"><h2>Explore the numbers</h2><div class="tiles">
+<section id="tools"><h2>Explore the numbers</h2><a class="night" href="nba.html#current"><b>2026–27 TPVI standings →</b> <span>Provisional · Updated after the nightly slate</span></a><div class="tiles">
 <a href="nba.html#classic"><b>Season leaders →</b>Compare 19,057 player-seasons.</a>
 <a href="nba.html#careers"><b>Career rankings →</b>Totals, peaks and five-year primes.</a>
 <a href="nba.html#players"><b>Player Lab →</b>Compare two career trajectories.</a>
 <a href="nba.html#defense"><b>Defense →</b>Eight factors in the TDI beta.</a>
 </div></section>
-<section id="games"><h2>NBA game notes</h2><p>Scoring breakdowns after the final buzzer. All dates Eastern. <a href="#policy">How we cover games</a></p>
+<section id="games"><h2>NBA game notes</h2><p>Game breakdowns and TPVI movement after the full nightly slate. All dates Eastern. <a href="#policy">How we cover games</a></p>
 <div id="feed" aria-live="polite">Loading game notes…</div>
 <button hidden id="more">More games</button></section>
-<section class="guide" id="policy"><h3>How we cover games</h3><p>Our summaries use ESPN’s final box scores. We check scoring totals, break down each team’s points and compare the winning team’s top scorer with their 2025–26 season when available. These are game observations. TPVI Classic remains a regular-season rating.</p>
+<section class="guide" id="policy"><h3>How we cover games</h3><p>Our summaries use ESPN’s final box scores. We check scoring totals, break down each team’s points and compare the winning team’s top scorer with their 2025–26 season when available. The nightly ranking uses all eligible regular-season games through the indicated date. Movement reflects changes across the league. TPVI Classic remains a regular-season rating.</p>
 <p>Notes marked “AI analysis” combine a recap with our calculations and, when available, matching CBS Sports coverage. For automated notes, AI selects a reporting angle and a takeaway from prewritten options. TallData calculates the figures. Automated interpretations can be wrong. Each note links to its sources. If generation is unavailable, we publish the statistical breakdown alone.</p></section>
 </main>
 <dialog aria-labelledby="storytitle"><form method="dialog"><button>Close ×</button></form><div class="guide" id="reader"></div></dialog>

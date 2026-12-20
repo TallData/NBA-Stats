@@ -24,6 +24,12 @@ with sync_playwright() as runtime:
                 assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
             if tab=="methods":
                 assert "Johnson" in page.locator("article").inner_text()
+        page.locator("nav a[href='#current']").click()
+        page.locator(".live-table tbody tr").first.wait_for()
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"),width
+        page.screenshot(path=f"/tmp/thisseason{width}.png")
+        page.locator("#query").fill("Reaves")
+        assert "Reaves" in page.locator(".live-table").inner_text()
         assert not errors,errors
         page.close()
         print(width,"passed")

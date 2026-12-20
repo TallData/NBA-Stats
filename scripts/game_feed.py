@@ -169,53 +169,27 @@ def match(game, stories):
     return None,None
 
 
-def refresh(path, day):
-    old = json.loads(path.read_text()) if path.exists() else []
-    index = {row["id"]:row for row in old}
-    history = archive()
-    token = "local" if os.environ.get("LOCAL_WRITER") else None
+def batch(old,date,events,summaries,history):
+    """Render one already closed slate from the same inputs as Classic."""
+    index={row["id"]:row for row in old}
+    token="local" if os.environ.get("LOCAL_WRITER") else None
     try:
-        stories = list(coverage())
+        stories=list(coverage()) if token else []
     except Exception:
-        stories = []
-    for date in (day,day-dt.timedelta(days=1)):
-        board = request(API+"scoreboard?dates="+date.strftime("%Y%m%d"))
-        for game in board["events"]:
-            gid = str(game["id"])
-            if game["status"]["type"]["name"]!="STATUS_FINAL" or game["season"]["type"] not in (2,3):
-                continue
-            prior = index.get(gid,{})
-            url, extra = match(game,stories)
-            if not gid.isdigit() or (prior.get("recap") and
-                    (prior.get("analysis") or not token or prior.get("attempted")) and
-                    (not url or prior.get("related"))):
-                continue
-            try:
-                item, excerpt = report(request(API+"summary?event="+gid), history)
-                if item["id"]!=gid or item["date"]!=str(date):
-                    raise ValueError("date or event mismatch")
-            except Exception as error:
-                print("Skipping",gid,type(error).__name__)
-                continue
-            try:
-                if url:
-                    item["related"] = url
-                    excerpt += " Additional CBS reporting: " + extra
-                if token and excerpt:
-                    item["attempted"] = True
-                enrich(item,excerpt,token)
-            except Exception as error:
-                print("Stats only",gid,type(error).__name__,getattr(error,"code",""))
-                token = None
-            if prior.get("analysis") and not item.get("analysis"):
-                continue
-            index[gid]=item
-            time.sleep(.4)
-    latest = sorted(index.values(),key=lambda g:(g["date"],g["id"]),reverse=True)[:60]
-    if latest and latest!=old:
-        path.write_text(json.dumps(latest,ensure_ascii=False,indent=2)+"\n")
-    print(len(latest),"games,",sum("analysis" in g for g in latest),"AI notes")
-
-
-if __name__=="__main__":
-    refresh(Path(sys.argv[1]),dt.datetime.now(EAST).date())
+        stories=[]
+    for game in events:
+        gid=game["id"]
+        item,excerpt=report(summaries[gid],history)
+        if item["id"]!=gid or item["date"]!=str(date):
+            raise ValueError("date or event mismatch")
+        try:
+            url,extra=match(game,stories)
+            if url:
+                item["related"]=url
+                excerpt+=" Additional CBS reporting: "+extra
+            enrich(item,excerpt,token)
+        except Exception as error:
+            print("Stats only",gid,type(error).__name__)
+            token=None
+        index[gid]=item
+    return sorted(index.values(),key=lambda g:(g["date"],g["id"]),reverse=True)[:60]

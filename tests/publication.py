@@ -25,7 +25,7 @@ with sync_playwright() as runtime:
         page.locator('#scores a').first.click()
         page.locator('details[open] table').wait_for()
         fits()
-        page.locator('#tools a').first.click()
+        page.locator('#tools a[href="nba.html#classic"]').first.click()
         page.locator('.leaders button').first.wait_for()
         page.goto(url+'#careers')
         page.locator('#metric').wait_for()
