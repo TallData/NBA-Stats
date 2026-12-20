@@ -1,0 +1,118 @@
+[
+  {
+    "id": "401910148",
+    "date": "2026-12-19",
+    "teams": [
+      [
+        "LAL",
+        114,
+        50,
+        36,
+        28,
+        55.1
+      ],
+      [
+        "DEN",
+        106,
+        52,
+        36,
+        18,
+        53.0
+      ]
+    ],
+    "headline": "LAL gained 10 points on free throws and won by 8",
+    "body": [
+      "LAL got 28 points from free throws to 18 for DEN. DEN led by 2 on all other scoring combined.",
+      "Accounting for the extra value of threes, LAL shot 55.1% on effective field goals and DEN shot 53.0%.",
+      "Austin Reaves scored 27 of LAL’s 114 points (23.7%). For context, Austin Reaves averaged 23.3 points per game in 2025–26 and rated 73.92 in TPVI Classic that season."
+    ],
+    "recap": "AP"
+  },
+  {
+    "id": "401910147",
+    "date": "2026-12-19",
+    "teams": [
+      [
+        "DAL",
+        128,
+        82,
+        24,
+        22,
+        58.2
+      ],
+      [
+        "CHI",
+        107,
+        48,
+        36,
+        23,
+        51.2
+      ]
+    ],
+    "headline": "DAL gained 34 points on two-point baskets and won by 21",
+    "body": [
+      "DAL got 82 points from two-point baskets to 48 for CHI. CHI led by 13 on all other scoring combined.",
+      "Accounting for the extra value of threes, DAL shot 58.2% on effective field goals and CHI shot 51.2%.",
+      "Cooper Flagg scored 48 of DAL’s 128 points (37.5%). For context, Cooper Flagg averaged 21.0 points per game in 2025–26 and rated 66.67 in TPVI Classic that season."
+    ],
+    "recap": "AP"
+  },
+  {
+    "id": "401910146",
+    "date": "2026-12-19",
+    "teams": [
+      [
+        "ATL",
+        99,
+        50,
+        39,
+        10,
+        48.4
+      ],
+      [
+        "ORL",
+        91,
+        42,
+        36,
+        13,
+        44.8
+      ]
+    ],
+    "headline": "ATL gained 8 points on two-point baskets and won by 8",
+    "body": [
+      "ATL got 50 points from two-point baskets to 42 for ORL. The two teams were level on all other scoring combined.",
+      "Accounting for the extra value of threes, ATL shot 48.4% on effective field goals and ORL shot 44.8%.",
+      "Nickeil Alexander-Walker scored 24 of ATL’s 99 points (24.2%). For context, Nickeil Alexander-Walker averaged 20.8 points per game in 2025–26 and rated 69.78 in TPVI Classic that season."
+    ],
+    "recap": "AP"
+  },
+  {
+    "id": "401910145",
+    "date": "2026-12-19",
+    "teams": [
+      [
+        "POR",
+        119,
+        50,
+        54,
+        15,
+        57.8
+      ],
+      [
+        "CHA",
+        108,
+        52,
+        39,
+        17,
+        48.9
+      ]
+    ],
+    "headline": "POR gained 15 points on three-pointers and won by 11",
+    "body": [
+      "POR got 54 points from three-pointers to 39 for CHA. CHA led by 4 on all other scoring combined.",
+      "Accounting for the extra value of threes, POR shot 57.8% on effective field goals and CHA shot 48.9%.",
+      "Ja Morant scored 31 of POR’s 119 points (26.1%). For context, Ja Morant averaged 19.4 points per game in 2025–26 and rated 48.24 in TPVI Classic that season."
+    ],
+    "recap": "AP"
+  }
+]

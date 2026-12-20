@@ -1,6 +1,6 @@
 # NBA Legacy Lab
 
-[Open the public NBA Legacy Lab](https://talldata.github.io/NBA-Stats/) · [TDI Beta](https://talldata.github.io/NBA-Stats/#defense)
+[Open the public NBA Legacy Lab](https://talldata.github.io/NBA-Stats/) · [TDI Beta](https://talldata.github.io/NBA-Stats/nba.html#defense)
 
 The GitHub Pages edition runs in the browser from published rankings. It includes season search, career rankings, head-to-head comparisons, defensive factors and decade counts. Run Shiny for advanced filters, downloads, plots and All-Star models. Build Pages with `python3 scripts/build_pages.py /tmp/nba-site` and serve with `python3 -m http.server 8000 --directory /tmp/nba-site`. Rebuild the gh-pages branch after changing exports or web assets.
 
@@ -390,3 +390,11 @@ The pinned archive contains 661 NBA team stints for 582 players. All 13 imported
 ### Career similarity research plan
 
 Extend the exploratory PCA map into an age-matched search. Start with a baseline using age and position, then compare standardized Classic profiles and their trajectories over the last three seasons. Exclude future information and self matches. Test whether height, weight and measured wingspan improve results over basketball-only profiles. Historical master records include height and weight. Modern season records provide age and experience in the upstream archive. Audit measurements, dates, units and missingness before use. Keep a performance-only option for players without measurements and disclose coverage. Never fill missing wingspan with zero. Evaluate match stability and next-season errors on later unseen cohorts by position and era before offering forecasts.
+
+## TallData publishing
+
+The [home page](https://talldata.github.io/NBA-Stats/) links to [NBA Legacy Lab](https://talldata.github.io/NBA-Stats/nba.html) and preserves older hash links. To test, build into an empty directory with scripts/build_pages.py and serve over HTTP. Run tests/publication.py and tests/pages_layout.py with that base URL and Python Playwright plus Chromium.
+
+The NBA game notebook workflow checks the current and previous Eastern dates hourly during game hours (18:23–09:23 UTC). Completed ESPN regular-season and playoff games are eligible. The job reconciles scoring by shot type and the winning team's player totals. Scheduled runs can be delayed. Games are labeled by date. No in-game rating is calculated. The historical comparator uses a unique normalized player name in the 2025–26 export.
+
+The workflow uses the GitHub Models token scoped to the job to request short original commentary on recap descriptions and the computed breakdown. It can add an NBA CBS Sports RSS excerpt if both teams appear within 24 hours after tipoff. Model notes are labeled, rendered as text and linked to sources. Automated filters do not guarantee accuracy. When unavailable, computed notes stand alone. The rolling 60-game file lives on gh-pages. The production client reads that branch directly with a local fallback because bot pushes may skip Pages rebuilds. Preserve the current gh-pages games.json on manual deployments. Never put a token in the web directory.

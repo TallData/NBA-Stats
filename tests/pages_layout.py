@@ -9,7 +9,7 @@ with sync_playwright() as runtime:
         page = browser.new_page(viewport={"width":width,"height":900})
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))
-        page.goto(sys.argv[1])
+        page.goto(sys.argv[1].rstrip("/")+"/nba.html")
         page.locator(".leaders button").first.wait_for(timeout=15000)
         for tab in ("classic","careers","players","defense","analysis","methods"):
             page.locator('nav a[href="#'+tab+'"]').click()
