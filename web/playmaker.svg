@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 310">
+<defs>
+<pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.25" fill="#201947"/></pattern>
+<pattern id="grid" width="35" height="35" patternUnits="userSpaceOnUse"><path d="M0 35V0H35" fill="none" stroke="#e2ac44"/></pattern>
+<clipPath id="orb"><circle r="67"/></clipPath>
+</defs>
+<path fill="#ffd274" d="M0 0H700V310H0z"/>
+<path fill="url(#grid)" d="M0 0H700V310H0z"/>
+<g fill="none" stroke="#fff5d9" stroke-width="4"><circle r="195" cy="155"/><path d="M0 63H111V247H0M700 63H589V247H700M350 0V310"/><circle cx="350" cy="155" r="65"/><circle cx="700" cy="155" r="195"/></g>
+<path d="M-10 275L93 157 161 197 312 90 392 185 450 111 508 158 638 37 720 91V330H0" fill="url(#dots)" opacity=".32"/>
+<g stroke="#201947" stroke-width="4">
+<path d="M-10 275L93 157 161 197 312 90 392 185 450 111 508 158 638 37 720 91" fill="none"/>
+<g fill="#fff"><circle cx="93" cy="157" r="8"/><circle cx="161" cy="197" r="8"/><circle cx="508" cy="158" r="8"/><circle cx="638" cy="37" r="8"/></g>
+<g transform="translate(323,176) rotate(-9)">
+<path d="M-79-148L-36-161C-28-97 28-97 36-161L79-148Q70-52 117-49L110 180H-110L-117-49Q-70-52-79-148Z" fill="#5b4399"/>
+<path d="M-70-149Q-62-46-115-39M70-149Q62-46 115-39M-45-157C-35-77 35-77 45-157" fill="none" stroke="#ffcc56" stroke-width="7"/>
+<path d="M-114-36L-82-56-91 180H-106M105-39L72 1 80 180H110" fill="url(#dots)" stroke="none"/>
+<text y="-51" fill="#ffdc76" stroke="none" font-family="Arial,sans-serif" font-weight="900" font-size="31" letter-spacing="3" text-anchor="middle">MAGIC</text>
+<text y="73" stroke="#fff" stroke-width="6" paint-order="stroke" fill="#ffcc56" font-family="Arial,sans-serif" font-weight="900" font-size="135" text-anchor="middle">32</text></g>
+<path d="M80 78Q154-20 232 78M447 70Q534 3 598 82" fill="none" stroke-dasharray="9 7"/>
+<path d="M208 73L235 82 235 56M575 77L601 86 598 60" fill="none"/>
+<g transform="translate(475 225) rotate(25)">
+<circle r="67" fill="#ff7234"/>
+<g clip-path="url(#orb)"><path d="M-70 0Q12 80 64-50L84 78H-78" fill="url(#dots)" stroke="none"/><path d="M-70 4Q-6-22 70 4M0-70Q23-6 1 70M-49-52C12-33-14 42-49 53M50-52C14-29 30 41 54 54" fill="none"/></g></g>
+<g fill="none"><circle cx="70" cy="93" r="14"/><path d="M127 237l25 25m0-25-25 25M588 202l25 25m0-25-25 25"/></g></g></svg>

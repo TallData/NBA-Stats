@@ -114,18 +114,47 @@ def enrich(item, context, token):
     item["analysis"] = answer
 
 
+def coverage():
+    from email.utils import parsedate_to_datetime
+    import xml.etree.ElementTree as ET
+    with urllib.request.urlopen("https://www.cbssports.com/rss/headlines/nba/", timeout=12) as f:
+        root = ET.fromstring(f.read(1500000))
+    for item in root.findall(".//item"):
+        url = item.findtext("link","").strip()
+        if url.startswith("https://www.cbssports.com/nba/news/"):
+            text = " ".join(item.findtext(k,"").strip() for k in ("title","description"))
+            yield parsedate_to_datetime(item.findtext("pubDate")),url,re.sub("<[^>]+>","",text)[:500]
+
+
+def match(game, stories):
+    start = dt.datetime.fromisoformat(game["date"].replace("Z","+00:00"))
+    teams = [c["team"]["name"].lower() for c in game["competitions"][0]["competitors"]]
+    for when,url,text in stories:
+        if start <= when <= start+dt.timedelta(hours=24) and len(teams)==2 and all(t in text.lower() for t in teams):
+            return url,text
+    return None,None
+
+
 def refresh(path, day):
     old = json.loads(path.read_text()) if path.exists() else []
     index = {row["id"]:row for row in old}
     history = archive()
     token = os.environ.get("MODELS_TOKEN")
+    try:
+        stories = list(coverage())
+    except Exception:
+        stories = []
     for date in (day,day-dt.timedelta(days=1)):
         board = request(API+"scoreboard?dates="+date.strftime("%Y%m%d"))
         for game in board["events"]:
             gid = str(game["id"])
             if game["status"]["type"]["name"]!="STATUS_FINAL" or game["season"]["type"] not in (2,3):
                 continue
-            if index.get(gid,{}).get("recap") or not gid.isdigit():
+            prior = index.get(gid,{})
+            url, extra = match(game,stories)
+            if not gid.isdigit() or (prior.get("recap") and
+                    (prior.get("analysis") or not token or prior.get("attempted")) and
+                    (not url or prior.get("related"))):
                 continue
             try:
                 item, excerpt = report(request(API+"summary?event="+gid), history)
@@ -135,10 +164,17 @@ def refresh(path, day):
                 print("Skipping",gid,type(error).__name__)
                 continue
             try:
+                if url:
+                    item["related"] = url
+                    excerpt += " Additional CBS reporting: " + extra
+                if token and excerpt:
+                    item["attempted"] = True
                 enrich(item,excerpt,token)
             except Exception as error:
                 print("Stats only",gid,type(error).__name__,getattr(error,"code",""))
                 token = None
+            if prior.get("analysis") and not item.get("analysis"):
+                continue
             index[gid]=item
             time.sleep(.4)
     latest = sorted(index.values(),key=lambda g:(g["date"],g["id"]),reverse=True)[:60]
