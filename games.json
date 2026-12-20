@@ -26,7 +26,8 @@
       "Accounting for the extra value of threes, LAL shot 55.1% on effective field goals and DEN shot 53.0%.",
       "Austin Reaves scored 27 of LAL’s 114 points (23.7%). For context, Austin Reaves averaged 23.3 points per game in 2025–26 and rated 73.92 in TPVI Classic that season."
     ],
-    "recap": "AP"
+    "recap": "AP",
+    "analysis": "The AP highlighted Austin Reaves taking the scoring lead with Luka Dončić out. The Lakers and Nuggets made the same number of threes, and Denver made one more two. The entire Los Angeles advantage came at the foul line."
   },
   {
     "id": "401910147",
@@ -55,7 +56,8 @@
       "Accounting for the extra value of threes, DAL shot 58.2% on effective field goals and CHI shot 51.2%.",
       "Cooper Flagg scored 48 of DAL’s 128 points (37.5%). For context, Cooper Flagg averaged 21.0 points per game in 2025–26 and rated 66.67 in TPVI Classic that season."
     ],
-    "recap": "AP"
+    "recap": "AP",
+    "analysis": "Cooper Flagg’s season high was the headline in the AP recap. The team totals show just how much room Dallas had to lose the long-range battle. Chicago made four more threes, but Dallas made seventeen more two-point baskets."
   },
   {
     "id": "401910146",
@@ -84,7 +86,8 @@
       "Accounting for the extra value of threes, ATL shot 48.4% on effective field goals and ORL shot 44.8%.",
       "Nickeil Alexander-Walker scored 24 of ATL’s 99 points (24.2%). For context, Nickeil Alexander-Walker averaged 20.8 points per game in 2025–26 and rated 69.78 in TPVI Classic that season."
     ],
-    "recap": "AP"
+    "recap": "AP",
+    "analysis": "The AP described a late Orlando rally that fell short. Over the full game, Atlanta’s extra three-pointer exactly offset Orlando’s three additional free throws. That leaves four extra two-point makes as the difference."
   },
   {
     "id": "401910145",
@@ -114,6 +117,6 @@
       "Ja Morant scored 31 of POR’s 119 points (26.1%). For context, Ja Morant averaged 19.4 points per game in 2025–26 and rated 48.24 in TPVI Classic that season."
     ],
     "recap": "AP",
-    "attempted": true
+    "analysis": "The AP credited Toumani Camara with eight overtime points in Portland’s comeback. Across regulation and overtime, Portland made five more threes than Charlotte. That advantage was larger than the final margin."
   }
 ]
