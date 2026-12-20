@@ -5,7 +5,6 @@ on:
     - cron: '23 0-9,18-23 * * *'
 permissions:
   contents: write
-  models: read
 concurrency:
   group: game-notebook
   cancel-in-progress: false
@@ -23,9 +22,16 @@ jobs:
           path: published
       - name: Check final scores and write game briefs
         env:
-          MODELS_TOKEN: ${{ github.token }}
-        run: python3 scripts/game_feed.py published/games.json
+          LOCAL_WRITER: "1"
+        run: |
+          if [ "$GITHUB_REF" = "refs/heads/master" ]; then
+            python3 scripts/game_feed.py published/games.json
+          else
+            python3 scripts/game_feed.py "$RUNNER_TEMP/test.json"
+            python3 -c 'import sys,json; print([x.get("analysis") for x in json.load(open(sys.argv[1]))])' "$RUNNER_TEMP/test.json"
+          fi
       - name: Publish changed briefs only
+        if: github.ref == 'refs/heads/master'
         working-directory: published
         run: |
           git add games.json
