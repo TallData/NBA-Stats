@@ -66,6 +66,7 @@ function render(items){
       for(const cell of [t[0],...t.slice(2)]) add(line,'td',cell);
     }
     for(const p of g.body.slice(1))add(row,'p',p);
+    if(g.current){add(row,"p",g.current).className="insight";add(row,"a","Current rankings","nba.html#current");}
     add(row,'a','ESPN box score','https://www.espn.com/nba/boxscore/_/gameId/'+g.id);
     if(g.recap)add(row,'a',g.recap+' recap','https://www.espn.com/nba/recap?gameId='+g.id);
     if(g.related?.startsWith('https://www.cbssports.com/nba/news/'))add(row,'a','CBS Sports',g.related);

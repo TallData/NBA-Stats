@@ -48,13 +48,46 @@ function leaderboard(out, rows, seasons) {
   };
 }
 
+async function showCurrent(out){
+  const urls=['current.json'];
+  if(location.hostname==='talldata.github.io')
+    urls.unshift('https://raw.githubusercontent.com/TallData/NBA-Stats/gh-pages/current.json');
+  out.textContent='Loading the last completed slate…';
+  let data;
+  for(const url of urls){
+    try{
+      const response=await fetch(url,{cache:'no-cache',signal:AbortSignal.timeout(7000)});
+      if(response.ok){data=await response.json();break;}
+    }catch{}
+  }
+  if(!out.isConnected)return;
+  if(!data){out.textContent='Standings unavailable. Please try again later.';return;}
+  const render=()=>{
+    const q=normalize(value('query'));
+    const rows=data.rows.filter(p=>normalize(p.name+' '+p.team).includes(q));
+    const date=new Date(data.through+'T12:00Z').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'});
+    const info='<div class="meta"><b>Through '+date+' ET · '+data.games+' games · '+data.rows.length+' qualified</b><a href="#methods">Methodology</a></div>';
+    if(!rows.length){out.innerHTML=info+'<p>No qualifying players match.</p>';return;}
+    const headings=['#','Player','Team','GP','PPG','RPG','APG','Move','TPVI'];
+    out.innerHTML=info+'<table class="live-table"><thead><tr>'+headings.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+
+      rows.map(p=>{
+        const movement=p.move===null?'New':p.move>0?'↑ '+p.move:p.move<0?'↓ '+(-p.move):'—';
+        const stats=p.line.map(x=>x.toFixed(1));
+        return '<tr><td>'+p.rank+'</td><td><b>'+escapeText(p.name)+'</b><small>'+escapeText(p.team)+' · '+p.gp+' GP<br>'+stats.join(' / ')+' PTS/REB/AST</small></td><td>'+escapeText(p.team)+'</td><td>'+p.gp+'</td>'+
+          stats.map(n=>'<td>'+n+'</td>').join('')+'<td class="'+(p.move>0?'gain':p.move<0?'loss':'')+'">'+movement+'</td><td>'+score(p.score)+'</td></tr>';
+      }).join('')+'</tbody></table>';
+  };
+  main.oninput=render;
+  render();
+}
+
 function view({seasons, careers, defense}) {
   // Preserve source IDs and scores while making both names searchable.
   for (const rows of [seasons, careers]) for (const row of rows) {
     if (row.playerID === "johnsma02") row.player_name = "Magic Johnson";
   }
   const links = [...document.querySelectorAll('nav a')];
-  const active = links.find(a=>a.hash===location.hash) || links[0];
+  const active = links.find(a=>a.hash===location.hash) || links.find(a=>a.hash==='#classic');
   links.forEach(a=>a.toggleAttribute('aria-current',a===active));
   active.setAttribute('aria-current','page');
   function panel(title, note, controls='', label='NBA   /   TPVI 2.0 Classic') {
@@ -67,6 +100,10 @@ function view({seasons, careers, defense}) {
     render();
   }
   main.oninput=null;
+  if(active.hash==='#current'){
+    showCurrent(panel('2026–27 NBA Rankings','TPVI Classic through the last completed nightly batch. Arrows show rank changes since the previous slate. Players need 20 games and 10 minutes per game.',search.replace('Player name','Player or team abbreviation'),'Provisional / Regular season'));
+    return;
+  }
   if(active.hash==='#methods'){
     main.innerHTML=methods;
     return;

@@ -8,6 +8,8 @@ from pathlib import Path
 dest = Path(sys.argv[1])
 dest.mkdir(exist_ok=True)
 for source in [Path('app/www/lab.css'), Path('app/www/methods.html'), *Path('web').glob('*')]:
+    if source.name in {"current.json","games.json"} and (dest / "slates.json").exists() and (dest / source.name).exists():
+        continue
     shutil.copy(source, dest)
 
 def load(name, fields):

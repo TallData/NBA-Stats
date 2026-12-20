@@ -1,8 +1,9 @@
-name: NBA game notebook
+name: Nightly NBA rankings and game notebook
 on:
   workflow_dispatch:
   schedule:
-    - cron: '23 0-9,18-23 * * *'
+    # Prior Eastern day. The later run only catches unfinished or failed batches.
+    - cron: '23 9,11 * * *'
 permissions:
   contents: write
 concurrency:
@@ -11,7 +12,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
@@ -20,24 +21,20 @@ jobs:
         with:
           ref: gh-pages
           path: published
-      - name: Check final scores and write game briefs
+      - name: Verify scoring and batch behavior
+        run: python3 tests/current.py
+      - name: Close previous Eastern date
         env:
           LOCAL_WRITER: "1"
-        run: |
-          if [ "$GITHUB_REF" = "refs/heads/master" ]; then
-            python3 scripts/game_feed.py published/games.json
-          else
-            python3 scripts/game_feed.py "$RUNNER_TEMP/test.json"
-            python3 -c 'import sys,json; print([x.get("analysis") for x in json.load(open(sys.argv[1]))])' "$RUNNER_TEMP/test.json"
-          fi
-      - name: Publish changed briefs only
+        run: python3 scripts/current.py published
+      - name: Publish rankings and briefs together
         if: github.ref == 'refs/heads/master'
         working-directory: published
         run: |
-          git add games.json
+          git add games.json slates.json current.json
           if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git commit -m 'Refresh final NBA game briefs'
+            git commit -m 'Close NBA slate and refresh Classic standings and game notes'
             git push origin HEAD:gh-pages
           fi
