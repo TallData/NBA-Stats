@@ -19,16 +19,14 @@ if(/^#(current|classic|careers|players|defense|analysis|methods)$/.test(location
 <div id="scores" aria-label="Recent NBA results"><a href="#games">NBA game notes ↓</a></div>
 <div class="front" id="research">
 <article class="lead">
-<a href="#magic"><img src="playmaker.svg" alt="A purple number 32 jersey over a basketball court and line chart">
-<div class="eyebrow">Featured research &nbsp; / &nbsp; NBA</div>
-<h1>How Much of the Lakers’ Offense Ran Through Magic?</h1></a>
-<p>In 1986–87, Magic Johnson scored 1,909 points and handed out 977 assists. Counting the points behind those passes changes how we see his MVP season.</p>
-<a class="read" href="#magic">Read the analysis →</a>
+<div class="eyebrow">TallData research · Coming March 1, 2027</div>
+<h1>How do you measure a great NBA season?</h1>
+<p>Our weekly research series starts March 1. Until then, explore 75 seasons of player ratings or compare two careers side by side.</p>
+<a class="read" href="nba.html#classic">Explore season leaders →</a>
 </article>
 <aside><h2>From the lab</h2>
-<a class="story" href="#kobe"><div class="eyebrow">Shot selection</div><h3>Why Kobe’s 35-Point Season Isn’t His Highest Rated</h3>
-<div class="bars"><span>2002–03</span><i style="width:84.59%"></i><b>84.59</b><span>2005–06</span><i style="width:82.67%"></i><b>82.67</b></div><small>TPVI Classic · Regular season</small></a>
-<a class="story" href="#positions"><div class="eyebrow">Model testing</div><h3>What Happens When We Grade Rebounding By Position?</h3><p>One change in how we count boards can reshape the leaderboard.</p></a>
+
+
 <a class="story" href="nba.html#players"><div class="eyebrow">Interactive</div><h3>LeBron vs. Jordan, Season By Season →</h3></a>
 </aside>
 </div>
@@ -45,76 +43,9 @@ if(/^#(current|classic|careers|players|defense|analysis|methods)$/.test(location
 <p>Notes marked “AI analysis” combine a recap with our calculations and, when available, matching CBS Sports coverage. For automated notes, AI selects a reporting angle and a takeaway from prewritten options. TallData calculates the figures. Automated interpretations can be wrong. Each note links to its sources. If generation is unavailable, we publish the statistical breakdown alone.</p></section>
 </main>
 <dialog aria-labelledby="storytitle"><form method="dialog"><button>Close ×</button></form><div class="guide" id="reader"></div></dialog>
-<template id="magic">
-<div class="eyebrow">TallData research · Playmaking</div>
-<h2>How Much of the Lakers’ Offense Ran Through Magic?</h2>
-<img src="playmaker.svg" alt="Magic Johnson’s number 32">
-<p>Start with the pass. When Magic Johnson found a teammate for a basket, the scorekeeper gave him one assist. The scoreboard gave the Lakers two points or three. That distinction lets us put limits on his direct contribution even without a complete play-by-play record.</p>
-<h3>A floor and a ceiling</h3>
-<p>Johnson’s 977 assists in 1986–87 were worth at least 1,954 points. Add his own 1,909 and we can connect him directly to 3,863 points. Los Angeles scored 9,656 that season.</p>
-<p>His teammates made 156 threes. Even if he assisted every one, that would add just 156 points to our estimate. That puts his share between <strong>40.0% and 41.6%</strong> of the Lakers’ scoring, including the minutes he spent on the bench.</p>
-<h3>What about the minutes he played?</h3>
-<p>Johnson played 73.6% of the available minutes at one spot on the floor. Assume the team scored equally quickly with him on and off the court. His estimated share jumps to 54.4%–56.6%. If the Lakers scored faster with him, that estimate would be too high. We can’t verify the exact share from season totals.</p>
-<p>That distinction matters when reading his estimated 26.4% usage. Usage credits shots, trips to the line and turnovers. The passes behind almost a thousand baskets are absent. That’s why TPVI Classic measures playmaking separately.</p>
-<h3>How three MVPs become a four-year story</h3>
-<p>Johnson won MVP in 1986–87, 1988–89 and 1989–90. Average those seasons and you get 84.39 in Classic. Try to fit them into three consecutive seasons and you run into 1987–88.</p>
-<table><caption>Magic Johnson · Regular season</caption><thead><tr><th scope="col">Season</th><th scope="col">Games</th><th scope="col">Points/g</th><th scope="col">Assists/g</th><th scope="col">Classic</th></tr>
-</thead><tbody><tr><td>1986–87</td><td>80</td><td>23.9</td><td>12.2</td><td>84.62</td></tr>
-<tr><td>1987–88</td><td>72</td><td>19.6</td><td>11.9</td><td>78.00</td></tr>
-<tr><td>1988–89</td><td>77</td><td>22.5</td><td>12.8</td><td>84.53</td></tr>
-<tr><td>1989–90</td><td>79</td><td>22.3</td><td>11.5</td><td>84.02</td></tr>
-<tr><td>1990–91</td><td>79</td><td>19.4</td><td>12.5</td><td>82.77</td></tr>
-</tbody></table>
-<p>Look at what held steady that year. Johnson still handed out 11.9 assists a game, just three-tenths below his first MVP season. His scoring fell by more than four points a game, and he played eight fewer games. A fan watching the passes could recognize the same offense even as his overall rating slipped.</p>
-<p>His best consecutive stretch in Classic actually starts in 1988–89. In its final year, he scored just 19.4 a game but recorded 989 assists, one more than in 1988–89. The three seasons averaged <strong>83.77, 25th among 2,083 players</strong>. Choosing the window answers a different question from choosing the award years. How high could he keep his whole game for three straight seasons?</p>
-<p><a href="https://github.com/TallData/NBA-Stats/blob/master/outputs/season_lines.csv">Season totals</a> · <a href="https://github.com/TallData/NBA-Stats/blob/master/outputs/tpvi2/all_seasons.csv">Classic scores</a> · <a href="https://github.com/TallData/NBA-Stats/blob/master/outputs/tpvi21/history_peaks.csv">Three-year peaks</a></p>
-<a href="nba.html#methods">See the calculations and limitations →</a>
-</template>
-<template id="kobe">
-<div class="eyebrow">TallData research · Scoring</div>
-<h2>Why Kobe’s 35-Point Season Isn’t His Highest Rated</h2>
-<p>Kobe Bryant scored 35.4 points per game in 2005–06. Three years earlier he averaged 30.0. Yet his earlier season leads in TPVI Classic by 1.92 points.</p>
-<table><caption>Bryant’s regular-season workload</caption><thead><tr><th>Measure</th><th>2002–03</th><th>2005–06</th></tr></thead><tbody>
-<tr><td>Shots per 36 min</td><td>20.4</td><td>23.9</td></tr>
-<tr><td>Assists per game</td><td>5.9</td><td>4.5</td></tr>
-<tr><td>Rebounds per game</td><td>6.9</td><td>5.3</td></tr>
-<tr><td>Classic league rank</td><td>3rd</td><td>6th</td></tr>
-<tr><td>Usage</td><td>32.9%</td><td>38.7%</td></tr><tr><td>Unassisted makes</td><td>60.0%</td><td>56.2%</td></tr><tr><td>Effective FG</td><td>48.3%</td><td>49.1%</td></tr><tr><td>TPVI Classic</td><td>84.59</td><td>82.67</td></tr></tbody></table>
-<h3>What changed alongside the scoring?</h3>
-<p>In 2005–06 Bryant scored 371 more points in two fewer games. He also finished with 121 fewer assists and 139 fewer rebounds. The temptation is to treat those assists as a bill for taking more shots. Season totals can’t tell us how many passes a teammate would have converted had Bryant given up the ball.</p>
-<p>We can put the shooting load in perspective. Over 36 minutes, Bryant took about three and a half extra shots. His average attempt moved from 13.9 feet to 15.1 feet. And even at that volume, his effective field goal percentage, which gives extra credit for threes, improved.</p>
-<h3>More shots, a different mix</h3>
-<p>We estimated what a league-average shooter would have produced from Bryant’s mix of distances in each season. Bryant beat that expectation by 2.47 percentage points in 2002–03 and 1.63 in 2005–06. His later shooting percentage rose, but the expected rate for that shot mix rose faster.</p>
-<p>The estimate misses defensive pressure and time left on the shot clock. It’s a diagnostic outside Classic. In the actual rating, Bryant’s higher 2005–06 scoring component couldn’t offset the earlier season’s advantages across the other five components.</p>
-<h3>Would a different formula flip the result?</h3>
-<p>We tried giving exceptional playmakers more separation and comparing some rebounding against positional peers. Under that experimental model, A50R25, Bryant’s two seasons score 85.02 and 82.92. The earlier season’s lead grows to 2.10. A model built to recognize creators still leaves a question open for Bryant. How much harder was it to find a good shot when the defense knew who would take it?</p>
-<p><a href="https://github.com/TallData/NBA-Stats/blob/master/outputs/season_lines.csv">Season totals</a> · <a href="https://github.com/TallData/NBA-Stats/blob/master/outputs/tpvi2/all_seasons.csv">League ranks</a></p>
-<a href="https://github.com/TallData/NBA-Stats/blob/master/outputs/tpvi21b/shot_profiles.csv">Inspect the shot profiles →</a>
-</template>
-<template id="positions">
-<div class="eyebrow">TallData research · Model testing</div>
-<h2>What Happens When We Grade Rebounding By Position?</h2>
-<p>Should a point guard compete with a center for rebounding credit? A league-wide benchmark rewards everyone for the same output. A position benchmark rewards a player for doing something unusual in their role.</p>
-<p>We changed just that comparison in one experiment. With rebounds ranked entirely by position, Magic Johnson’s three-year peak rose from 25th to 13th. Nikola Jokić dropped from first to ninth. Neither player’s box score changed.</p>
-<h3>Chris Paul moves 34 places</h3>
-<table><caption>Best three consecutive seasons · Rank out of 2,083</caption><thead><tr><th scope="col">Player</th><th scope="col">Classic</th><th scope="col">By position</th><th scope="col">A50R25</th></tr>
-</thead><tbody><tr><td>Jokić</td><td>1</td><td>9</td><td>1</td></tr>
-<tr><td>Johnson</td><td>25</td><td>13</td><td>17</td></tr>
-<tr><td>Bryant</td><td>30</td><td>17</td><td>35</td></tr>
-<tr><td>Paul</td><td>50</td><td>16</td><td>23</td></tr>
-<tr><td>Nash</td><td>68</td><td>39</td><td>40</td></tr>
-</tbody></table>
-<p>Read across Paul’s row. He goes from 50th to 16th when we judge his rebounding against other point guards. Steve Nash makes up 29 places and still finishes outside the top 20. A common change to the rules can have very different consequences for two small guards.</p>
-<p>Each column picks each player’s best three consecutive eligible seasons afresh. The middle column changes only the rebounding comparison. The last also changes how we measure playmaking, creation and turnovers. Bryant goes from 17th in the middle column to 35th in the last, so attributing the entire swing to rebounds would be misleading.</p>
-<h3>Why we kept Classic</h3>
-<p>Across 995 players with comparable three-year windows, agreement with Win Shares fell from 0.871 to 0.811. Win Shares has its own assumptions, but that drop gave us a reason to test a smaller adjustment.</p>
-<p>Our leading research candidate, A50R25, puts a quarter of the rebounding comparison within position and also changes how we measure offensive creation. It brings Johnson to 17th and Jokić back to first.</p>
-<h3>Could we predict playoff offense any better?</h3>
-<p>We took 502 player-seasons with at least 200 playoff minutes from 2013–14 through 2021–22. We asked whether regular-season rankings tracked an offensive RAPTOR measure of how a team performed with a player on the floor versus off it in the playoffs.</p>
-<p>The rank correlations were <strong>0.227 for Classic and 0.229 for A50R25</strong>. When we resampled playoff years 5,000 times, the 95% interval for the difference included zero. Deep playoff runs also give players more opportunities to clear the minutes cutoff. That’s thin evidence for changing how we rate everyone in the league.</p>
-<p><a href="https://github.com/TallData/NBA-Stats/blob/master/outputs/tpvi21/history_focus.csv">Position experiment</a> · <a href="https://github.com/TallData/NBA-Stats/blob/master/outputs/tpvi21b/history_focus.csv">Blended ranks</a> · <a href="https://github.com/TallData/NBA-Stats/blob/master/outputs/tpvi21b/README.md">Playoff methods</a></p>
-<a href="https://github.com/TallData/NBA-Stats/tree/master/outputs/tpvi21b">Explore the validation studies →</a>
-</template>
+
+
+
 <footer>TallData · Basketball research <a href="https://github.com/TallData/NBA-Stats">Source code and data</a></footer>
 <script src="publication.js"></script>
 </body></html>

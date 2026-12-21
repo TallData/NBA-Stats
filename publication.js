@@ -3,7 +3,7 @@ const reader=document.querySelector('#reader');
 const games=document.querySelector('#feed');
 const more=document.querySelector('#more');
 const scores=document.querySelector('#scores');
-const topics=['magic','kobe','positions'];
+const topics=Array.from(document.querySelectorAll('template[id]'), t=>t.id);
 function route(){
   const id=location.hash.slice(1);
   if(topics.includes(id)){
