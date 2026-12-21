@@ -19,6 +19,8 @@ with sync_playwright() as runtime:
         for name in ('magic','kobe','positions'):
             page.locator(f'a[href="#{name}"]').first.click()
             page.locator('dialog h2').wait_for()
+            assert page.locator('dialog table caption').is_visible()
+            assert page.locator('dialog tbody tr').count() >= 5
             assert page.locator('dialog').evaluate('e=>e.scrollWidth<=e.clientWidth')
             page.keyboard.press('Escape')
             page.locator('dialog').wait_for(state='hidden')
