@@ -4,7 +4,7 @@ from pathlib import Path
 import re
 from zoneinfo import ZoneInfo
 
-DATES = {"magic": "2027-03-01", "kobe": "2027-03-08", "positions": "2027-03-15"}
+DATES = {"magic": "2027-03-01", "kobe": "2027-03-08", "positions": "2027-03-15", "curry": "2027-03-29"}
 INTRO = """<article class="lead">
 <div class="eyebrow">TallData research · Coming March 1, 2027</div>
 <h1>How do you measure a great NBA season?</h1>
