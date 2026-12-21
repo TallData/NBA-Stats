@@ -54,3 +54,6 @@ summary{font-size:20px}
 }
 .night,.insight{display:block;padding:14px 16px;border-left:4px solid #00857a;background:#eef7f5;margin-bottom:22px}
 .night{text-decoration:none}.night b{margin-right:14px}.night span{color:#47565b;font-size:14px;display:inline-block}
+#reader caption{text-align:left;font-weight:700;padding:12px 0;border-bottom:2px solid currentColor}
+#reader tbody tr:nth-child(even){background:#edf7f5}
+@media(max-width:480px){#reader :is(td,th){font-size:12px;padding:9px 2px}}
