@@ -27,6 +27,7 @@ if(/^#(current|classic|careers|players|defense|analysis|methods)$/.test(location
 </article>
 <aside><h2>From the lab</h2>
 <a class="story" href="#curry"><div class="eyebrow">Scoring · March 29, 2027</div><h3>Stephen Curry Scored 475 More Points in One Season. Where Did They Come From?</h3><p>Breaking down the jump between Curry’s two MVP seasons.</p></a>
+<a class="story" href="#wemby"><div class="eyebrow">March 22 · Career comparisons</div><h3>Who Played Like Victor Wembanyama in His First Three Seasons?</h3><p>Five matches from 1,300 peers, and the case for two different answers.</p></a>
 <a class="story" href="#kobe"><div class="eyebrow">Shot selection</div><h3>Why Kobe’s 35-Point Season Isn’t His Highest Rated</h3>
 <div class="bars"><span>2002–03</span><i style="width:84.59%"></i><b>84.59</b><span>2005–06</span><i style="width:82.67%"></i><b>82.67</b></div><small>TPVI Classic · Regular season</small></a>
 <a class="story" href="#positions"><div class="eyebrow">Model testing</div><h3>What Happens When We Grade Rebounding By Position?</h3><p>One change in how we count boards can reshape the leaderboard.</p></a>
@@ -115,6 +116,34 @@ if(/^#(current|classic|careers|players|defense|analysis|methods)$/.test(location
 <p>The rank correlations were <strong>0.227 for Classic and 0.229 for A50R25</strong>. When we resampled playoff years 5,000 times, the 95% interval for the difference included zero. Deep playoff runs also give players more opportunities to clear the minutes cutoff. That’s thin evidence for changing how we rate everyone in the league.</p>
 <p><a href="https://github.com/TallData/NBA-Stats/blob/master/outputs/tpvi21/history_focus.csv">Position experiment</a> · <a href="https://github.com/TallData/NBA-Stats/blob/master/outputs/tpvi21b/history_focus.csv">Blended ranks</a> · <a href="https://github.com/TallData/NBA-Stats/blob/master/outputs/tpvi21b/README.md">Playoff methods</a></p>
 <a href="https://github.com/TallData/NBA-Stats/tree/master/outputs/tpvi21b">Explore the validation studies →</a>
+</template>
+<template id="wemby">
+<div class="eyebrow">TallData research · March 22, 2027</div>
+<h2>Who Played Like Victor Wembanyama in His First Three Seasons?</h2>
+<p><strong>San Antonio has seen this combination of scoring and shot blocking before. The surprise is how little court time Wembanyama needed to pull it off.</strong></p>
+<p>How much of a head start would David Robinson need to block more shots than Victor Wembanyama? In their first three NBA seasons, Robinson averaged 4.07 blocks a game to Wembanyama’s 3.46. That looks like a comfortable lead until you check the clock.</p>
+<p>Robinson played 37.3 minutes a night. Wembanyama played 30.4. Give each man 36 minutes at his observed rate and the order flips. Wembanyama comes out ahead, <strong>4.10 blocks to 3.92</strong>. Whether he could sustain that rate for another seven minutes a night is an open question.</p>
+<h3>Five ways to resemble Wembanyama</h3>
+<p>We compared the Spurs center with 1,300 other players at the same point in their NBA careers. Robinson finished closest. Look down the list and you can see how differently the other four earned their places.</p>
+<table><caption>First three regular seasons · Ranked by similarity</caption>
+<thead><tr><th>Player</th><th>GP</th><th>PTS/G</th><th>REB/G</th><th>BLK/G</th></tr></thead>
+<tbody>
+<tr><td><strong>Wembanyama</strong></td><td>181</td><td>23.4</td><td>11.0</td><td>3.46</td></tr>
+<tr><td>1. Robinson</td><td>232</td><td>24.4</td><td>12.4</td><td>4.07</td></tr>
+<tr><td>2. Mourning</td><td>215</td><td>21.3</td><td>10.1</td><td>3.18</td></tr>
+<tr><td>3. Mutombo</td><td>235</td><td>14.0</td><td>12.4</td><td>3.54</td></tr>
+<tr><td>4. Olajuwon</td><td>225</td><td>22.4</td><td>11.6</td><td>3.13</td></tr>
+<tr><td>5. Davis</td><td>199</td><td>19.7</td><td>9.5</td><td>2.52</td></tr>
+</tbody></table>
+<p>Alonzo Mourning cleared 20 points and three blocks per game, but Wembanyama averaged nearly three times as many assists, 3.54 to 1.27. Dikembe Mutombo came within a tenth of a block of Wembanyama while scoring over nine fewer points a night.</p>
+<p>Hakeem Olajuwon came within a point and a rebound per game. Anthony Davis trailed by nearly four points but offers a useful comparison for the way Wembanyama developed. Davis climbed from 61.85 to 81.33 in TPVI Classic between his rookie and third seasons. Wembanyama went from 68.48 to 70.80 to 78.49. Robinson already scored 79.94 as a rookie.</p>
+<h3>The five-year difference</h3>
+<p>There’s a reason to be careful with that rookie comparison. The NBA lists <a href="https://www.nba.com/stats/player/764/traditional">Robinson</a> at 7-foot-1 and <a href="https://www.nba.com/stats/player/1641705/traditional">Wembanyama</a> at 7-foot-4. The bigger difference may be age. Robinson began his rookie season at 24. Wembanyama was 19. Matching years of NBA experience puts a teenager alongside a player already in his mid-twenties.</p>
+<h3>How much work are the blocks doing?</h3>
+<p>We repeated the comparison without a separate category for blocks. <strong>Olajuwon moved to first and Robinson fell outside the top five.</strong> Removing games played or Classic individually left all five original names in order. Anyone looking for a scoring and rebounding comparison has good reason to start in Houston.</p>
+<p>We used players who qualified for Classic in each of their first three consecutive NBA seasons, starting with the introduction of official blocks in 1973–74. For each season we measured points, rebounds, assists and blocks per game, games played and Classic in standard deviations from that year’s qualified players. We averaged the squared gaps across all 18 comparisons, giving each equal weight. The table shows raw averages across games.</p>
+<p>Classic already rewards several of those statistics, so the measures overlap. Blocks miss shots opponents never attempt. Comparable wingspans were unavailable. This experimental comparison leaves Classic unchanged and uses completed seasons through 2025–26. We exclude his fourth season and make no forecast of his career.</p>
+<p><a href="nba.html#players">Compare careers</a> · <a href="https://github.com/TallData/NBA-Stats/blob/master/scripts/wemby.py">Reproduce the comparison</a> · <a href="https://github.com/TallData/NBA-Stats/blob/master/outputs/tpvi2/all_seasons.csv">Classic ratings</a></p>
 </template>
 <template id="curry">
 <div class="eyebrow">TallData research · March 29, 2027</div>

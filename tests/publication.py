@@ -16,7 +16,7 @@ with sync_playwright() as runtime:
         def fits():
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),width
         fits()
-        for name in ('magic','kobe','positions','curry'):
+        for name in ('magic','kobe','positions','wemby','curry'):
             if not page.locator(f'template#{name}').count():
                 assert not page.locator(f'a[href="#{name}"]').count()
                 page.goto(url+'#'+name)
