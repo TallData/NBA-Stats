@@ -1,0 +1,41 @@
+"""Render only released features into the Pages homepage."""
+from datetime import datetime
+from pathlib import Path
+import re
+from zoneinfo import ZoneInfo
+
+DATES = {"magic": "2027-03-01", "kobe": "2027-03-08", "positions": "2027-03-15"}
+INTRO = """<article class="lead">
+<div class="eyebrow">TallData research · Coming March 1, 2027</div>
+<h1>How do you measure a great NBA season?</h1>
+<p>Our weekly research series starts March 1. Until then, explore 75 seasons of player ratings or compare two careers side by side.</p>
+<a class="read" href="nba.html#classic">Explore season leaders →</a>
+</article>"""
+
+
+def render(day):
+    html = Path("web/index.html").read_text()
+    for key, release in DATES.items():
+        if day >= release:
+            continue
+        html, count = re.subn(f'<template id="{key}">.*?</template>', '', html, flags=re.S)
+        if count != 1:
+            raise ValueError(key)
+        if key == "magic":
+            html, count = re.subn('<article class="lead">\\s*<a href="#magic">.*?</article>', INTRO, html, flags=re.S)
+        else:
+            html, count = re.subn(f'<a class="story" href="#{key}">.*?</a>', '', html, flags=re.S)
+        if count != 1 or f'href="#{key}"' in html:
+            raise ValueError(key)
+    return html
+
+
+def publish(dest):
+    day = datetime.now(ZoneInfo("America/New_York")).date().isoformat()
+    print("Eastern publication date", day)
+    (dest / "index.html").write_text(render(day))
+
+
+if __name__ == "__main__":
+    import sys
+    publish(Path(sys.argv[1]))

@@ -1,0 +1,40 @@
+name: Release scheduled research
+on:
+  workflow_dispatch:
+  schedule:
+    # Morning Eastern, with catch-up runs after delayed jobs.
+    - cron: '17 13,17 * 3 *'
+permissions:
+  contents: write
+  pages: write
+concurrency: game-notebook
+jobs:
+  release:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: site
+      - run: |
+          python3 tests/research.py
+          python3 scripts/research.py site
+          cp web/publication.js site/
+      - working-directory: site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! git diff --quiet -- index.html publication.js; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Refresh scheduled research' -- index.html publication.js
+            git push origin HEAD:gh-pages
+          fi
+          # Token pushes alone do not trigger legacy Pages deployments.
+          if ! curl -fsSL "https://talldata.github.io/NBA-Stats/?revision=$(git rev-parse HEAD)" | cmp - index.html; then
+            gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          fi

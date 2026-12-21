@@ -17,6 +17,11 @@ with sync_playwright() as runtime:
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),width
         fits()
         for name in ('magic','kobe','positions'):
+            if not page.locator(f'template#{name}').count():
+                assert not page.locator(f'a[href="#{name}"]').count()
+                page.goto(url+'#'+name)
+                assert not page.locator('dialog').is_visible()
+                continue
             page.locator(f'a[href="#{name}"]').first.click()
             page.locator('dialog h2').wait_for()
             assert page.locator('dialog table caption').is_visible()
