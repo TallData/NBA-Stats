@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   schedule:
     # Morning Eastern, with catch-up runs after delayed jobs.
-    - cron: '17 13,17 * 3 *'
+    - cron: '17 13,17 * 3,4 *'
 permissions:
   contents: write
   pages: write

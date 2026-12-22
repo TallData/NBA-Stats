@@ -26,6 +26,7 @@ if(/^#(current|classic|careers|players|defense|analysis|methods)$/.test(location
 <a class="read" href="#magic">Read the analysis →</a>
 </article>
 <aside><h2>From the lab</h2>
+<a class="story" href="#westbrook"><div class="eyebrow">April 5 · Milestones</div><h3>Russell Westbrook Averaged a Triple-Double Four Times. Were Those Seasons Equally Great?</h3><p>Why the free-throw line explains nearly half his scoring decline.</p></a>
 <a class="story" href="#curry"><div class="eyebrow">Scoring · March 29, 2027</div><h3>Stephen Curry Scored 475 More Points in One Season. Where Did They Come From?</h3><p>Breaking down the jump between Curry’s two MVP seasons.</p></a>
 <a class="story" href="#wemby"><div class="eyebrow">March 22 · Career comparisons</div><h3>Who Played Like Victor Wembanyama in His First Three Seasons?</h3><p>Five matches from 1,300 peers, and the case for two different answers.</p></a>
 <a class="story" href="#kobe"><div class="eyebrow">Shot selection</div><h3>Why Kobe’s 35-Point Season Isn’t His Highest Rated</h3>
@@ -144,6 +145,53 @@ if(/^#(current|classic|careers|players|defense|analysis|methods)$/.test(location
 <p>We used players who qualified for Classic in each of their first three consecutive NBA seasons, starting with the introduction of official blocks in 1973–74. For each season we measured points, rebounds, assists and blocks per game, games played and Classic in standard deviations from that year’s qualified players. We averaged the squared gaps across all 18 comparisons, giving each equal weight. The table shows raw averages across games.</p>
 <p>Classic already rewards several of those statistics, so the measures overlap. Blocks miss shots opponents never attempt. Comparable wingspans were unavailable. This experimental comparison leaves Classic unchanged and uses completed seasons through 2025–26. We exclude his fourth season and make no forecast of his career.</p>
 <p><a href="nba.html#players">Compare careers</a> · <a href="https://github.com/TallData/NBA-Stats/blob/master/scripts/wemby.py">Reproduce the comparison</a> · <a href="https://github.com/TallData/NBA-Stats/blob/master/outputs/tpvi2/all_seasons.csv">Classic ratings</a></p>
+</template>
+<template id="westbrook">
+<div class="eyebrow">TallData research · April 5, 2027</div>
+<h2>Russell Westbrook Averaged a Triple-Double Four Times. Were Those Seasons Equally Great?</h2>
+<p><strong>Westbrook accomplished something previously considered almost impossible. TallData’s historical rankings reveal just how different his four triple-double seasons actually were.</strong></p>
+<p>How do you distinguish between four seasons that produced one of basketball’s rarest statistical achievements?</p>
+<p>Before Russell Westbrook, Oscar Robertson was the only player in NBA history to average a triple-double over an entire season.</p>
+<p>Westbrook accomplished it four times in five years.</p>
+<p>His first came during his 2016–17 MVP campaign with Oklahoma City. His fourth came in Washington, where he recorded the highest rebounding and assist averages of his career through that season.</p>
+<p>Yet when we evaluate those performances using TallData’s Player Value Index, a considerable gap emerges.</p>
+<h3>Four triple-doubles, four different performances</h3>
+<table><caption>Triple-double seasons · Regular-season averages and Classic league rank</caption><thead><tr><th scope="col">Season</th><th scope="col">PPG</th><th scope="col">RPG</th><th scope="col">APG</th><th scope="col">TPVI</th><th scope="col">Rank</th></tr></thead><tbody>
+<tr><td>2016–17</td><td>31.6</td><td>10.7</td><td>10.4</td><td>85.72</td><td>5</td></tr>
+<tr><td>2017–18</td><td>25.4</td><td>10.1</td><td>10.3</td><td>75.34</td><td>17</td></tr>
+<tr><td>2018–19</td><td>22.9</td><td>11.1</td><td>10.7</td><td>68.88</td><td>46</td></tr>
+<tr><td>2020–21</td><td>22.2</td><td>11.5</td><td>11.7</td><td>69.64</td><td>45</td></tr>
+</tbody></table>
+<p>Westbrook’s highest-rated triple-double season finished 16.84 TPVI points ahead of his lowest.</p>
+<p>His rebounding and playmaking improved between his first and fourth triple-double seasons. His scoring production moved considerably in the opposite direction.</p>
+<h3>Where did the scoring disappear?</h3>
+<p>Between his MVP campaign and his season in Washington, Westbrook’s scoring declined by approximately 9.35 points per game.</p>
+<p>A substantial portion of that decline came from the free-throw line.</p>
+<table><caption>Westbrook’s scoring breakdown</caption><thead><tr><th scope="col">Measure</th><th scope="col">2016–17</th><th scope="col">2020–21</th></tr></thead><tbody>
+<tr><td>Field goal attempts per game</td><td>24.0</td><td>19.0</td></tr>
+<tr><td>Free throw attempts per game</td><td>10.4</td><td>6.4</td></tr>
+<tr><td>Free throws made per game</td><td>8.77</td><td>4.17</td></tr>
+<tr><td>Free throw percentage</td><td>84.5%</td><td>65.6%</td></tr>
+<tr><td>Effective field goal percentage</td><td>47.6%</td><td>47.4%</td></tr>
+</tbody></table>
+<p><strong>Nearly half of Westbrook’s scoring decline came from fewer made free throws per game.</strong></p>
+<p>He attempted fewer free throws and converted a smaller percentage of them. Meanwhile, his effective field goal percentage remained remarkably similar.</p>
+<p>There is an important distinction here. His ability to generate points from field goal attempts changed relatively little between those two seasons. His shooting volume and production at the line changed dramatically.</p>
+<h3>Was Westbrook better before averaging a triple-double?</h3>
+<p>Perhaps the most interesting comparison comes from the season immediately preceding his MVP award.</p>
+<p>In 2015–16, Westbrook averaged 23.5 points, 7.8 rebounds and 10.4 assists alongside Kevin Durant.</p>
+<p>His TPVI Classic score was <strong>81.57</strong>, ranking fifth in the league.</p>
+<p>That places his 2015–16 campaign ahead of three of his four triple-double seasons.</p>
+<p>The difference between averaging eight rebounds and ten rebounds carries enormous historical significance because of the milestone attached to it. A statistical model has little reason to assign special importance to crossing that threshold.</p>
+<h3>What should we make of his MVP season?</h3>
+<p>Westbrook’s 2016–17 campaign ranks exactly <strong>100th among 19,057 qualifying player-seasons</strong> in TallData’s historical database.</p>
+<p>That places him in approximately the top 0.53% of recorded performances.</p>
+<p>His achievement combined extraordinary scoring responsibility, rebounding and playmaking at a level he never quite replicated across all three categories simultaneously.</p>
+<p>There are limitations to that conclusion. Traditional season totals cannot fully capture defensive attention, teammate spacing, transition opportunities or the difficulty of individual possessions. TPVI Classic also incorporates multiple statistical components, so a change in scoring alone cannot explain the entire rating difference.</p>
+<p>Ultimately, Westbrook’s four triple-double seasons demonstrate something important about basketball analytics. A milestone tells us whether a player reached a particular statistical destination. Understanding how valuable the journey was requires considerably more information.</p>
+<p><a href="nba.html#classic">Historical rankings</a> · <a href="nba.html#players">Player Comparison Lab</a> · <a href="nba.html#methods">TPVI methodology</a></p>
+<p><a href="https://www.nba.com/stats/player/201566/traditional">NBA player profile</a> · <a href="https://github.com/TallData/NBA-Stats/blob/master/data/modern/players.csv">Player statistics</a> · <a href="https://github.com/TallData/NBA-Stats/blob/master/outputs/tpvi2/all_seasons.csv">Classic rankings</a></p>
+<p><small>Calculations use unrounded regular-season totals. Historical ratings use TPVI 2.0 Classic through 2025–26. Experimental models and provisional current-season rankings are excluded.</small></p>
 </template>
 <template id="curry">
 <div class="eyebrow">TallData research · March 29, 2027</div>

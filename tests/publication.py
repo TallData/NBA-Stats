@@ -16,7 +16,7 @@ with sync_playwright() as runtime:
         def fits():
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),width
         fits()
-        for name in ('magic','kobe','positions','wemby','curry'):
+        for name in ('magic','kobe','positions','wemby','curry','westbrook'):
             if not page.locator(f'template#{name}').count():
                 assert not page.locator(f'a[href="#{name}"]').count()
                 page.goto(url+'#'+name)
@@ -24,7 +24,7 @@ with sync_playwright() as runtime:
                 continue
             page.locator(f'a[href="#{name}"]').first.click()
             page.locator('dialog h2').wait_for()
-            assert page.locator('dialog table caption').is_visible()
+            assert page.locator('dialog table caption:visible').count() == (2 if name == 'westbrook' else 1)
             assert page.locator('dialog tbody tr').count() >= 5
             assert page.locator('dialog').evaluate('e=>e.scrollWidth<=e.clientWidth')
             page.keyboard.press('Escape')
