@@ -4,7 +4,7 @@ import sys,zipfile,json,re
 from pathlib import Path
 z=zipfile.ZipFile(sys.argv[1])
 def read(name):
-    return pd.read_csv(z.open(name+'.csv')).query("lg=='NBA' and 2006<=season<=2026")
+    return pd.read_csv(z.open(name+'.csv')).query("lg=='NBA' and 2001<=season<=2026")
 def league(name):
     return read(name).query("team=='League Average'").set_index('season').sort_index()
 a=league('Team Summaries')[['pace','o_rtg','x3p_ar']].copy()
@@ -17,8 +17,8 @@ for cutoff in [500,1000]:
     g=p[p.mp>=cutoff].groupby('season').ts
     a[str(cutoff)]=g.mean()
     a['n'+str(cutoff)]=g.count()
-assert len(a)==21 and not a.isna().any().any()
-print(a.iloc[[0,-1]],a.iloc[:10].mean(),a.iloc[10:20].mean(),a.pace.idxmax(),a.pace.max())
+assert len(a)==26 and not a.isna().any().any()
+for i in [0,10,20]: print(a.iloc[i:i+6].mean().round(3).tolist())
 print(a[['pace','o_rtg','500']].round(2))
 file=Path(__file__).with_suffix('.html')
 if file.exists():
