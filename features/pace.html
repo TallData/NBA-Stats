@@ -5,6 +5,8 @@
 *{box-sizing:border-box}body{margin:auto;max-width:1180px;padding:0 5%;background:#faf8f1;color:#112e32;font:19px/1.55 Georgia,serif}header,small,aside,table,summary{font: bold 14px/1.45 system-ui}header{border-bottom:3px solid;display:flex;justify-content:space-between;padding:18px 0;align-items:center}header b{font-size:24px;letter-spacing:-1px}small,header span{color:#a8401b;letter-spacing:1px;text-transform:uppercase}h1{font-size:clamp(42px,6.2vw,84px);line-height:1.01;letter-spacing:-.045em;margin:42px 0 20px;max-width:940px}h1 i{color:#00786f}h2{font-size:34px;line-height:1.1;margin:10px 0}p{max-width:690px}main{display:grid;grid-template-columns:56% 39%;gap:5%;align-items:start}aside{position:sticky;top:7vh;background:#fff;border:1px solid #d6dcd5;border-radius:12px;padding:5%;box-shadow:0 6px 0 #e2e5dc}svg{display:block;width:100%;overflow:visible}section{padding:12vh 0 30vh;border-top:1px solid #aab9b5}section:last-child{padding-bottom:14vh}strong{color:#00786f}button{cursor:pointer;color:inherit;background:none;border:none;font-weight:bold;padding:9px}button[aria-pressed=true]{background:#112e32;color:white;border-radius:6px}nav{display:flex;justify-content:space-between;flex-wrap:wrap}input{width:100%;accent-color:#00786f}output{display:block;font-size:18px;padding:8px 0}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:10px 3px;border-bottom:1px solid #c3cfcb}tr>:first-child{text-align:left}article{max-width:720px;margin:0 auto 80px}summary{cursor:pointer;padding:18px 0}a{color:#006659}#metric{font-size:17px;margin:12px 0 0}#intro{font-size:22px;margin-bottom:38px}
 @media(max-width:800px){main{display:block}aside{top:0;padding:10px;z-index:2}svg{height:26vh}section{padding:7vh 0 24vh}button{padding:7px 4px;font-size:12px}output,#metric{font-size:14px;padding:2px;margin:0}table{font-size:12px}#intro{font-size:18px}}@media(max-height:540px){aside{position:static}main{display:block}}
 output{display:flex;justify-content:space-between;gap:4px;font-size:14px}output b{display:grid;text-align:center;flex:1;border-top:4px solid;padding-top:4px}output em{font-style:normal;font-size:18px}output span{font-size:12px;color:#46585c}#yearLabel{text-align:center;font-size:13px}aside>span{display:block;font-size:12px}@media(max-width:800px){aside svg{height:22svh}output b{font-size:12px}output em{font-size:15px}aside{padding:8px}}
+output b{min-width:0}#winners{table-layout:fixed}#winners th:first-child{width:13%}#winners td{vertical-align:top}#winners span{display:block;font-weight:400}#leaders{scroll-margin-top:12vh}
+@media(max-width:800px){#leaders{scroll-margin-top:52svh}nav button{font-size:11px;padding:6px 2px}output span{font-size:11px}}
 </style>
 <header><b>◉ TallData</b><span>NBA / Visual research</span></header>
 <h1>Did NBA players get better, <i>or just faster?</i></h1>
@@ -32,8 +34,15 @@ output{display:flex;justify-content:space-between;gap:4px;font-size:14px}output 
 <section><small>05 / The average player</small><h2>Give a reserve the same vote as a star.</h2>
 <p>We calculated true shooting percentage for every player who logged 500 minutes, then averaged those percentages. A high-volume scorer counts once, just like a backup center. True shooting credits threes and includes free throws.</p>
 <p>Among 323 qualifying players in 2005–06, the mean was <strong>52.8%</strong>. Among 379 in 2025–26, it was <strong>57.9%</strong>. Raise the cutoff to 1,000 minutes and the gain is still five percentage points.</p></section>
-</div></main>
-<article><small>The verdict</small><h2>Better scoring efficiency, even at the same speed.</h2>
+<section id="leaders"><small>06 / The league leaders</small><h2>Six seasons. One name.</h2>
+<p>Slide from Year 1 to Year 6. The 2000s move from Shaquille O’Neal to Tim Duncan to Kevin Garnett. The 2010s start with three straight seasons of LeBron James. In the 2020s, <strong>Nikola Jokić leads every time.</strong></p>
+<p>James also led six straight seasons, from 2007–08 through 2012–13. His streak crosses the decade boundary, so it appears on two lines.</p>
+<p>TPVI Classic measures a player’s production relative to his contemporaries. A high score tells us how far he stood out in his league. It cannot tell us which league was stronger.</p>
+</section></div></main>
+<article><small>TPVI Classic / Regular season</small><h2>Who led each year?</h2>
+<table id="winners"><thead><tr><th>Year</th><th style="color:#6354ae">2000s</th><th style="color:#b74815">2010s</th><th style="color:#00786f">2020s</th></tr></thead><tbody></tbody></table>
+<p><a href="https://github.com/TallData/NBA-Stats/blob/master/outputs/tpvi2/all_seasons.csv">TallData season rankings</a> · Through 2025–26. Dashes mark unfinished years.</p>
+<small>The verdict</small><h2>Better scoring efficiency, even at the same speed.</h2>
 <p>Does the conclusion depend on picking one slow season as our starting point? For an even comparison, take only Years 1–6 of each decade. The chart above also shows Years 7–10 where available.</p>
 <div id="compare"></div>
 <p>Across the first six seasons, average player true shooting in the 2020s beat the 2010s by 4.2 percentage points and the 2000s by 5.8. But the last four seasons are tightly clustered. The average in 2022–23 was already 57.9% to one decimal place.</p>
@@ -47,13 +56,14 @@ output{display:flex;justify-content:space-between;gap:4px;font-size:14px}output 
 <script>
 const data=[[91.3, 103.0, 17.0, 94.8, 51.2256, 318.0, 51.7969, 242.0], [90.7, 104.5, 18.1, 95.5, 51.3551, 317.0, 52.1167, 247.0], [91.0, 103.6, 18.2, 95.1, 51.1132, 313.0, 51.9713, 244.0], [90.1, 102.9, 18.7, 93.4, 50.8822, 325.0, 51.6989, 238.0], [90.9, 106.1, 19.6, 97.2, 52.2869, 336.0, 53.0058, 264.0], [90.5, 106.2, 20.2, 97.0, 52.7633, 323.0, 53.5473, 254.0], [91.9, 106.5, 21.3, 98.7, 53.5124, 328.0, 54.046, 260.0], [92.4, 107.5, 22.2, 99.9, 53.1472, 324.0, 53.9777, 254.0], [91.7, 108.3, 22.4, 100.0, 53.7424, 329.0, 54.6176, 259.0], [92.7, 107.6, 22.2, 100.4, 53.8832, 331.0, 54.5155, 252.0], [92.1, 107.3, 22.2, 99.6, 53.7423, 338.0, 54.3497, 255.0], [91.3, 104.6, 22.6, 96.3, 52.284, 331.0, 53.2121, 227.0], [92.0, 105.9, 24.3, 98.1, 53.0083, 344.0, 53.5204, 263.0], [93.9, 106.7, 25.9, 101.0, 53.7029, 337.0, 54.1917, 259.0], [93.9, 105.6, 26.8, 100.0, 52.9921, 366.0, 53.7372, 274.0], [95.8, 106.4, 28.5, 102.7, 53.6992, 350.0, 54.1292, 274.0], [96.4, 108.8, 31.6, 105.6, 54.7135, 355.0, 55.242, 282.0], [97.3, 108.6, 33.7, 106.3, 55.3154, 353.0, 55.763, 275.0], [100.0, 110.4, 35.9, 111.2, 55.514, 361.0, 56.1219, 276.0], [100.3, 110.6, 38.4, 111.8, 56.2369, 339.0, 57.0201, 246.0], [99.2, 112.3, 39.2, 112.1, 56.9973, 362.0, 57.5275, 251.0], [98.2, 112.0, 39.9, 110.6, 56.5386, 375.0, 57.1978, 272.0], [99.1, 114.8, 38.7, 114.7, 57.8738, 367.0, 58.66, 263.0], [98.5, 115.3, 39.5, 114.2, 57.8334, 360.0, 58.3174, 266.0], [98.8, 114.5, 42.1, 113.8, 57.4335, 375.0, 57.7382, 270.0], [99.4, 115.8, 41.5, 115.6, 57.9032, 379.0, 58.5745, 279.0]]
 const $=s=>document.querySelector(s),season=i=>String(2000+i)+'–'+String(2001+i).slice(-2)
-const labels=['Scoring','Pace','Offense','Threes','Players'],titles=['Team points per game','Possessions per 48 minutes','Points per 100 possessions','Share of shots from three (%)','Mean player true shooting (%)'],cols=[3,0,1,2,4]
+const leaders=[["Shaquille O'Neal", 87.1974858436292], ["Tim Duncan", 89.6585925944724], ["Kevin Garnett", 90.1554968223235], ["Kevin Garnett", 90.9310274215372], ["Kevin Garnett", 90.0641237304683], ["Kevin Garnett", 86.8296285529014], ["Dirk Nowitzki", 85.4618228333195], ["LeBron James", 84.243221654007], ["LeBron James", 91.242760422464], ["LeBron James", 89.3615592512033], ["LeBron James", 87.9995771806079], ["LeBron James", 88.7574776753839], ["LeBron James", 91.0325747975715], ["Kevin Durant", 90.4338767140427], ["James Harden", 88.0517802713795], ["Stephen Curry", 88.8805356105486], ["James Harden", 89.8201039465492], ["LeBron James", 91.6808304554869], ["James Harden", 88.7717001411791], ["James Harden", 87.3151102982102], ["Nikola Jokić", 93.331415395311], ["Nikola Jokić", 92.0825122378066], ["Nikola Jokić", 89.18778932556], ["Nikola Jokić", 93.2213223002115], ["Nikola Jokić", 92.831913361098], ["Nikola Jokić", 90.1822120364705]]
+const labels=['Scoring','Pace','Offense','Threes','Players','TPVI'],titles=['Team points per game','Possessions per 48 minutes','Points per 100 possessions','Share of shots from three (%)','Mean player true shooting (%)','Highest TPVI Classic score by season'],cols=[3,0,1,2,4]
 let raf,values=Array(26).fill(0)
 const buttons=labels.map((l,i)=>{let b=document.createElement('button');b.textContent=l;b.onclick=()=>show(i);$('nav').append(b);return b})
 function show(i){
  cancelAnimationFrame(raf);buttons.forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
  $('#metric').textContent=titles[i]
- const v=data.map(r=>r[cols[i]]),lo=Math.floor(Math.min(...v))-1,step=Math.ceil((Math.max(...v)-lo)/4),start=performance.now(),before=values.slice()
+ const v=i===5?leaders.map(r=>r[1]):data.map(r=>r[cols[i]]),lo=Math.floor(Math.min(...v))-1,step=Math.ceil((Math.max(...v)-lo)/4),start=performance.now(),before=values.slice()
  const x=j=>45+44*j
  const colors=['#6354ae','#b74815','#00786f']
  const decade=['2000s','2010s','2020s']
@@ -78,7 +88,7 @@ function show(i){
    $('#yearLabel').textContent='Year '+(k+1)+' of the decade'
    $('output').innerHTML=colors.map((c,d)=>{
      const n=10*d+k,available=n<v.length
-     return '<b style="color:'+c+'">'+decade[d]+'<em>'+(available?v[n].toFixed(1)+(i>=3?'%':''):'—')+'</em><span>'+(available?season(n):'Incomplete')+'</span></b>'
+     return '<b style="color:'+c+'">'+decade[d]+'<em>'+(available?v[n].toFixed(i===5?2:1)+(i===3||i===4?'%':''):'—')+'</em><span>'+(i===5&&available?leaders[n][0]+'<br>':'')+(available?season(n):'Incomplete')+'</span></b>'
    }).join('')
    $('#year').setAttribute('aria-valuetext','Year '+(k+1)+' '+$('output').innerText)
  }
@@ -89,6 +99,15 @@ let last=0
 const steps=[...document.querySelectorAll('section')]
 function scrollStory(){if(innerHeight<=540)return;let j=Math.max(0,steps.filter(s=>s.getBoundingClientRect().top<innerHeight*(innerWidth<=800 ? .75 : .54)).length-1);if(j!==last){last=j;show(j)}}
 addEventListener('scroll',scrollStory,{passive:true});show(0);scrollStory()
+$('#winners tbody').innerHTML=Array.from({length:10},(_,k)=>'<tr><th scope="row">'+(k+1)+'</th>'+[0,10,20].map(d=>{
+ const n=d+k
+ return '<td>'+(leaders[n]?leaders[n][0]+'<span>'+season(n)+' · '+leaders[n][1].toFixed(2)+'</span>':'—')+'</td>'
+}).join('')+'</tr>').join('')
+if(location.hash==='#leaders') {
+ last=5
+ show(5)
+ requestAnimationFrame(()=>$('#leaders').scrollIntoView())
+}
 const mean=a=>a[0].map((_,j)=>a.reduce((s,r)=>s+r[j],0)/a.length)
 function table(rows){return '<table><tr><th>Seasons</th><th>Pace</th><th>Pts/100</th><th>3PA share</th><th>TS%</th></tr>'+rows.map(([l,r])=>'<tr><td>'+l+'</td>'+[0,1,2,4].map(j=>'<td>'+r[j].toFixed(1)+(j>=2?'%':'')+'</td>').join('')+'</tr>').join('')+'</table>'}
 $('#compare').innerHTML=table([0,10,20].map(j=>[season(j)+' to '+season(j+5),mean(data.slice(j,j+6))]))
