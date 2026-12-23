@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   schedule:
     # Morning Eastern, with catch-up runs after delayed jobs.
-    - cron: '17 13,17 * 3,4 *'
+    - cron: '17 13,17 * 3,4,5 *'
 permissions:
   contents: write
   pages: write
@@ -28,10 +28,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if ! git diff --quiet -- index.html publication.js; then
+          git add index.html publication.js
+          if [ -f pace.html ]; then git add pace.html; fi
+          if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git commit -m 'Refresh scheduled research' -- index.html publication.js
+            git commit -m 'Refresh scheduled research'
             git push origin HEAD:gh-pages
           fi
           # Token pushes alone do not trigger legacy Pages deployments.

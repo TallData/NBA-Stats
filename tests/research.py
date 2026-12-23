@@ -10,3 +10,19 @@ for day, count in [('02-28',0), ('03-01',1), ('03-07',1), ('03-08',2),
         assert (f'href="#{key}"' in html) == (i < count)
     assert html.count('<h1>') == 1
     print(day, count)
+
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from research import publish
+
+with TemporaryDirectory() as tmp:
+    dest = Path(tmp)
+    for day in ('2027-05-06', '2027-05-07', '2027-05-08'):
+        publish(dest, day)
+        home = (dest / 'index.html').read_text()
+        assert 'href="#lebron"' in home
+        due = day >= '2027-05-07'
+        assert home.count('href="pace.html"') == int(due)
+        assert (dest / 'pace.html').exists() == due
+        if due:
+            assert 'id="leaders"' in (dest / 'pace.html').read_text()

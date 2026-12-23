@@ -4,6 +4,10 @@ from pathlib import Path
 import re
 from zoneinfo import ZoneInfo
 
+PACE_DATE = "2027-05-07"
+PACE_CARD = """<a class="story" href="pace.html"><div class="eyebrow">May 7 · Interactive</div>
+<h3>Did NBA players get better, or just faster?</h3>
+<p>Compare three decades of scoring, pace and shooting efficiency. See who led TPVI Classic each year.</p></a>"""
 DATES = {"magic": "2027-03-01", "kobe": "2027-03-08", "positions": "2027-03-15", "wemby": "2027-03-22", "curry": "2027-03-29", "westbrook": "2027-04-05", "lebron": "2027-04-26"}
 INTRO = """<article class="lead">
 <div class="eyebrow">TallData research · Coming March 1, 2027</div>
@@ -27,12 +31,19 @@ def render(day):
             html, count = re.subn(f'<a class="story" href="#{key}">.*?</a>', '', html, flags=re.S)
         if count != 1 or f'href="#{key}"' in html:
             raise ValueError(key)
+    if day >= PACE_DATE:
+        marker = '<aside><h2>From the lab</h2>'
+        if html.count(marker) != 1:
+            raise ValueError("Missing research section")
+        html = html.replace(marker, marker + PACE_CARD)
     return html
 
 
-def publish(dest):
-    day = datetime.now(ZoneInfo("America/New_York")).date().isoformat()
+def publish(dest, day=None):
+    day = day or datetime.now(ZoneInfo("America/New_York")).date().isoformat()
     print("Eastern publication date", day)
+    if day >= PACE_DATE:
+        (dest / "pace.html").write_bytes(Path("features/pace.html").read_bytes())
     (dest / "index.html").write_text(render(day))
 
 
