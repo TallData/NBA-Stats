@@ -26,6 +26,7 @@ if(/^#(current|classic|careers|players|defense|analysis|methods)$/.test(location
 <a class="read" href="#magic">Read the analysis →</a>
 </article>
 <aside><h2>From the lab</h2>
+<a class="story" href="#lebron"><div class="eyebrow">April 26 · Interactive</div><h3>When Was LeBron James Actually at His Best?</h3><p>Give Cleveland and Los Angeles equal minutes and watch the assist gap flip.</p></a>
 <a class="story" href="#westbrook"><div class="eyebrow">April 5 · Milestones</div><h3>Russell Westbrook Averaged a Triple-Double Four Times. Were Those Seasons Equally Great?</h3><p>Why the free-throw line explains nearly half his scoring decline.</p></a>
 <a class="story" href="#curry"><div class="eyebrow">Scoring · March 29, 2027</div><h3>Stephen Curry Scored 475 More Points in One Season. Where Did They Come From?</h3><p>Breaking down the jump between Curry’s two MVP seasons.</p></a>
 <a class="story" href="#wemby"><div class="eyebrow">March 22 · Career comparisons</div><h3>Who Played Like Victor Wembanyama in His First Three Seasons?</h3><p>Five matches from 1,300 peers, and the case for two different answers.</p></a>
@@ -145,6 +146,62 @@ if(/^#(current|classic|careers|players|defense|analysis|methods)$/.test(location
 <p>We used players who qualified for Classic in each of their first three consecutive NBA seasons, starting with the introduction of official blocks in 1973–74. For each season we measured points, rebounds, assists and blocks per game, games played and Classic in standard deviations from that year’s qualified players. We averaged the squared gaps across all 18 comparisons, giving each equal weight. The table shows raw averages across games.</p>
 <p>Classic already rewards several of those statistics, so the measures overlap. Blocks miss shots opponents never attempt. Comparable wingspans were unavailable. This experimental comparison leaves Classic unchanged and uses completed seasons through 2025–26. We exclude his fourth season and make no forecast of his career.</p>
 <p><a href="nba.html#players">Compare careers</a> · <a href="https://github.com/TallData/NBA-Stats/blob/master/scripts/wemby.py">Reproduce the comparison</a> · <a href="https://github.com/TallData/NBA-Stats/blob/master/outputs/tpvi2/all_seasons.csv">Classic ratings</a></p>
+</template>
+<template id="lebron">
+<div class="eyebrow">TallData research · April 26, 2027</div>
+<h2>When Was LeBron James Actually at His Best?</h2>
+<p><strong>LeBron won the NBA assist title in 2020. Two years earlier, he recorded more assists, scored more points and delivered one of the ten highest-rated seasons in TallData’s historical database.</strong></p>
+<p>Which version of LeBron James would you rather have running your offense?</p>
+<p>The 33-year-old who carried Cleveland through the 2017–18 regular season or the 35-year-old who reinvented himself as the league’s leading facilitator in Los Angeles?</p>
+<p>Both versions combined scoring and playmaking at an extraordinary level. Depending on which statistics you prioritize, however, you can arrive at two very different answers.</p>
+<h3>The season James led the league in assists</h3>
+<p>During the 2019–20 campaign, James averaged 10.2 assists per game, earning his first NBA assist title in his 17th professional season. Two years earlier, he averaged 9.1 assists in Cleveland, finishing behind Russell Westbrook.</p>
+<table><caption>Regular season · The 2019–20 schedule was shortened by the pandemic</caption>
+<thead><tr><th>Statistic</th><th>2017–18 CLE</th><th>2019–20 LAL</th></tr></thead><tbody>
+<tr><td>Games played</td><td>82</td><td>67</td></tr>
+<tr><td>Minutes played</td><td>3,026</td><td>2,316</td></tr>
+<tr><td>Points per game</td><td>27.5</td><td>25.3</td></tr>
+<tr><td>Rebounds per game</td><td>8.6</td><td>7.8</td></tr>
+<tr><td>Assists per game</td><td>9.1</td><td>10.2</td></tr>
+<tr><td>Total assists</td><td>747</td><td>684</td></tr>
+<tr><td>Assists per turnover</td><td>2.15</td><td>2.62</td></tr>
+<tr><td>TPVI Classic</td><td>91.68</td><td>82.33</td></tr>
+<tr><td>League TPVI rank</td><td>1st</td><td>6th</td></tr>
+</tbody></table>
+<h3>The 710-minute difference</h3>
+<p>James played 710 additional regular-season minutes in Cleveland. That’s equivalent to nearly 20 additional games at 36 minutes per appearance. He finished with 63 more assists.</p>
+<p>What happens when we give both versions of LeBron exactly the same amount of playing time?</p>
+<div id="minutesChart" style="background:#f1f6f5;padding:14px;font:15px/1.5 system-ui;font-variant-numeric:tabular-nums">
+<label for="minutes"><b>Equal minutes · <span id="clock"></span></b></label>
+<input id="minutes" type="range" min="0" max="3026" value="2316" style="width:100%;accent-color:#00685d">
+<div style="display:flex;justify-content:space-between"><span>0</span><span>3,026 min</span></div>
+<button type="button" id="playMinutes">Play</button>
+<button type="button" id="matchMinutes">Show 2,316 min</button>
+<div id="bars"></div>
+<small>Each pair shares a scale. Only a team’s full-season endpoint shows observed totals. All other values use constant season rates, rounded to whole numbers. Stripes mark minutes beyond the Lakers season.</small>
+</div>
+<p>At his 2017–18 assist rate, James would have recorded approximately 572 assists over 2,316 minutes. His 2019–20 counterpart recorded 684.</p>
+<p><strong>That’s an advantage of approximately 112 assists, or nearly 20%, at equal playing time.</strong></p>
+<p>The improvement becomes particularly interesting when we examine his scoring alongside it.</p>
+<table><caption>Production per 36 minutes</caption><thead><tr><th>Measure</th><th>Cleveland</th><th>Los Angeles</th></tr></thead><tbody>
+<tr><td>Points</td><td>26.78</td><td>26.39</td></tr>
+<tr><td>Assists</td><td>8.89</td><td>10.63</td></tr>
+<tr><td>Turnovers</td><td>4.13</td><td>4.06</td></tr>
+</tbody></table>
+<p>James maintained almost identical scoring production per minute while generating considerably more assists and committing slightly fewer turnovers.</p>
+<h3>So why does Cleveland LeBron rank higher?</h3>
+<p>Under TPVI Classic, James’s 2017–18 campaign ranks <strong>10th among 19,057 qualifying historical player-seasons</strong>. His 2019–20 campaign ranks 221st.</p>
+<p>The Cleveland campaign combined extraordinary availability, scoring production, rebounding and playmaking. James appeared in every regular-season game and accumulated 2,251 points, 709 rebounds and 747 assists.</p>
+<p>His Los Angeles season demonstrated a different kind of offensive responsibility, one that becomes particularly apparent when we isolate his production as a facilitator.</p>
+<h3>What does this tell us about measuring greatness?</h3>
+<p>Traditional assists capture completed scoring opportunities. They leave out potential assists that teammates miss, passes that initiate additional ball movement and defensive attention that creates openings elsewhere.</p>
+<p>Equalizing minutes also leaves differences in pace, personnel and offensive systems unresolved. Those limitations matter when evaluating a player whose responsibilities changed considerably throughout his career.</p>
+<p>For playmaking production per minute, Los Angeles has a compelling statistical argument. For overall regular-season value according to TPVI Classic, Cleveland wins comfortably.</p>
+<p>Sometimes a player’s greatest season and his greatest performance in a particular basketball skill happen years apart.</p>
+<p><a href="nba.html#classic">Historical rankings</a> · <a href="nba.html#players">Compare players</a> · <a href="nba.html#methods">Methodology</a></p>
+<p>NBA season reviews · <a href="https://www.nba.com/news/history-season-review-2017-18">2017–18</a> · <a href="https://www.nba.com/news/history-season-review-2019-20">2019–20</a></p>
+<p><a href="https://github.com/TallData/NBA-Stats/blob/master/data/modern/players.csv">Historical totals</a> · <a href="https://github.com/TallData/NBA-Stats/blob/master/outputs/tpvi2/all_seasons.csv">Classic rankings</a></p>
+<small>Calculations use unrounded regular-season totals. Historical TPVI 2.0 Classic through 2025–26 excludes experimental models and provisional ratings.</small>
 </template>
 <template id="westbrook">
 <div class="eyebrow">TallData research · April 5, 2027</div>

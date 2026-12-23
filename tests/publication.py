@@ -16,7 +16,7 @@ with sync_playwright() as runtime:
         def fits():
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),width
         fits()
-        for name in ('magic','kobe','positions','wemby','curry','westbrook'):
+        for name in ('magic','kobe','positions','wemby','curry','westbrook','lebron'):
             if not page.locator(f'template#{name}').count():
                 assert not page.locator(f'a[href="#{name}"]').count()
                 page.goto(url+'#'+name)
@@ -24,9 +24,22 @@ with sync_playwright() as runtime:
                 continue
             page.locator(f'a[href="#{name}"]').first.click()
             page.locator('dialog h2').wait_for()
-            assert page.locator('dialog table caption:visible').count() == (2 if name == 'westbrook' else 1)
+            assert page.locator('dialog table caption:visible').count() == (2 if name in ('westbrook','lebron') else 1)
             assert page.locator('dialog tbody tr').count() >= 5
             assert page.locator('dialog').evaluate('e=>e.scrollWidth<=e.clientWidth')
+            if name == 'lebron':
+                bars=page.locator('#bars')
+                assert '572 · estimated' in bars.inner_text()
+                assert '684 · observed' in bars.inner_text()
+                page.locator('#minutes').press('End')
+                assert '747 · observed' in bars.inner_text()
+                assert '894 · projected' in bars.inner_text()
+                page.locator('#playMinutes').click()
+                page.wait_for_function("document.querySelector('#minutes').value < 3026")
+                page.locator('#playMinutes').click()
+                assert page.locator('#playMinutes').inner_text() == 'Resume'
+                page.locator('#matchMinutes').click()
+                assert page.locator('#minutes').input_value() == '2316'
             page.keyboard.press('Escape')
             page.locator('dialog').wait_for(state='hidden')
         page.locator('#scores a').first.click()

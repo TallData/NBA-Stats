@@ -10,6 +10,7 @@ function route(){
     reader.replaceChildren(document.getElementById(id).content.cloneNode(true));
     reader.querySelector('h2').id='storytitle';
     dialog.showModal();
+    if(id==="lebron") equalMinutes();
     dialog.scrollTop=0;
     return;
   }
@@ -95,3 +96,63 @@ async function loadFeed(){
   games.textContent='Game notes are unavailable right now. Try again later.';
 }
 loadFeed();
+
+function equalMinutes(){
+  const get=id=>reader.querySelector('#'+id);
+  const slider=get('minutes'), clock=get('clock'), play=get('playMinutes');
+  const teams=[
+    ['CLE',3026,[2251,747,347],'#8b2446'],
+    ['LAL',2316,[1698,684,261],'#543498']
+  ];
+  const rows=[];
+  ['Points','Assists','Turnovers'].forEach((name,i)=>{
+    const heading=document.createElement('strong');
+    heading.style.cssText='display:block;margin-top:14px';
+    heading.textContent=name;
+    get('bars').append(heading);
+    const maxRate=Math.max(...teams.map(t=>t[2][i]/t[1]));
+    for(const [team,minutes,totals,color] of teams){
+      const row=document.createElement('div');
+      row.innerHTML='<span></span><div style="background:#dde5e3;margin-bottom:6px"><div style="height:9px"></div></div>';
+      get('bars').append(row);
+      const bar=row.lastChild.firstChild;
+      rows.push(m=>{
+        const amount=totals[i]*m/minutes;
+        const state=m===minutes?'observed':m>minutes?'projected':'estimated';
+        row.firstChild.textContent=team+' · '+Math.round(amount).toLocaleString('en-US')+' · '+state;
+        bar.style.width=100*amount/(3026*maxRate)+'%';
+        const edge=100*minutes/m+'%';
+        bar.style.background=m<=minutes?color:
+          'linear-gradient(to right,'+color+' '+edge+',transparent '+edge+'),repeating-linear-gradient(45deg,'+color+' 0 3px,transparent 3px 6px)';
+      });
+    }
+  });
+  let frame;
+  function draw(m){
+    slider.value=m;
+    clock.textContent=m.toLocaleString('en-US');
+    rows.forEach(update=>update(m));
+  }
+  function stop(){
+    cancelAnimationFrame(frame);
+    frame=null;
+    play.textContent='Play';
+  }
+  play.onclick=()=>{
+    if(frame){stop();play.textContent='Resume';return;}
+    const from=play.textContent==='Resume'?Number(slider.value):0;
+    const start=performance.now();
+    function step(now){
+      if(!dialog.open || !slider.isConnected) return stop();
+      const m=Math.min(3026,from+Math.round((now-start)*3026/8000));
+      draw(m);
+      if(m===3026) stop();
+      else frame=requestAnimationFrame(step);
+    }
+    play.textContent='Pause';
+    frame=requestAnimationFrame(step);
+  };
+  slider.oninput=()=>{stop();draw(+slider.value)};
+  get('matchMinutes').onclick=()=>{stop();draw(2316)};
+  draw(2316);
+}
