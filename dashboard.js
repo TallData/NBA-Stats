@@ -66,7 +66,20 @@ async function showCurrent(out){
     const q=normalize(value('query'));
     const rows=data.rows.filter(p=>normalize(p.name+' '+p.team).includes(q));
     const date=new Date(data.through+'T12:00Z').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'});
-    const info='<div class="meta"><b>Through '+date+' ET · '+data.games+' games · '+data.rows.length+' qualified</b><a href="#methods">Methodology</a></div>';
+    const now=new Date();
+    const eastern={timeZone:'America/New_York'};
+    const day=new Intl.DateTimeFormat('sv-SE',{...eastern,year:'numeric',month:'2-digit',day:'2-digit'});
+    const hour=Number(now.toLocaleString('en-US',{...eastern,hour:'2-digit',hourCycle:'h23'}));
+    // At 8 a.m. ET the previous calendar date must have been checked, even on off days.
+    const today=day.format(now);
+    const expected=new Date(Date.parse(today+'T00:00Z')-(hour<8?2:1)*86400000).toISOString().slice(0,10);
+    const delayed=data.checked && data.checked<expected;
+    const updated=data.refreshedAt ? new Date(data.refreshedAt).toLocaleString('en-US',{
+      ...eastern,month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'
+    }) : 'unavailable';
+    const freshness='<p>Last successful refresh · '+escapeText(updated)+'</p>'+
+      (delayed?'<p role="alert"><strong>Overnight update delayed.</strong> Showing the last verified rankings.</p>':'');
+    const info='<div class="meta"><b>Through '+date+' ET · '+data.games+' games · '+data.rows.length+' qualified</b><a href="#methods">Methodology</a></div>'+freshness;
     if(!rows.length){out.innerHTML=info+'<p>No qualifying players match.</p>';return;}
     const headings=['#','Player','Team','GP','PPG','RPG','APG','Move','TPVI'];
     out.innerHTML=info+'<table class="live-table"><thead><tr>'+headings.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+
