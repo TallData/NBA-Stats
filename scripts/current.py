@@ -6,6 +6,7 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 import game_feed as feed
+import reconcile
 
 DAY = dt.timedelta(days=1)
 START = dt.date(2026,10,1)
@@ -162,18 +163,61 @@ def annotate(items,games,snap):
                          f"in {LABEL} TPVI Classic at {p['score']:.2f} ({change} since the previous slate).")
 
 
-def daily(root,day,get=feed.request):
+def replay(games, items, day, get, history):
+    """Re-read every recorded regular-season final in the trailing seven Eastern dates."""
+    notes = {item["id"]: item for item in items}
+    since = str(day - 6*DAY)
+    for gid, old in games.items():
+        if not since <= old["date"] <= str(day):
+            continue
+        summary = get(feed.API+"summary?event="+gid)
+        event = summary["header"]
+        require(str(event["id"]) == gid, "unexpected replay game")
+        fresh = extract(summary, event, dt.date.fromisoformat(old["date"]))
+        require(set(old["teams"]) == set(fresh["teams"]), "replay teams changed")
+        reconcile.validate(gid, fresh, summary)
+        if fresh != old:
+            print("Updated player totals", gid, old["date"])
+            games[gid] = fresh
+        if gid in notes:
+            reconcile.refresh_item(notes[gid], feed.report(summary, history)[0])
+
+
+def rebuild(games, items, since):
+    """Recompute both sides of every affected rank change and each retained dated note."""
+    through = max(game["date"] for game in games.values())
+    dates = {games[i["id"]]["date"] for i in items if i["id"] in games}
+    for date in sorted({d for d in dates if d >= since} | {through}):
+        subset = {k:g for k,g in games.items() if g["date"] <= date}
+        snap = snapshot(subset, date)
+        annotate(items, subset, snap)
+    return snap
+
+
+def daily(root,day,get=feed.request,*,correct_only=False):
     state_path=root/"slates.json"
     state=json.loads(state_path.read_text())
     require(state["year"]==YEAR,"wrong season")
     games=state["games"]
     first=dt.date.fromisoformat(state["checked"])+DAY
-    if first>day:
+    if correct_only:
+        day = first - DAY
+    if first>day+DAY or (first>day and not games):
         print("Already processed",day)
         return
-    history=feed.archive()
+    advancing = first <= day
+    history=feed.archive() if not correct_only else {}
     items=json.loads((root/"games.json").read_text())
     snap=json.loads((root/"current.json").read_text())
+    since = str(day - 6*DAY)
+    if correct_only:
+        since = "2026-12-23"
+        for gid, game in games.items():
+            reconcile.correct(gid, game)
+        for item in items:
+            reconcile.offline_note(item)
+    else:
+        replay(games, items, day, get, history)
     while first<=day:
         events=slate(get(feed.API+"scoreboard?dates="+first.strftime("%Y%m%d"))["events"])
         if events is None:
@@ -187,6 +231,7 @@ def daily(root,day,get=feed.request):
             summary=get(feed.API+"summary?event="+gid)
             if regular(e):
                 games[gid]=extract(summary,e,first)
+                reconcile.validate(gid, games[gid], summary)
                 added=True
             new[gid]=summary
         if added:
@@ -195,7 +240,10 @@ def daily(root,day,get=feed.request):
             items=feed.batch(items,first,events,new,history)
             annotate(items,games,snap)
         first+=DAY
-    check_standings(games,get)
+    if games:
+        snap = rebuild(games, items, since)
+    if advancing:
+        check_standings(games,get)
     state["checked"]=str(day)
     for filename,value in [("slates.json",state),("games.json",items),("current.json",snap)]:
         (root/filename).write_text(json.dumps(value,ensure_ascii=False,indent=None if filename=="slates.json" else 2)+"\n")
@@ -214,4 +262,4 @@ def check_standings(games,get):
 
 
 if __name__=="__main__":
-    daily(Path(sys.argv[1]),dt.datetime.now(feed.EAST).date()-DAY)
+    daily(Path(sys.argv[1]),dt.datetime.now(feed.EAST).date()-DAY, correct_only="--correct-only" in sys.argv[2:])

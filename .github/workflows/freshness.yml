@@ -1,0 +1,18 @@
+name: NBA overnight refresh alert
+on:
+  workflow_dispatch:
+  schedule:
+    # 08:17 EST or 09:17 EDT
+    - cron: '17 13 * * *'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Alert on overdue or inconsistent public data
+        run: python3 scripts/freshness.py https://talldata.github.io/NBA-Stats
