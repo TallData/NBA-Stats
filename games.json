@@ -1,5 +1,160 @@
 [
   {
+    "id": "401909101",
+    "date": "2026-12-25",
+    "teams": [
+      [
+        "DEN",
+        116,
+        68,
+        30,
+        18,
+        54.4
+      ],
+      [
+        "GS",
+        108,
+        54,
+        36,
+        18,
+        51.7
+      ]
+    ],
+    "headline": "DEN gained 14 points on two-point baskets and won by 8",
+    "body": [
+      "DEN got 68 points from two-point baskets to 54 for GS. GS led by 6 on all other scoring combined.",
+      "Accounting for the extra value of threes, DEN shot 54.4% on effective field goals and GS shot 51.7%.",
+      "Jamal Murray scored 27 of DEN’s 116 points (23.3%). For context, Jamal Murray averaged 25.4 points per game in 2025–26 and rated 81.92 in TPVI Classic that season."
+    ],
+    "recap": "AP",
+    "analysis": "The final margin was 8 points. Where did the sides differ? DEN built a bigger advantage on two-point baskets than its final margin, enough to offset a 6-point deficit elsewhere.",
+    "current": "After the 2026-12-25 slate, Jamal Murray ranked #7 of 293 in 2026–27 TPVI Classic at 79.04 (up 1 since the previous slate)."
+  },
+  {
+    "id": "401909100",
+    "date": "2026-12-25",
+    "teams": [
+      [
+        "OKC",
+        114,
+        62,
+        33,
+        19,
+        53.4
+      ],
+      [
+        "MIN",
+        107,
+        48,
+        45,
+        14,
+        52.8
+      ]
+    ],
+    "headline": "OKC gained 14 points on two-point baskets and won by 7",
+    "body": [
+      "OKC got 62 points from two-point baskets to 48 for MIN. MIN led by 7 on all other scoring combined.",
+      "Accounting for the extra value of threes, OKC shot 53.4% on effective field goals and MIN shot 52.8%.",
+      "Shai Gilgeous-Alexander scored 38 of OKC’s 114 points (33.3%). For context, Shai Gilgeous-Alexander averaged 31.1 points per game in 2025–26 and rated 84.53 in TPVI Classic that season."
+    ],
+    "recap": "AP",
+    "analysis": "The recap highlights a season high. The team totals add context. MIN outscored OKC by 12 on threes, but gave up 19 more points across the other two categories.",
+    "current": "After the 2026-12-25 slate, Shai Gilgeous-Alexander ranked #22 of 293 in 2026–27 TPVI Classic at 71.57 (up 3 since the previous slate)."
+  },
+  {
+    "id": "401909099",
+    "date": "2026-12-25",
+    "teams": [
+      [
+        "PHI",
+        126,
+        70,
+        33,
+        23,
+        56.6
+      ],
+      [
+        "LAL",
+        104,
+        48,
+        36,
+        20,
+        48.3
+      ]
+    ],
+    "headline": "PHI gained 22 points on two-point baskets and won by 22",
+    "body": [
+      "PHI got 70 points from two-point baskets to 48 for LAL. The two teams were level on all other scoring combined.",
+      "Accounting for the extra value of threes, PHI shot 56.6% on effective field goals and LAL shot 48.3%.",
+      "Tyrese Maxey scored 29 of PHI’s 126 points (23.0%). For context, Tyrese Maxey averaged 28.3 points per game in 2025–26 and rated 72.91 in TPVI Classic that season."
+    ],
+    "recap": "AP",
+    "analysis": "The final margin was 22 points. Where did the sides differ? The difference on two-point baskets accounted for the entire margin. The remaining scoring categories canceled out.",
+    "current": "After the 2026-12-25 slate, Tyrese Maxey ranked #23 of 293 in 2026–27 TPVI Classic at 71.45 (down 1 since the previous slate)."
+  },
+  {
+    "id": "401909098",
+    "date": "2026-12-25",
+    "teams": [
+      [
+        "BOS",
+        131,
+        56,
+        63,
+        12,
+        63.3
+      ],
+      [
+        "MIA",
+        85,
+        30,
+        39,
+        16,
+        42.1
+      ]
+    ],
+    "headline": "BOS gained 26 points on two-point baskets and won by 46",
+    "body": [
+      "BOS got 56 points from two-point baskets to 30 for MIA. BOS led by 20 on all other scoring combined.",
+      "Accounting for the extra value of threes, BOS shot 63.3% on effective field goals and MIA shot 42.1%.",
+      "Jayson Tatum scored 30 of BOS’s 131 points (22.9%)."
+    ],
+    "recap": "AP",
+    "analysis": "The final margin was 46 points. Where did the sides differ? MIA outscored BOS by 4 on foul shots, but gave up 50 more points across the other two categories.",
+    "current": "After the 2026-12-25 slate, Jayson Tatum ranked #14 of 293 in 2026–27 TPVI Classic at 73.72 (up 4 since the previous slate)."
+  },
+  {
+    "id": "401909097",
+    "date": "2026-12-25",
+    "teams": [
+      [
+        "SA",
+        93,
+        34,
+        33,
+        26,
+        40.4
+      ],
+      [
+        "NY",
+        91,
+        60,
+        18,
+        13,
+        45.9
+      ]
+    ],
+    "headline": "SA gained 15 points on three-pointers and won by 2",
+    "body": [
+      "SA got 33 points from three-pointers to 18 for NY. NY led by 13 on all other scoring combined.",
+      "Accounting for the extra value of threes, SA shot 40.4% on effective field goals and NY shot 45.9%.",
+      "Victor Wembanyama scored 41 of SA’s 93 points (44.1%). For context, Victor Wembanyama averaged 25.0 points per game in 2025–26 and rated 78.49 in TPVI Classic that season."
+    ],
+    "recap": "AP",
+    "analysis": "The final margin was 2 points. Where did the sides differ? NY outscored SA by 26 on two-point baskets, but gave up 28 more points across the other two categories.",
+    "current": "After the 2026-12-25 slate, Victor Wembanyama ranked #3 of 293 in 2026–27 TPVI Classic at 82.80 (up 1 since the previous slate)."
+  },
+  {
     "id": "401910186",
     "date": "2026-12-23",
     "teams": [
