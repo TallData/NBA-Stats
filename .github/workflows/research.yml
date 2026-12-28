@@ -29,6 +29,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           git add index.html publication.js
+          if [ -f alien.html ] || git ls-files --error-unmatch alien.html >/dev/null 2>&1; then git add -A -- alien.html; fi
           if [ -f pace.html ]; then git add pace.html; fi
           if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'

@@ -4,6 +4,8 @@ from pathlib import Path
 import re
 from zoneinfo import ZoneInfo
 
+LAUNCH_DATE = "2027-03-01"
+LAUNCH = Path("features/alien.html")
 PACE_DATE = "2027-05-07"
 PACE_CARD = """<a class="story" href="pace.html"><div class="eyebrow">May 7 · Interactive</div>
 <h3>Did NBA players get better, or just faster?</h3>
@@ -36,11 +38,23 @@ def render(day):
         if html.count(marker) != 1:
             raise ValueError("Missing research section")
         html = html.replace(marker, marker + PACE_CARD)
+    if day >= LAUNCH_DATE and LAUNCH.is_file():
+        marker = '<aside><h2>From the lab</h2>'
+        if html.count(marker) != 1:
+            raise ValueError("Missing research section")
+        card = ('<a class="story" href="alien.html"><div class="eyebrow">March 1 · Interactive</div>'
+                '<h3>' + re.search(r'<h1>([^<]+)</h1>', LAUNCH.read_text()).group(1) + '</h3>'
+                '<p>Explore the numbers behind a Christmas Day win in four charts.</p></a>')
+        html = html.replace(marker, marker + card)
     return html
 
 
 def publish(dest, day=None):
     day = day or datetime.now(ZoneInfo("America/New_York")).date().isoformat()
+    if day >= LAUNCH_DATE and LAUNCH.is_file():
+        (dest / "alien.html").write_bytes(LAUNCH.read_bytes())
+    else:
+        (dest / "alien.html").unlink(missing_ok=True)
     print("Eastern publication date", day)
     if day >= PACE_DATE:
         (dest / "pace.html").write_bytes(Path("features/pace.html").read_bytes())

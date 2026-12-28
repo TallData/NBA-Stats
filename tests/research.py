@@ -26,3 +26,17 @@ with TemporaryDirectory() as tmp:
         assert (dest / 'pace.html').exists() == due
         if due:
             assert 'id="leaders"' in (dest / 'pace.html').read_text()
+
+from unittest.mock import patch
+with TemporaryDirectory() as tmp:
+    dest = Path(tmp)
+    article = dest / "sample.html"
+    with patch("research.LAUNCH", article):
+        publish(dest, "2027-03-01")
+        assert 'href="alien.html"' not in (dest / "index.html").read_text()
+        article.write_text("<h1>Example feature</h1>")
+        for date in ("2027-03-01", "2027-05-07", "2027-02-28"):
+            publish(dest, date)
+            due = date >= "2027-03-01"
+            assert (dest / "alien.html").exists() == due
+            assert (dest / "index.html").read_text().count('href="alien.html"') == int(due)
