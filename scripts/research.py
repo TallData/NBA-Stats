@@ -11,7 +11,7 @@ PACE_CARD = """<a class="story" href="pace.html"><div class="eyebrow">May 7 · I
 <h3>Did NBA players get better, or just faster?</h3>
 <p>Compare three decades of scoring, pace and shooting efficiency. See who led TPVI Classic each year.</p></a>"""
 DATES = {"magic": "2027-03-01", "kobe": "2027-03-08", "positions": "2027-03-15", "wemby": "2027-03-22", "curry": "2027-03-29", "westbrook": "2027-04-05", "lebron": "2027-04-26"}
-INTRO = """<article class="lead">
+INTRO = """<article class="lead" id="spotlight">
 <div class="eyebrow">TallData research · Coming March 1, 2027</div>
 <h1>How do you measure a great NBA season?</h1>
 <p>Our weekly research series starts March 1. Until then, explore 75 seasons of player ratings or compare two careers side by side.</p>

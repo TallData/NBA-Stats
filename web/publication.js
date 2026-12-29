@@ -17,7 +17,7 @@ function route(){
   if(dialog.open) dialog.close();
   if(/^game-\d+$/.test(id)){
     const game=document.getElementById(id);
-    if(game){game.open=true;game.scrollIntoView();}
+    if(game){game.hidden=false;game.open=true;game.scrollIntoView();}
   }
 }
 dialog.onclose=()=>{
@@ -40,12 +40,19 @@ function render(items){
   if(!items.length) throw Error('no games');
   games.replaceChildren();
   scores.replaceChildren();
+  const slate=items.filter(g=>g.date===items[0].date);
   add(scores,'strong','Final · '+format(items[0].date));
-  for(const g of items.filter(g=>g.date===items[0].date)){
-    const [a,b]=g.teams;
+  for(const g of slate){
     const link=add(scores,'a','','#game-'+g.id);
-    add(link,'b',a[0]+' '+a[1]);
-    add(link,'span',b[0]+' '+b[1]);
+    for(const [team,points] of g.teams){
+      const line=add(link,'span','');
+      const logo=add(line,'img','');
+      logo.alt='';
+      logo.onerror=()=>logo.style.visibility='hidden';
+      logo.src='https://a.espncdn.com/i/teamlogos/nba/500/'+encodeURIComponent(team.toLowerCase())+'.png';
+      add(line,'span',team);
+      add(line,'b',points);
+    }
     link.onclick=()=>{if(location.hash===link.hash) route();};
   }
   for(const g of items){
@@ -73,7 +80,8 @@ function render(items){
     if(g.related?.startsWith('https://www.cbssports.com/nba/news/'))add(row,'a','CBS Sports',g.related);
     add(row,'a','Compare players','nba.html#players');
   }
-  let count=Math.max(scores.children.length-1,8,items.findIndex(g=>'#game-'+g.id===location.hash)+1);
+  showHighlights(items);
+  let count=Math.max(slate.length,8,items.findIndex(g=>'#game-'+g.id===location.hash)+1);
   function show(){
     [...games.children].forEach((row,i)=>row.hidden=i>=count);
     more.hidden=count>=games.children.length;
@@ -82,6 +90,65 @@ function render(items){
   more.onclick=()=>{count+=8;show();};
   if(location.hash.startsWith('#game-'))route();
 }
+// Before launch, feature only public box scores. Never embed scheduled copy.
+async function showHighlights(items){
+  const lead=document.getElementById('spotlight');
+  if(!lead) return;
+  const aside=document.querySelector('.front aside');
+  const base=location.hostname==='talldata.github.io'
+    ? 'https://raw.githubusercontent.com/TallData/NBA-Stats/gh-pages/' : '';
+  for(const url of new Set([base+'players.json','players.json'])){
+    try{
+      const response=await fetch(url,{signal:AbortSignal.timeout(6000)});
+      if(!response.ok) continue;
+      const data=await response.json();
+      if(data.through!==items[0].date) continue;
+      const picks=[];
+      // Match the most recent appearance to its exact final. Skip stale or traded stints.
+      for(const id of ['5041939','3112335','3032977']){
+        const p=data.players[id];
+        if(!p?.log.length) continue;
+        const [date,pts,reb,ast,opp]=p.log.at(-1);
+        const g=items.find(g=>g.date===date && g.teams.some(t=>t[0]===p.team)
+          && g.teams.some(t=>t[0]===opp));
+        if(!g) continue;
+        const [a,b]=g.teams;
+        const title=p.name.replace('Jokic','Jokić')+' puts up '+pts+' points and '+
+          (ast>=reb?ast+' assists':reb+' rebounds')+' against '+({PHX:'Phoenix',MIN:'Minnesota',CHA:'Charlotte'}[opp]||opp);
+        picks.push({id,title,date,g,line:a[0]+' '+a[1]+' · '+b[0]+' '+b[1],
+          stats:pts+' PTS   /   '+reb+' REB   /   '+ast+' AST'});
+      }
+      if(!picks.length) return;
+      const [first,...others]=picks;
+      const link=document.createElement('a');
+      link.href='#game-'+first.g.id;
+      add(link,'div','Game spotlight · '+format(first.date)).className='eyebrow';
+      add(link,'h1',first.title);
+      add(link,'p',first.line);
+      const photo=add(link,'img','');
+      photo.alt='';
+      photo.referrerPolicy='no-referrer';
+      photo.onerror=()=>photo.remove();
+      photo.src='https://a.espncdn.com/i/headshots/nba/players/full/'+first.id+'.png';
+      add(link,'div',first.stats).className='statline';
+      add(link,'span','Read game notes →');
+      lead.classList.add('featured');
+      lead.replaceChildren(link);
+      const marker=aside.querySelector('h2');
+      marker.textContent='More to explore';
+      for(const pick of others.reverse()){
+        const story=document.createElement('a');
+        story.className='story';
+        story.href='#game-'+pick.g.id;
+        add(story,'div',format(pick.date)+' · '+pick.line).className='eyebrow';
+        add(story,'h3',pick.title);
+        marker.after(story);
+      }
+      return;
+    }catch{ /* Keep the static research introduction when data is unavailable. */ }
+  }
+}
+
 async function loadFeed(){
   // Pages builds can skip GITHUB_TOKEN commits. Read the current data branch directly.
   const paths=['games.json'];

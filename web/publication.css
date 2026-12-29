@@ -57,3 +57,40 @@ summary{font-size:20px}
 #reader caption{text-align:left;font-weight:700;padding:12px 0;border-bottom:2px solid currentColor}
 #reader tbody tr:nth-child(even){background:#edf7f5}
 @media(max-width:480px){#reader :is(td,th){font-size:12px;padding:9px 2px}}
+
+/* Nightly scores and editorial front page */
+body{background:#faf9f4;color:#102f46}
+#scores{gap:10px;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(155px,1fr);scroll-snap-type:x proximity}
+#scores strong{position:absolute;top:10px}
+#scores{position:relative;padding:36px 0 14px}
+#scores a{display:grid;gap:3px;background:white;border:1px solid #ccd7d8;padding:9px 15px;scroll-snap-align:start}
+#scores a:hover{border-color:#00766e;text-decoration:none}
+#scores a>span{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:bold}
+#scores img{width:30px;height:30px;object-fit:contain;margin:0}
+#scores b{margin:0 0 0 auto;color:inherit;font-size:20px}
+.front{grid-template-columns:1.7fr 1fr;align-items:start;margin:24px 0}
+.featured{background:#102f46;color:white}
+.featured>a{display:block;padding:clamp(20px,3vw,36px) 6% 0;overflow:hidden}
+.featured .eyebrow,.featured .statline{color:#92e6d8;font:700 13px/1.5 Arial;letter-spacing:1px}
+.featured h1{width:auto;font-size:clamp(32px,4vw,49px)}
+.featured a:hover h1{color:white}
+.featured img{float:right;width:44%;margin:0 -4% 0 0}
+.featured span{display:inline-block;margin:18px 0 24px;font-weight:bold}
+.featured .statline{padding-top:14px}
+.front aside{background:#e2efeb;padding:20px;border:0}
+.front .story{padding:15px 0}
+.front .story h3{margin:6px 0;font-size:21px}
+@media(max-width:720px){
+  #scores{grid-auto-columns:minmax(140px,49%);gap:6px}
+  .front{display:block}
+  .front aside{margin-top:16px}
+  .featured .statline{font-size:11px;letter-spacing:0}
+  .featured span{font-size:14px}
+}
+.featured p{color:#e2efeb;font:700 17px Arial}
+@media(max-width:720px){
+  #scores{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));max-height:218px}
+  #scores a{padding:7px 10px}
+  #scores strong{position:static;grid-column:1/-1}
+  #scores{padding-top:10px}
+}
