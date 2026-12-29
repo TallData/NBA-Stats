@@ -1,7 +1,7 @@
 {
   "season": "2026–27",
-  "through": "2026-12-27",
-  "games": 477,
+  "through": "2026-12-28",
+  "games": 481,
   "rows": [
     {
       "id": "3032977",
@@ -13,7 +13,7 @@
         12.3,
         5.1
       ],
-      "score": 85.23,
+      "score": 84.9,
       "rank": 1,
       "move": 0
     },
@@ -21,13 +21,13 @@
       "id": "3112335",
       "name": "Nikola Jokic",
       "team": "DEN",
-      "gp": 30,
+      "gp": 31,
       "line": [
-        23.3,
-        10.0,
-        9.2
+        23.5,
+        9.9,
+        8.9
       ],
-      "score": 83.53,
+      "score": 84.11,
       "rank": 2,
       "move": 0
     },
@@ -41,9 +41,9 @@
         13.4,
         4.0
       ],
-      "score": 82.89,
+      "score": 82.62,
       "rank": 3,
-      "move": 2
+      "move": 0
     },
     {
       "id": "4871144",
@@ -55,9 +55,9 @@
         9.2,
         7.2
       ],
-      "score": 82.22,
+      "score": 82.05,
       "rank": 4,
-      "move": 2
+      "move": 0
     },
     {
       "id": "5104157",
@@ -69,9 +69,9 @@
         12.7,
         2.9
       ],
-      "score": 81.54,
+      "score": 81.07,
       "rank": 5,
-      "move": -2
+      "move": 0
     },
     {
       "id": "5041939",
@@ -83,23 +83,23 @@
         6.9,
         8.2
       ],
-      "score": 81.25,
+      "score": 80.95,
       "rank": 6,
-      "move": -2
+      "move": 0
     },
     {
       "id": "3936299",
       "name": "Jamal Murray",
       "team": "DEN",
-      "gp": 29,
+      "gp": 30,
       "line": [
-        26.6,
+        26.3,
         4.4,
-        5.5
+        5.6
       ],
-      "score": 78.93,
+      "score": 79.59,
       "rank": 7,
-      "move": 1
+      "move": 0
     },
     {
       "id": "3945274",
@@ -111,9 +111,9 @@
         6.5,
         7.8
       ],
-      "score": 78.3,
+      "score": 78.13,
       "rank": 8,
-      "move": -1
+      "move": 0
     },
     {
       "id": "4066261",
@@ -125,8 +125,22 @@
         8.6,
         3.5
       ],
-      "score": 77.01,
+      "score": 76.59,
       "rank": 9,
+      "move": 0
+    },
+    {
+      "id": "4433083",
+      "name": "Cam Spencer",
+      "team": "MEM",
+      "gp": 34,
+      "line": [
+        14.2,
+        3.3,
+        6.2
+      ],
+      "score": 75.38,
+      "rank": 10,
       "move": 1
     },
     {
@@ -139,23 +153,9 @@
         12.7,
         4.5
       ],
-      "score": 75.63,
-      "rank": 10,
-      "move": 3
-    },
-    {
-      "id": "4433083",
-      "name": "Cam Spencer",
-      "team": "MEM",
-      "gp": 34,
-      "line": [
-        14.2,
-        3.3,
-        6.2
-      ],
-      "score": 75.45,
+      "score": 75.31,
       "rank": 11,
-      "move": -2
+      "move": -1
     },
     {
       "id": "3202",
@@ -167,9 +167,37 @@
         4.8,
         3.8
       ],
-      "score": 75.01,
+      "score": 74.79,
       "rank": 12,
-      "move": -1
+      "move": 0
+    },
+    {
+      "id": "3992",
+      "name": "James Harden",
+      "team": "CLE",
+      "gp": 31,
+      "line": [
+        19.7,
+        4.5,
+        6.6
+      ],
+      "score": 74.69,
+      "rank": 13,
+      "move": 2
+    },
+    {
+      "id": "3908809",
+      "name": "Donovan Mitchell",
+      "team": "CLE",
+      "gp": 32,
+      "line": [
+        25.2,
+        4.2,
+        5.2
+      ],
+      "score": 74.52,
+      "rank": 14,
+      "move": 0
     },
     {
       "id": "3064514",
@@ -181,78 +209,22 @@
         6.7,
         4.2
       ],
-      "score": 74.47,
-      "rank": 13,
-      "move": -1
-    },
-    {
-      "id": "3908809",
-      "name": "Donovan Mitchell",
-      "team": "CLE",
-      "gp": 31,
-      "line": [
-        25.3,
-        4.2,
-        5.2
-      ],
-      "score": 73.83,
-      "rank": 14,
-      "move": 3
-    },
-    {
-      "id": "3992",
-      "name": "James Harden",
-      "team": "CLE",
-      "gp": 30,
-      "line": [
-        19.6,
-        4.5,
-        6.7
-      ],
-      "score": 73.67,
+      "score": 74.04,
       "rank": 15,
-      "move": 4
+      "move": -2
     },
     {
       "id": "4065648",
       "name": "Jayson Tatum",
       "team": "BOS",
-      "gp": 28,
+      "gp": 29,
       "line": [
-        27.8,
-        7.0,
+        27.6,
+        6.9,
         6.9
       ],
-      "score": 72.75,
+      "score": 73.27,
       "rank": 16,
-      "move": -1
-    },
-    {
-      "id": "4431678",
-      "name": "Tyrese Maxey",
-      "team": "PHI",
-      "gp": 31,
-      "line": [
-        24.7,
-        3.4,
-        5.1
-      ],
-      "score": 72.64,
-      "rank": 17,
-      "move": 7
-    },
-    {
-      "id": "4684740",
-      "name": "Amen Thompson",
-      "team": "HOU",
-      "gp": 30,
-      "line": [
-        16.6,
-        7.0,
-        3.1
-      ],
-      "score": 72.61,
-      "rank": 18,
       "move": 0
     },
     {
@@ -265,9 +237,79 @@
         7.7,
         3.4
       ],
-      "score": 72.55,
+      "score": 72.45,
+      "rank": 17,
+      "move": 2
+    },
+    {
+      "id": "4684740",
+      "name": "Amen Thompson",
+      "team": "HOU",
+      "gp": 30,
+      "line": [
+        16.6,
+        7.0,
+        3.1
+      ],
+      "score": 72.37,
+      "rank": 18,
+      "move": 0
+    },
+    {
+      "id": "4395628",
+      "name": "Zion Williamson",
+      "team": "NO",
+      "gp": 30,
+      "line": [
+        22.3,
+        5.4,
+        3.0
+      ],
+      "score": 72.12,
       "rank": 19,
-      "move": -5
+      "move": 2
+    },
+    {
+      "id": "4431678",
+      "name": "Tyrese Maxey",
+      "team": "PHI",
+      "gp": 31,
+      "line": [
+        24.7,
+        3.4,
+        5.1
+      ],
+      "score": 72.11,
+      "rank": 20,
+      "move": -3
+    },
+    {
+      "id": "3136193",
+      "name": "Devin Booker",
+      "team": "PHX",
+      "gp": 32,
+      "line": [
+        26.8,
+        3.0,
+        4.9
+      ],
+      "score": 71.82,
+      "rank": 21,
+      "move": 5
+    },
+    {
+      "id": "4431671",
+      "name": "Jaden McDaniels",
+      "team": "MIN",
+      "gp": 33,
+      "line": [
+        17.6,
+        6.4,
+        3.8
+      ],
+      "score": 71.62,
+      "rank": 22,
+      "move": 0
     },
     {
       "id": "4683021",
@@ -279,37 +321,23 @@
         7.5,
         6.3
       ],
-      "score": 71.68,
-      "rank": 20,
+      "score": 71.51,
+      "rank": 23,
+      "move": -3
+    },
+    {
+      "id": "4709138",
+      "name": "Brandin Podziemski",
+      "team": "GS",
+      "gp": 31,
+      "line": [
+        17.0,
+        4.6,
+        3.9
+      ],
+      "score": 70.64,
+      "rank": 24,
       "move": 0
-    },
-    {
-      "id": "4395628",
-      "name": "Zion Williamson",
-      "team": "NO",
-      "gp": 29,
-      "line": [
-        22.7,
-        5.5,
-        3.0
-      ],
-      "score": 71.59,
-      "rank": 21,
-      "move": -5
-    },
-    {
-      "id": "4431671",
-      "name": "Jaden McDaniels",
-      "team": "MIN",
-      "gp": 32,
-      "line": [
-        17.3,
-        6.4,
-        3.8
-      ],
-      "score": 70.71,
-      "rank": 22,
-      "move": 4
     },
     {
       "id": "1966",
@@ -321,23 +349,9 @@
         6.6,
         6.5
       ],
-      "score": 70.7,
-      "rank": 23,
-      "move": 2
-    },
-    {
-      "id": "4709138",
-      "name": "Brandin Podziemski",
-      "team": "GS",
-      "gp": 30,
-      "line": [
-        17.1,
-        4.8,
-        4.0
-      ],
-      "score": 70.3,
-      "rank": 24,
-      "move": -3
+      "score": 70.62,
+      "rank": 25,
+      "move": -2
     },
     {
       "id": "6583",
@@ -349,23 +363,9 @@
         11.3,
         2.4
       ],
-      "score": 70.27,
-      "rank": 25,
-      "move": 3
-    },
-    {
-      "id": "3136193",
-      "name": "Devin Booker",
-      "team": "PHX",
-      "gp": 31,
-      "line": [
-        26.6,
-        3.1,
-        4.9
-      ],
-      "score": 70.15,
+      "score": 70.08,
       "rank": 26,
-      "move": -4
+      "move": -1
     },
     {
       "id": "4278073",
@@ -377,23 +377,9 @@
         4.1,
         5.2
       ],
-      "score": 69.9,
+      "score": 69.78,
       "rank": 27,
-      "move": -4
-    },
-    {
-      "id": "3149673",
-      "name": "Pascal Siakam",
-      "team": "IND",
-      "gp": 30,
-      "line": [
-        21.9,
-        5.4,
-        3.5
-      ],
-      "score": 69.7,
-      "rank": 28,
-      "move": -1
+      "move": 0
     },
     {
       "id": "4066457",
@@ -405,9 +391,23 @@
         4.1,
         5.3
       ],
-      "score": 69.54,
+      "score": 69.5,
+      "rank": 28,
+      "move": 1
+    },
+    {
+      "id": "3149673",
+      "name": "Pascal Siakam",
+      "team": "IND",
+      "gp": 30,
+      "line": [
+        21.9,
+        5.4,
+        3.5
+      ],
+      "score": 69.16,
       "rank": 29,
-      "move": 5
+      "move": -1
     },
     {
       "id": "4066320",
@@ -419,7 +419,7 @@
         3.4,
         3.2
       ],
-      "score": 69.52,
+      "score": 69.15,
       "rank": 30,
       "move": 0
     },
@@ -433,23 +433,51 @@
         7.9,
         4.0
       ],
-      "score": 69.33,
+      "score": 68.76,
       "rank": 31,
-      "move": 8
+      "move": 0
+    },
+    {
+      "id": "4066383",
+      "name": "Miles Bridges",
+      "team": "PHX",
+      "gp": 32,
+      "line": [
+        15.3,
+        6.5,
+        2.7
+      ],
+      "score": 68.55,
+      "rank": 32,
+      "move": 2
+    },
+    {
+      "id": "4066328",
+      "name": "Jarrett Allen",
+      "team": "CLE",
+      "gp": 30,
+      "line": [
+        12.9,
+        8.4,
+        1.9
+      ],
+      "score": 67.84,
+      "rank": 33,
+      "move": 6
     },
     {
       "id": "5175737",
       "name": "Yaxel Lendeborg",
       "team": "GS",
-      "gp": 32,
+      "gp": 33,
       "line": [
-        18.5,
-        7.3,
+        18.4,
+        7.2,
         4.3
       ],
-      "score": 68.61,
-      "rank": 32,
-      "move": 4
+      "score": 67.8,
+      "rank": 34,
+      "move": -2
     },
     {
       "id": "4431680",
@@ -461,37 +489,9 @@
         7.9,
         2.7
       ],
-      "score": 68.06,
-      "rank": 33,
-      "move": 2
-    },
-    {
-      "id": "4066383",
-      "name": "Miles Bridges",
-      "team": "PHX",
-      "gp": 31,
-      "line": [
-        15.1,
-        6.5,
-        2.7
-      ],
-      "score": 68.05,
-      "rank": 34,
-      "move": -5
-    },
-    {
-      "id": "4433627",
-      "name": "Keyonte George",
-      "team": "UTAH",
-      "gp": 32,
-      "line": [
-        20.2,
-        3.7,
-        7.3
-      ],
-      "score": 67.72,
+      "score": 67.61,
       "rank": 35,
-      "move": -3
+      "move": -2
     },
     {
       "id": "4566434",
@@ -503,51 +503,37 @@
         6.8,
         7.7
       ],
-      "score": 67.42,
+      "score": 67.59,
       "rank": 36,
-      "move": -3
+      "move": 0
     },
     {
-      "id": "4433136",
-      "name": "Walker Kessler",
-      "team": "LAL",
-      "gp": 31,
+      "id": "4433627",
+      "name": "Keyonte George",
+      "team": "UTAH",
+      "gp": 32,
       "line": [
-        12.0,
-        11.3,
-        2.0
+        20.2,
+        3.7,
+        7.3
       ],
-      "score": 67.03,
+      "score": 67.56,
       "rank": 37,
-      "move": 1
+      "move": -2
     },
     {
       "id": "4397002",
       "name": "Ayo Dosunmu",
       "team": "MIN",
-      "gp": 33,
+      "gp": 34,
       "line": [
-        17.7,
-        4.2,
+        17.6,
+        4.3,
         3.7
       ],
-      "score": 67.01,
+      "score": 67.2,
       "rank": 38,
-      "move": -7
-    },
-    {
-      "id": "4066328",
-      "name": "Jarrett Allen",
-      "team": "CLE",
-      "gp": 29,
-      "line": [
-        13.0,
-        8.4,
-        1.9
-      ],
-      "score": 66.78,
-      "rank": 39,
-      "move": 3
+      "move": 0
     },
     {
       "id": "4277905",
@@ -559,9 +545,37 @@
         2.8,
         9.1
       ],
-      "score": 66.52,
+      "score": 66.66,
+      "rank": 39,
+      "move": 1
+    },
+    {
+      "id": "4433136",
+      "name": "Walker Kessler",
+      "team": "LAL",
+      "gp": 31,
+      "line": [
+        12.0,
+        11.3,
+        2.0
+      ],
+      "score": 66.53,
       "rank": 40,
-      "move": 0
+      "move": -3
+    },
+    {
+      "id": "4432158",
+      "name": "Evan Mobley",
+      "team": "CLE",
+      "gp": 22,
+      "line": [
+        16.6,
+        8.0,
+        3.4
+      ],
+      "score": 66.26,
+      "rank": 41,
+      "move": 6
     },
     {
       "id": "4845367",
@@ -573,9 +587,9 @@
         5.0,
         6.8
       ],
-      "score": 66.4,
-      "rank": 41,
-      "move": 4
+      "score": 65.99,
+      "rank": 42,
+      "move": -1
     },
     {
       "id": "5174563",
@@ -587,9 +601,9 @@
         4.7,
         4.3
       ],
-      "score": 66.0,
-      "rank": 42,
-      "move": -5
+      "score": 65.77,
+      "rank": 43,
+      "move": -1
     },
     {
       "id": "3448",
@@ -601,9 +615,9 @@
         5.0,
         1.6
       ],
-      "score": 65.92,
-      "rank": 43,
-      "move": 8
+      "score": 65.69,
+      "rank": 44,
+      "move": -1
     },
     {
       "id": "5105565",
@@ -615,9 +629,9 @@
         10.8,
         2.0
       ],
-      "score": 65.91,
-      "rank": 44,
-      "move": 2
+      "score": 65.61,
+      "rank": 45,
+      "move": -1
     },
     {
       "id": "4433134",
@@ -629,37 +643,23 @@
         6.8,
         5.5
       ],
-      "score": 65.54,
-      "rank": 45,
-      "move": -2
-    },
-    {
-      "id": "4278053",
-      "name": "Davion Mitchell",
-      "team": "MIA",
-      "gp": 31,
-      "line": [
-        14.8,
-        2.5,
-        8.6
-      ],
-      "score": 65.16,
+      "score": 65.52,
       "rank": 46,
-      "move": 3
+      "move": -1
     },
     {
-      "id": "4432158",
-      "name": "Evan Mobley",
-      "team": "CLE",
-      "gp": 21,
+      "id": "4397424",
+      "name": "Neemias Queta",
+      "team": "BOS",
+      "gp": 29,
       "line": [
-        16.4,
-        8.0,
-        3.3
+        11.3,
+        7.7,
+        2.2
       ],
-      "score": 65.04,
+      "score": 65.31,
       "rank": 47,
-      "move": 0
+      "move": 5
     },
     {
       "id": "4278049",
@@ -671,9 +671,23 @@
         6.4,
         2.1
       ],
-      "score": 65.01,
+      "score": 64.88,
       "rank": 48,
-      "move": -7
+      "move": 0
+    },
+    {
+      "id": "4278053",
+      "name": "Davion Mitchell",
+      "team": "MIA",
+      "gp": 31,
+      "line": [
+        14.8,
+        2.5,
+        8.6
+      ],
+      "score": 64.79,
+      "rank": 49,
+      "move": -3
     },
     {
       "id": "4684742",
@@ -685,9 +699,9 @@
         8.5,
         5.8
       ],
-      "score": 64.84,
-      "rank": 49,
-      "move": -5
+      "score": 64.58,
+      "rank": 50,
+      "move": -1
     },
     {
       "id": "4395626",
@@ -699,37 +713,9 @@
         2.5,
         4.6
       ],
-      "score": 64.31,
-      "rank": 50,
-      "move": -2
-    },
-    {
-      "id": "3934672",
-      "name": "Jalen Brunson",
-      "team": "NY",
-      "gp": 31,
-      "line": [
-        25.7,
-        3.0,
-        6.1
-      ],
-      "score": 64.3,
+      "score": 63.99,
       "rank": 51,
-      "move": 3
-    },
-    {
-      "id": "4397424",
-      "name": "Neemias Queta",
-      "team": "BOS",
-      "gp": 28,
-      "line": [
-        11.1,
-        7.7,
-        2.2
-      ],
-      "score": 63.97,
-      "rank": 52,
-      "move": -2
+      "move": -1
     },
     {
       "id": "5037871",
@@ -741,9 +727,37 @@
         4.9,
         4.8
       ],
-      "score": 63.69,
+      "score": 63.85,
+      "rank": 52,
+      "move": 1
+    },
+    {
+      "id": "3934672",
+      "name": "Jalen Brunson",
+      "team": "NY",
+      "gp": 31,
+      "line": [
+        25.7,
+        3.0,
+        6.1
+      ],
+      "score": 63.79,
       "rank": 53,
-      "move": 4
+      "move": -2
+    },
+    {
+      "id": "4278104",
+      "name": "Michael Porter Jr.",
+      "team": "BKN/NO",
+      "gp": 31,
+      "line": [
+        19.0,
+        6.9,
+        1.9
+      ],
+      "score": 63.76,
+      "rank": 54,
+      "move": 1
     },
     {
       "id": "4592492",
@@ -755,23 +769,9 @@
         2.2,
         3.4
       ],
-      "score": 63.45,
-      "rank": 54,
-      "move": -1
-    },
-    {
-      "id": "4278104",
-      "name": "Michael Porter Jr.",
-      "team": "BKN/NO",
-      "gp": 30,
-      "line": [
-        19.3,
-        7.1,
-        1.9
-      ],
-      "score": 63.19,
+      "score": 63.26,
       "rank": 55,
-      "move": -3
+      "move": -1
     },
     {
       "id": "2990984",
@@ -783,23 +783,9 @@
         3.2,
         2.1
       ],
-      "score": 62.41,
+      "score": 62.13,
       "rank": 56,
-      "move": -1
-    },
-    {
-      "id": "4277847",
-      "name": "Wendell Carter Jr.",
-      "team": "ORL",
-      "gp": 30,
-      "line": [
-        11.8,
-        8.6,
-        1.7
-      ],
-      "score": 62.28,
-      "rank": 57,
-      "move": 8
+      "move": 0
     },
     {
       "id": "4701230",
@@ -811,9 +797,37 @@
         8.9,
         6.2
       ],
-      "score": 61.97,
+      "score": 62.09,
+      "rank": 57,
+      "move": 1
+    },
+    {
+      "id": "4397886",
+      "name": "Charles Bassey",
+      "team": "GS",
+      "gp": 31,
+      "line": [
+        9.1,
+        6.7,
+        1.2
+      ],
+      "score": 61.98,
       "rank": 58,
-      "move": 2
+      "move": 8
+    },
+    {
+      "id": "4277847",
+      "name": "Wendell Carter Jr.",
+      "team": "ORL",
+      "gp": 30,
+      "line": [
+        11.8,
+        8.6,
+        1.7
+      ],
+      "score": 61.89,
+      "rank": 59,
+      "move": -2
     },
     {
       "id": "5107199",
@@ -825,23 +839,9 @@
         3.2,
         4.7
       ],
-      "score": 61.83,
-      "rank": 59,
-      "move": -3
-    },
-    {
-      "id": "4711294",
-      "name": "Matas Buzelis",
-      "team": "CHI",
-      "gp": 31,
-      "line": [
-        15.6,
-        4.8,
-        2.1
-      ],
-      "score": 61.63,
+      "score": 61.85,
       "rank": 60,
-      "move": -2
+      "move": -1
     },
     {
       "id": "4397189",
@@ -853,7 +853,7 @@
         7.5,
         2.4
       ],
-      "score": 61.54,
+      "score": 61.73,
       "rank": 61,
       "move": 0
     },
@@ -867,9 +867,9 @@
         4.0,
         1.5
       ],
-      "score": 61.49,
+      "score": 61.57,
       "rank": 62,
-      "move": 8
+      "move": 0
     },
     {
       "id": "5174983",
@@ -881,23 +881,23 @@
         7.7,
         2.2
       ],
-      "score": 61.29,
+      "score": 61.22,
       "rank": 63,
-      "move": -4
+      "move": 0
     },
     {
-      "id": "4432639",
-      "name": "Jabari Smith Jr.",
-      "team": "HOU",
-      "gp": 30,
+      "id": "4711294",
+      "name": "Matas Buzelis",
+      "team": "CHI",
+      "gp": 31,
       "line": [
-        15.0,
-        6.3,
-        1.9
+        15.6,
+        4.8,
+        2.1
       ],
-      "score": 61.18,
+      "score": 61.22,
       "rank": 64,
-      "move": 2
+      "move": -4
     },
     {
       "id": "4397077",
@@ -909,23 +909,9 @@
         6.2,
         1.7
       ],
-      "score": 61.11,
-      "rank": 65,
-      "move": -1
-    },
-    {
-      "id": "4397886",
-      "name": "Charles Bassey",
-      "team": "GS",
-      "gp": 30,
-      "line": [
-        9.2,
-        6.6,
-        1.1
-      ],
       "score": 61.05,
-      "rank": 66,
-      "move": -3
+      "rank": 65,
+      "move": 0
     },
     {
       "id": "3135045",
@@ -937,9 +923,37 @@
         3.3,
         3.0
       ],
-      "score": 60.59,
+      "score": 60.88,
+      "rank": 66,
+      "move": 1
+    },
+    {
+      "id": "4432639",
+      "name": "Jabari Smith Jr.",
+      "team": "HOU",
+      "gp": 30,
+      "line": [
+        15.0,
+        6.3,
+        1.9
+      ],
+      "score": 60.87,
       "rank": 67,
-      "move": 7
+      "move": -3
+    },
+    {
+      "id": "4395724",
+      "name": "Immanuel Quickley",
+      "team": "TOR",
+      "gp": 29,
+      "line": [
+        18.0,
+        3.8,
+        7.1
+      ],
+      "score": 60.56,
+      "rank": 68,
+      "move": 8
     },
     {
       "id": "4433249",
@@ -951,9 +965,9 @@
         10.2,
         2.2
       ],
-      "score": 60.53,
-      "rank": 68,
-      "move": 0
+      "score": 60.5,
+      "rank": 69,
+      "move": -1
     },
     {
       "id": "5105839",
@@ -965,9 +979,9 @@
         3.7,
         1.6
       ],
-      "score": 60.29,
-      "rank": 69,
-      "move": -7
+      "score": 60.28,
+      "rank": 70,
+      "move": -1
     },
     {
       "id": "4395725",
@@ -979,8 +993,8 @@
         4.1,
         4.6
       ],
-      "score": 60.13,
-      "rank": 70,
+      "score": 60.18,
+      "rank": 71,
       "move": -1
     },
     {
@@ -993,9 +1007,9 @@
         3.7,
         2.6
       ],
-      "score": 59.81,
-      "rank": 71,
-      "move": 5
+      "score": 60.06,
+      "rank": 72,
+      "move": -1
     },
     {
       "id": "4396907",
@@ -1007,8 +1021,8 @@
         2.0,
         6.8
       ],
-      "score": 59.75,
-      "rank": 72,
+      "score": 59.62,
+      "rank": 73,
       "move": -1
     },
     {
@@ -1021,23 +1035,9 @@
         3.4,
         7.2
       ],
-      "score": 59.67,
-      "rank": 73,
-      "move": 4
-    },
-    {
-      "id": "4869780",
-      "name": "Derik Queen",
-      "team": "NO",
-      "gp": 33,
-      "line": [
-        11.1,
-        6.9,
-        2.1
-      ],
-      "score": 59.5,
+      "score": 59.37,
       "rank": 74,
-      "move": -2
+      "move": -1
     },
     {
       "id": "4397688",
@@ -1049,37 +1049,23 @@
         4.6,
         2.6
       ],
-      "score": 59.19,
+      "score": 59.22,
       "rank": 75,
-      "move": -8
+      "move": 0
     },
     {
-      "id": "4395724",
-      "name": "Immanuel Quickley",
-      "team": "TOR",
-      "gp": 28,
+      "id": "4869780",
+      "name": "Derik Queen",
+      "team": "NO",
+      "gp": 34,
       "line": [
-        17.8,
-        3.8,
-        7.0
+        10.9,
+        7.0,
+        2.2
       ],
-      "score": 59.05,
+      "score": 59.08,
       "rank": 76,
-      "move": -3
-    },
-    {
-      "id": "5124612",
-      "name": "VJ Edgecombe",
-      "team": "PHI",
-      "gp": 31,
-      "line": [
-        13.4,
-        5.6,
-        4.5
-      ],
-      "score": 58.81,
-      "rank": 77,
-      "move": 3
+      "move": -2
     },
     {
       "id": "5082206",
@@ -1091,9 +1077,9 @@
         5.5,
         2.8
       ],
-      "score": 58.72,
-      "rank": 78,
-      "move": 3
+      "score": 58.6,
+      "rank": 77,
+      "move": 1
     },
     {
       "id": "4017837",
@@ -1105,9 +1091,23 @@
         10.3,
         1.9
       ],
-      "score": 58.53,
+      "score": 58.46,
+      "rank": 78,
+      "move": 1
+    },
+    {
+      "id": "5124612",
+      "name": "VJ Edgecombe",
+      "team": "PHI",
+      "gp": 31,
+      "line": [
+        13.4,
+        5.6,
+        4.5
+      ],
+      "score": 58.36,
       "rank": 79,
-      "move": -1
+      "move": -2
     },
     {
       "id": "4222252",
@@ -1119,23 +1119,9 @@
         11.0,
         3.5
       ],
-      "score": 58.25,
+      "score": 58.08,
       "rank": 80,
-      "move": -5
-    },
-    {
-      "id": "4397014",
-      "name": "Quentin Grimes",
-      "team": "LAL",
-      "gp": 30,
-      "line": [
-        12.9,
-        3.0,
-        3.1
-      ],
-      "score": 58.09,
-      "rank": 81,
-      "move": 1
+      "move": 0
     },
     {
       "id": "3059318",
@@ -1147,23 +1133,9 @@
         8.9,
         4.3
       ],
-      "score": 57.99,
-      "rank": 82,
-      "move": -3
-    },
-    {
-      "id": "4869342",
-      "name": "Dyson Daniels",
-      "team": "ATL",
-      "gp": 31,
-      "line": [
-        9.6,
-        8.4,
-        5.7
-      ],
-      "score": 57.92,
-      "rank": 83,
-      "move": 0
+      "score": 57.82,
+      "rank": 81,
+      "move": 1
     },
     {
       "id": "4873138",
@@ -1175,9 +1147,51 @@
         5.4,
         1.8
       ],
-      "score": 57.73,
+      "score": 57.75,
+      "rank": 82,
+      "move": 2
+    },
+    {
+      "id": "4397014",
+      "name": "Quentin Grimes",
+      "team": "LAL",
+      "gp": 30,
+      "line": [
+        12.9,
+        3.0,
+        3.1
+      ],
+      "score": 57.71,
+      "rank": 83,
+      "move": -2
+    },
+    {
+      "id": "4431767",
+      "name": "Christian Braun",
+      "team": "DEN",
+      "gp": 30,
+      "line": [
+        12.3,
+        4.3,
+        2.5
+      ],
+      "score": 57.69,
       "rank": 84,
-      "move": 0
+      "move": 6
+    },
+    {
+      "id": "4869342",
+      "name": "Dyson Daniels",
+      "team": "ATL",
+      "gp": 31,
+      "line": [
+        9.6,
+        8.4,
+        5.7
+      ],
+      "score": 57.42,
+      "rank": 85,
+      "move": -2
     },
     {
       "id": "4576060",
@@ -1189,9 +1203,51 @@
         5.4,
         1.5
       ],
-      "score": 57.5,
-      "rank": 85,
-      "move": 1
+      "score": 57.25,
+      "rank": 86,
+      "move": -1
+    },
+    {
+      "id": "4251",
+      "name": "Paul George",
+      "team": "BOS",
+      "gp": 26,
+      "line": [
+        18.5,
+        4.9,
+        3.7
+      ],
+      "score": 57.19,
+      "rank": 87,
+      "move": 4
+    },
+    {
+      "id": "4397136",
+      "name": "Saddiq Bey",
+      "team": "NO",
+      "gp": 34,
+      "line": [
+        14.3,
+        4.4,
+        2.3
+      ],
+      "score": 56.68,
+      "rank": 88,
+      "move": 7
+    },
+    {
+      "id": "4432816",
+      "name": "LaMelo Ball",
+      "team": "MIN",
+      "gp": 27,
+      "line": [
+        18.8,
+        4.4,
+        6.4
+      ],
+      "score": 56.66,
+      "rank": 89,
+      "move": -2
     },
     {
       "id": "4433192",
@@ -1203,37 +1259,9 @@
         5.8,
         1.6
       ],
-      "score": 56.68,
-      "rank": 86,
-      "move": 5
-    },
-    {
-      "id": "4432816",
-      "name": "LaMelo Ball",
-      "team": "MIN",
-      "gp": 26,
-      "line": [
-        19.0,
-        4.4,
-        6.4
-      ],
-      "score": 56.29,
-      "rank": 87,
-      "move": 0
-    },
-    {
-      "id": "4702382",
-      "name": "Tristan da Silva",
-      "team": "ORL",
-      "gp": 29,
-      "line": [
-        14.1,
-        3.7,
-        1.6
-      ],
-      "score": 56.12,
-      "rank": 88,
-      "move": 14
+      "score": 56.25,
+      "rank": 90,
+      "move": -4
     },
     {
       "id": "3150844",
@@ -1245,37 +1273,23 @@
         3.0,
         1.6
       ],
-      "score": 56.01,
-      "rank": 89,
-      "move": 0
+      "score": 56.13,
+      "rank": 91,
+      "move": -2
     },
     {
-      "id": "4431767",
-      "name": "Christian Braun",
-      "team": "DEN",
+      "id": "4702382",
+      "name": "Tristan da Silva",
+      "team": "ORL",
       "gp": 29,
       "line": [
-        12.2,
-        4.3,
-        2.4
+        14.1,
+        3.7,
+        1.6
       ],
-      "score": 55.95,
-      "rank": 90,
-      "move": 4
-    },
-    {
-      "id": "4251",
-      "name": "Paul George",
-      "team": "BOS",
-      "gp": 25,
-      "line": [
-        18.5,
-        4.8,
-        3.6
-      ],
-      "score": 55.79,
-      "rank": 91,
-      "move": -1
+      "score": 55.7,
+      "rank": 92,
+      "move": -4
     },
     {
       "id": "4601025",
@@ -1287,23 +1301,51 @@
         3.2,
         2.9
       ],
-      "score": 55.75,
-      "rank": 92,
-      "move": 4
+      "score": 55.66,
+      "rank": 93,
+      "move": -1
     },
     {
-      "id": "3908845",
-      "name": "John Collins",
-      "team": "DET",
-      "gp": 31,
+      "id": "5144091",
+      "name": "Jeremiah Fears",
+      "team": "NO",
+      "gp": 34,
       "line": [
-        12.2,
-        5.3,
-        1.0
+        15.1,
+        4.5,
+        5.3
       ],
-      "score": 55.57,
-      "rank": 93,
-      "move": -5
+      "score": 55.37,
+      "rank": 94,
+      "move": 6
+    },
+    {
+      "id": "4432848",
+      "name": "Jaime Jaquez Jr.",
+      "team": "MIL",
+      "gp": 24,
+      "line": [
+        14.8,
+        5.0,
+        3.0
+      ],
+      "score": 55.32,
+      "rank": 95,
+      "move": 6
+    },
+    {
+      "id": "5203685",
+      "name": "Khaman Maluach",
+      "team": "PHX",
+      "gp": 32,
+      "line": [
+        7.5,
+        6.5,
+        0.8
+      ],
+      "score": 55.25,
+      "rank": 96,
+      "move": 8
     },
     {
       "id": "3157465",
@@ -1315,51 +1357,9 @@
         2.1,
         2.4
       ],
-      "score": 55.39,
-      "rank": 94,
-      "move": 1
-    },
-    {
-      "id": "4397136",
-      "name": "Saddiq Bey",
-      "team": "NO",
-      "gp": 33,
-      "line": [
-        14.2,
-        4.5,
-        2.3
-      ],
-      "score": 55.36,
-      "rank": 95,
-      "move": 3
-    },
-    {
-      "id": "5142718",
-      "name": "AJ Dybantsa",
-      "team": "WSH",
-      "gp": 29,
-      "line": [
-        17.2,
-        7.0,
-        3.2
-      ],
-      "score": 55.3,
-      "rank": 96,
-      "move": 8
-    },
-    {
-      "id": "4278562",
-      "name": "Paul Reed",
-      "team": "DET",
-      "gp": 26,
-      "line": [
-        11.0,
-        6.9,
-        2.0
-      ],
-      "score": 55.24,
+      "score": 55.19,
       "rank": 97,
-      "move": 14
+      "move": -3
     },
     {
       "id": "4432847",
@@ -1373,49 +1373,49 @@
       ],
       "score": 55.19,
       "rank": 98,
-      "move": 5
-    },
-    {
-      "id": "5041935",
-      "name": "Cameron Boozer",
-      "team": "MEM",
-      "gp": 20,
-      "line": [
-        15.5,
-        8.3,
-        4.8
-      ],
-      "score": 55.07,
-      "rank": 99,
-      "move": null
-    },
-    {
-      "id": "5144091",
-      "name": "Jeremiah Fears",
-      "team": "NO",
-      "gp": 33,
-      "line": [
-        15.2,
-        4.5,
-        5.2
-      ],
-      "score": 54.96,
-      "rank": 100,
-      "move": -7
-    },
-    {
-      "id": "4432848",
-      "name": "Jaime Jaquez Jr.",
-      "team": "MIL",
-      "gp": 24,
-      "line": [
-        14.8,
-        5.0,
-        3.0
-      ],
-      "score": 54.94,
-      "rank": 101,
       "move": 0
+    },
+    {
+      "id": "3908845",
+      "name": "John Collins",
+      "team": "DET",
+      "gp": 31,
+      "line": [
+        12.2,
+        5.3,
+        1.0
+      ],
+      "score": 55.13,
+      "rank": 99,
+      "move": -6
+    },
+    {
+      "id": "5142718",
+      "name": "AJ Dybantsa",
+      "team": "WSH",
+      "gp": 29,
+      "line": [
+        17.2,
+        7.0,
+        3.2
+      ],
+      "score": 55.06,
+      "rank": 100,
+      "move": -4
+    },
+    {
+      "id": "4278562",
+      "name": "Paul Reed",
+      "team": "DET",
+      "gp": 26,
+      "line": [
+        11.0,
+        6.9,
+        2.0
+      ],
+      "score": 55.0,
+      "rank": 101,
+      "move": -4
     },
     {
       "id": "5160992",
@@ -1427,9 +1427,37 @@
         6.1,
         1.6
       ],
-      "score": 54.87,
+      "score": 54.93,
       "rank": 102,
-      "move": -17
+      "move": 0
+    },
+    {
+      "id": "5041935",
+      "name": "Cameron Boozer",
+      "team": "MEM",
+      "gp": 20,
+      "line": [
+        15.5,
+        8.3,
+        4.8
+      ],
+      "score": 54.91,
+      "rank": 103,
+      "move": -4
+    },
+    {
+      "id": "3134908",
+      "name": "Jakob Poeltl",
+      "team": "TOR",
+      "gp": 27,
+      "line": [
+        10.7,
+        7.4,
+        1.7
+      ],
+      "score": 54.87,
+      "rank": 104,
+      "move": 39
     },
     {
       "id": "3995",
@@ -1441,51 +1469,23 @@
         3.9,
         4.6
       ],
-      "score": 54.8,
-      "rank": 103,
-      "move": 10
-    },
-    {
-      "id": "5203685",
-      "name": "Khaman Maluach",
-      "team": "PHX",
-      "gp": 31,
-      "line": [
-        7.7,
-        6.5,
-        0.8
-      ],
-      "score": 54.69,
-      "rank": 104,
-      "move": -12
-    },
-    {
-      "id": "4600663",
-      "name": "Zach Edey",
-      "team": "MEM",
-      "gp": 28,
-      "line": [
-        9.0,
-        7.0,
-        0.9
-      ],
-      "score": 54.67,
+      "score": 54.87,
       "rank": 105,
-      "move": 4
+      "move": -2
     },
     {
-      "id": "4683778",
-      "name": "Jared McCain",
-      "team": "OKC",
-      "gp": 32,
+      "id": "3078576",
+      "name": "Derrick White",
+      "team": "BOS",
+      "gp": 30,
       "line": [
-        16.4,
-        3.1,
-        1.8
+        13.8,
+        3.5,
+        5.2
       ],
-      "score": 54.64,
+      "score": 54.65,
       "rank": 106,
-      "move": 29
+      "move": 12
     },
     {
       "id": "4432170",
@@ -1499,7 +1499,7 @@
       ],
       "score": 54.59,
       "rank": 107,
-      "move": -1
+      "move": 0
     },
     {
       "id": "4900671",
@@ -1511,37 +1511,37 @@
         3.5,
         4.0
       ],
-      "score": 54.54,
+      "score": 54.58,
       "rank": 108,
-      "move": -1
+      "move": 0
     },
     {
-      "id": "4396971",
-      "name": "Naz Reid",
-      "team": "CHA",
-      "gp": 30,
+      "id": "4600663",
+      "name": "Zach Edey",
+      "team": "MEM",
+      "gp": 28,
       "line": [
-        17.7,
-        8.7,
-        2.6
+        9.0,
+        7.0,
+        0.9
       ],
-      "score": 54.49,
+      "score": 54.41,
       "rank": 109,
-      "move": -12
+      "move": -4
     },
     {
-      "id": "5105623",
-      "name": "Kel'el Ware",
-      "team": "MIL",
-      "gp": 33,
+      "id": "4683778",
+      "name": "Jared McCain",
+      "team": "OKC",
+      "gp": 32,
       "line": [
-        11.8,
-        8.2,
-        1.4
+        16.4,
+        3.1,
+        1.8
       ],
-      "score": 54.47,
+      "score": 54.34,
       "rank": 110,
-      "move": -5
+      "move": -4
     },
     {
       "id": "3917376",
@@ -1553,9 +1553,51 @@
         5.6,
         3.3
       ],
-      "score": 54.33,
+      "score": 54.29,
       "rank": 111,
-      "move": -12
+      "move": 0
+    },
+    {
+      "id": "5105623",
+      "name": "Kel'el Ware",
+      "team": "MIL",
+      "gp": 33,
+      "line": [
+        11.8,
+        8.2,
+        1.4
+      ],
+      "score": 54.21,
+      "rank": 112,
+      "move": -2
+    },
+    {
+      "id": "3936099",
+      "name": "Derrick Jones Jr.",
+      "team": "LAC/DEN",
+      "gp": 30,
+      "line": [
+        10.4,
+        4.6,
+        1.0
+      ],
+      "score": 54.16,
+      "rank": 113,
+      "move": 16
+    },
+    {
+      "id": "4396971",
+      "name": "Naz Reid",
+      "team": "CHA",
+      "gp": 30,
+      "line": [
+        17.7,
+        8.7,
+        2.6
+      ],
+      "score": 54.14,
+      "rank": 114,
+      "move": -5
     },
     {
       "id": "4433247",
@@ -1567,51 +1609,37 @@
         5.5,
         2.6
       ],
-      "score": 54.27,
-      "rank": 112,
-      "move": 2
-    },
-    {
-      "id": "4712849",
-      "name": "Anthony Black",
-      "team": "ORL",
-      "gp": 27,
-      "line": [
-        13.7,
-        5.1,
-        5.0
-      ],
-      "score": 54.13,
-      "rank": 113,
-      "move": 17
-    },
-    {
-      "id": "4431736",
-      "name": "Toumani Camara",
-      "team": "POR",
-      "gp": 32,
-      "line": [
-        14.1,
-        4.7,
-        1.6
-      ],
-      "score": 54.01,
-      "rank": 114,
-      "move": 9
-    },
-    {
-      "id": "5241364",
-      "name": "Bennett Stirtz",
-      "team": "OKC",
-      "gp": 32,
-      "line": [
-        8.8,
-        2.0,
-        1.9
-      ],
-      "score": 54.01,
+      "score": 53.87,
       "rank": 115,
-      "move": 25
+      "move": -3
+    },
+    {
+      "id": "4395625",
+      "name": "RJ Barrett",
+      "team": "TOR",
+      "gp": 23,
+      "line": [
+        20.0,
+        6.0,
+        4.2
+      ],
+      "score": 53.86,
+      "rank": 116,
+      "move": 5
+    },
+    {
+      "id": "3136196",
+      "name": "Trey Lyles",
+      "team": "MIN",
+      "gp": 34,
+      "line": [
+        7.4,
+        4.9,
+        1.4
+      ],
+      "score": 53.86,
+      "rank": 117,
+      "move": 20
     },
     {
       "id": "4592479",
@@ -1623,37 +1651,51 @@
         5.0,
         1.7
       ],
-      "score": 53.97,
-      "rank": 116,
-      "move": 3
-    },
-    {
-      "id": "6475",
-      "name": "Klay Thompson",
-      "team": "MIA",
-      "gp": 31,
-      "line": [
-        13.9,
-        2.0,
-        2.1
-      ],
-      "score": 53.84,
-      "rank": 117,
-      "move": 5
-    },
-    {
-      "id": "3078576",
-      "name": "Derrick White",
-      "team": "BOS",
-      "gp": 29,
-      "line": [
-        13.9,
-        3.6,
-        5.1
-      ],
-      "score": 53.84,
+      "score": 53.83,
       "rank": 118,
-      "move": -10
+      "move": -2
+    },
+    {
+      "id": "4431736",
+      "name": "Toumani Camara",
+      "team": "POR",
+      "gp": 32,
+      "line": [
+        14.1,
+        4.7,
+        1.6
+      ],
+      "score": 53.83,
+      "rank": 119,
+      "move": -5
+    },
+    {
+      "id": "4712849",
+      "name": "Anthony Black",
+      "team": "ORL",
+      "gp": 27,
+      "line": [
+        13.7,
+        5.1,
+        5.0
+      ],
+      "score": 53.73,
+      "rank": 120,
+      "move": -7
+    },
+    {
+      "id": "5241364",
+      "name": "Bennett Stirtz",
+      "team": "OKC",
+      "gp": 32,
+      "line": [
+        8.8,
+        2.0,
+        1.9
+      ],
+      "score": 53.66,
+      "rank": 121,
+      "move": -6
     },
     {
       "id": "3155526",
@@ -1665,79 +1707,37 @@
         3.4,
         2.3
       ],
-      "score": 53.77,
-      "rank": 119,
-      "move": -9
+      "score": 53.58,
+      "rank": 122,
+      "move": -3
     },
     {
-      "id": "4278039",
-      "name": "Nickeil Alexander-Walker",
-      "team": "ATL",
+      "id": "4065804",
+      "name": "Sam Hauser",
+      "team": "BOS",
+      "gp": 32,
+      "line": [
+        7.9,
+        2.7,
+        1.3
+      ],
+      "score": 53.57,
+      "rank": 123,
+      "move": 5
+    },
+    {
+      "id": "6475",
+      "name": "Klay Thompson",
+      "team": "MIA",
       "gp": 31,
       "line": [
-        20.1,
-        3.4,
-        3.0
+        13.9,
+        2.0,
+        2.1
       ],
-      "score": 53.64,
-      "rank": 120,
-      "move": -20
-    },
-    {
-      "id": "4395625",
-      "name": "RJ Barrett",
-      "team": "TOR",
-      "gp": 22,
-      "line": [
-        19.7,
-        6.0,
-        4.1
-      ],
-      "score": 53.6,
-      "rank": 121,
-      "move": -5
-    },
-    {
-      "id": "4433287",
-      "name": "Brandon Miller",
-      "team": "CHA",
-      "gp": 29,
-      "line": [
-        20.0,
-        4.7,
-        3.2
-      ],
-      "score": 53.56,
-      "rank": 122,
-      "move": 11
-    },
-    {
-      "id": "4398207",
-      "name": "Jalen Slawson",
-      "team": "IND",
-      "gp": 29,
-      "line": [
-        4.5,
-        3.5,
-        1.4
-      ],
-      "score": 53.46,
-      "rank": 123,
-      "move": 14
-    },
-    {
-      "id": "4433137",
-      "name": "Ziaire Williams",
-      "team": "LAL",
-      "gp": 29,
-      "line": [
-        8.6,
-        2.7,
-        1.4
-      ],
-      "score": 53.4,
+      "score": 53.37,
       "rank": 124,
-      "move": 5
+      "move": -7
     },
     {
       "id": "4395702",
@@ -1749,65 +1749,65 @@
         2.3,
         3.1
       ],
-      "score": 53.26,
+      "score": 53.37,
       "rank": 125,
-      "move": -13
+      "move": 0
     },
     {
-      "id": "5112087",
-      "name": "Jaylen Wells",
-      "team": "MEM",
-      "gp": 34,
-      "line": [
-        9.9,
-        3.4,
-        1.3
-      ],
-      "score": 53.25,
-      "rank": 126,
-      "move": -1
-    },
-    {
-      "id": "3914044",
-      "name": "Landry Shamet",
-      "team": "NY",
-      "gp": 28,
-      "line": [
-        11.4,
-        2.4,
-        1.9
-      ],
-      "score": 53.22,
-      "rank": 127,
-      "move": -7
-    },
-    {
-      "id": "4065804",
-      "name": "Sam Hauser",
-      "team": "BOS",
+      "id": "4278039",
+      "name": "Nickeil Alexander-Walker",
+      "team": "ATL",
       "gp": 31,
       "line": [
-        7.9,
-        2.7,
+        20.1,
+        3.4,
+        3.0
+      ],
+      "score": 53.3,
+      "rank": 126,
+      "move": -6
+    },
+    {
+      "id": "4398207",
+      "name": "Jalen Slawson",
+      "team": "IND",
+      "gp": 29,
+      "line": [
+        4.5,
+        3.5,
         1.4
       ],
       "score": 53.19,
-      "rank": 128,
-      "move": -13
+      "rank": 127,
+      "move": -4
     },
     {
-      "id": "3936099",
-      "name": "Derrick Jones Jr.",
-      "team": "LAC/DEN",
+      "id": "4433287",
+      "name": "Brandon Miller",
+      "team": "CHA",
       "gp": 29,
       "line": [
-        10.7,
+        20.0,
         4.7,
-        1.0
+        3.2
       ],
-      "score": 53.18,
+      "score": 53.17,
+      "rank": 128,
+      "move": -6
+    },
+    {
+      "id": "4066354",
+      "name": "Payton Pritchard",
+      "team": "BOS",
+      "gp": 29,
+      "line": [
+        14.3,
+        2.8,
+        4.3
+      ],
+      "score": 53.15,
       "rank": 129,
-      "move": -12
+      "move": 32
     },
     {
       "id": "4277956",
@@ -1819,9 +1819,37 @@
         1.6,
         2.2
       ],
-      "score": 53.17,
+      "score": 53.14,
       "rank": 130,
-      "move": -12
+      "move": 0
+    },
+    {
+      "id": "5112087",
+      "name": "Jaylen Wells",
+      "team": "MEM",
+      "gp": 34,
+      "line": [
+        9.9,
+        3.4,
+        1.3
+      ],
+      "score": 53.12,
+      "rank": 131,
+      "move": -5
+    },
+    {
+      "id": "4433137",
+      "name": "Ziaire Williams",
+      "team": "LAL",
+      "gp": 29,
+      "line": [
+        8.6,
+        2.7,
+        1.4
+      ],
+      "score": 53.1,
+      "rank": 132,
+      "move": -8
     },
     {
       "id": "4278067",
@@ -1833,9 +1861,9 @@
         5.3,
         1.4
       ],
-      "score": 53.03,
-      "rank": 131,
-      "move": -10
+      "score": 53.09,
+      "rank": 133,
+      "move": -2
     },
     {
       "id": "4066259",
@@ -1847,9 +1875,37 @@
         4.0,
         5.8
       ],
-      "score": 52.91,
-      "rank": 132,
+      "score": 52.98,
+      "rank": 134,
+      "move": -2
+    },
+    {
+      "id": "3914044",
+      "name": "Landry Shamet",
+      "team": "NY",
+      "gp": 28,
+      "line": [
+        11.4,
+        2.4,
+        1.9
+      ],
+      "score": 52.96,
+      "rank": 135,
       "move": -8
+    },
+    {
+      "id": "4593841",
+      "name": "Baylor Scheierman",
+      "team": "BOS",
+      "gp": 31,
+      "line": [
+        7.1,
+        4.3,
+        1.6
+      ],
+      "score": 52.63,
+      "rank": 136,
+      "move": 9
     },
     {
       "id": "6442",
@@ -1861,23 +1917,37 @@
         3.6,
         5.0
       ],
-      "score": 52.5,
-      "rank": 133,
-      "move": -7
+      "score": 52.54,
+      "rank": 137,
+      "move": -4
     },
     {
-      "id": "3064560",
-      "name": "Luke Kornet",
-      "team": "SA",
-      "gp": 31,
+      "id": "3032976",
+      "name": "Rudy Gobert",
+      "team": "MIN",
+      "gp": 32,
       "line": [
-        3.5,
-        3.6,
-        1.1
+        9.9,
+        10.9,
+        2.3
       ],
-      "score": 52.42,
-      "rank": 134,
-      "move": 7
+      "score": 52.5,
+      "rank": 138,
+      "move": 20
+    },
+    {
+      "id": "4066757",
+      "name": "Sam Merrill",
+      "team": "CLE",
+      "gp": 27,
+      "line": [
+        9.1,
+        3.0,
+        2.3
+      ],
+      "score": 52.41,
+      "rank": 139,
+      "move": 12
     },
     {
       "id": "2991350",
@@ -1889,37 +1959,23 @@
         3.5,
         2.9
       ],
-      "score": 52.27,
-      "rank": 135,
-      "move": -3
+      "score": 52.36,
+      "rank": 140,
+      "move": -5
     },
     {
-      "id": "4591725",
-      "name": "Ryan Rollins",
-      "team": "MIL",
+      "id": "3064560",
+      "name": "Luke Kornet",
+      "team": "SA",
       "gp": 31,
       "line": [
-        12.7,
-        4.2,
-        4.4
+        3.5,
+        3.6,
+        1.1
       ],
-      "score": 52.23,
-      "rank": 136,
-      "move": -9
-    },
-    {
-      "id": "3136196",
-      "name": "Trey Lyles",
-      "team": "MIN",
-      "gp": 33,
-      "line": [
-        7.4,
-        4.9,
-        1.3
-      ],
-      "score": 52.08,
-      "rank": 137,
-      "move": -6
+      "score": 52.07,
+      "rank": 141,
+      "move": -7
     },
     {
       "id": "4396909",
@@ -1931,79 +1987,37 @@
         3.4,
         2.4
       ],
-      "score": 51.98,
-      "rank": 138,
-      "move": -10
+      "score": 52.0,
+      "rank": 142,
+      "move": -4
     },
     {
-      "id": "4065732",
-      "name": "De'Andre Hunter",
-      "team": "SAC",
-      "gp": 28,
-      "line": [
-        14.5,
-        4.7,
-        2.1
-      ],
-      "score": 51.22,
-      "rank": 139,
-      "move": -1
-    },
-    {
-      "id": "4395630",
-      "name": "Devin Vassell",
-      "team": "SA",
+      "id": "4591725",
+      "name": "Ryan Rollins",
+      "team": "MIL",
       "gp": 31,
       "line": [
-        12.1,
-        3.9,
-        3.0
+        12.7,
+        4.2,
+        4.4
       ],
-      "score": 51.21,
-      "rank": 140,
-      "move": 14
-    },
-    {
-      "id": "3133603",
-      "name": "Kelly Oubre Jr.",
-      "team": "IND",
-      "gp": 30,
-      "line": [
-        13.2,
-        3.7,
-        0.9
-      ],
-      "score": 51.02,
-      "rank": 141,
-      "move": -2
+      "score": 51.83,
+      "rank": 143,
+      "move": -7
     },
     {
       "id": "4997536",
       "name": "Gui Santos",
       "team": "GS",
-      "gp": 29,
+      "gp": 30,
       "line": [
-        8.9,
+        8.7,
         3.9,
-        2.1
+        2.3
       ],
-      "score": 51.01,
-      "rank": 142,
-      "move": 10
-    },
-    {
-      "id": "3134908",
-      "name": "Jakob Poeltl",
-      "team": "TOR",
-      "gp": 26,
-      "line": [
-        10.3,
-        7.3,
-        1.7
-      ],
-      "score": 50.98,
-      "rank": 143,
-      "move": -1
+      "score": 51.72,
+      "rank": 144,
+      "move": -2
     },
     {
       "id": "4395651",
@@ -2015,23 +2029,79 @@
         2.5,
         4.2
       ],
-      "score": 50.91,
-      "rank": 144,
+      "score": 51.19,
+      "rank": 145,
       "move": -1
     },
     {
-      "id": "4593841",
-      "name": "Baylor Scheierman",
+      "id": "4065732",
+      "name": "De'Andre Hunter",
+      "team": "SAC",
+      "gp": 28,
+      "line": [
+        14.5,
+        4.7,
+        2.1
+      ],
+      "score": 51.05,
+      "rank": 146,
+      "move": -7
+    },
+    {
+      "id": "4277951",
+      "name": "Luka Garza",
       "team": "BOS",
+      "gp": 29,
+      "line": [
+        5.8,
+        2.7,
+        1.3
+      ],
+      "score": 50.98,
+      "rank": 147,
+      "move": 6
+    },
+    {
+      "id": "4395630",
+      "name": "Devin Vassell",
+      "team": "SA",
+      "gp": 31,
+      "line": [
+        12.1,
+        3.9,
+        3.0
+      ],
+      "score": 50.94,
+      "rank": 148,
+      "move": -8
+    },
+    {
+      "id": "4278585",
+      "name": "Collin Gillespie",
+      "team": "PHX",
+      "gp": 27,
+      "line": [
+        10.6,
+        3.1,
+        3.9
+      ],
+      "score": 50.9,
+      "rank": 149,
+      "move": 1
+    },
+    {
+      "id": "3133603",
+      "name": "Kelly Oubre Jr.",
+      "team": "IND",
       "gp": 30,
       "line": [
-        7.1,
-        4.3,
-        1.6
+        13.2,
+        3.7,
+        0.9
       ],
-      "score": 50.89,
-      "rank": 145,
-      "move": -11
+      "score": 50.71,
+      "rank": 150,
+      "move": -9
     },
     {
       "id": "3934719",
@@ -2043,37 +2113,9 @@
         5.4,
         2.2
       ],
-      "score": 50.8,
-      "rank": 146,
-      "move": 3
-    },
-    {
-      "id": "4871145",
-      "name": "Josh Giddey",
-      "team": "CHI",
-      "gp": 29,
-      "line": [
-        10.4,
-        6.7,
-        8.9
-      ],
-      "score": 50.59,
-      "rank": 147,
-      "move": -11
-    },
-    {
-      "id": "4432810",
-      "name": "Isaiah Stewart",
-      "team": "MEM",
-      "gp": 28,
-      "line": [
-        10.3,
-        4.4,
-        0.6
-      ],
-      "score": 50.33,
-      "rank": 148,
-      "move": -2
+      "score": 50.65,
+      "rank": 151,
+      "move": -5
     },
     {
       "id": "2991230",
@@ -2085,79 +2127,51 @@
         2.6,
         5.6
       ],
-      "score": 50.32,
-      "rank": 149,
-      "move": -5
-    },
-    {
-      "id": "4278585",
-      "name": "Collin Gillespie",
-      "team": "PHX",
-      "gp": 26,
-      "line": [
-        10.6,
-        3.3,
-        4.0
-      ],
-      "score": 50.3,
-      "rank": 150,
+      "score": 50.28,
+      "rank": 152,
       "move": -3
     },
     {
-      "id": "4066757",
-      "name": "Sam Merrill",
-      "team": "CLE",
+      "id": "5093267",
+      "name": "Collin Murray-Boyles",
+      "team": "TOR",
       "gp": 26,
       "line": [
-        8.9,
-        2.8,
-        2.2
+        11.5,
+        6.0,
+        2.1
       ],
-      "score": 50.26,
-      "rank": 151,
+      "score": 50.28,
+      "rank": 153,
       "move": 10
     },
     {
-      "id": "5101761",
-      "name": "Mikel Brown Jr.",
-      "team": "BKN",
-      "gp": 27,
+      "id": "4871145",
+      "name": "Josh Giddey",
+      "team": "CHI",
+      "gp": 29,
       "line": [
-        15.0,
-        2.4,
-        3.9
+        10.4,
+        6.7,
+        8.9
       ],
-      "score": 50.13,
-      "rank": 152,
-      "move": -4
+      "score": 50.26,
+      "rank": 154,
+      "move": -7
     },
     {
-      "id": "4277951",
-      "name": "Luka Garza",
-      "team": "BOS",
+      "id": "4432810",
+      "name": "Isaiah Stewart",
+      "team": "MEM",
       "gp": 28,
       "line": [
-        5.9,
-        2.8,
-        1.3
+        10.3,
+        4.4,
+        0.6
       ],
-      "score": 50.11,
-      "rank": 153,
-      "move": -8
-    },
-    {
-      "id": "5041955",
-      "name": "Darryn Peterson",
-      "team": "UTAH",
-      "gp": 27,
-      "line": [
-        15.6,
-        4.0,
-        3.9
-      ],
-      "score": 50.05,
-      "rank": 154,
-      "move": -4
+      "score": 50.22,
+      "rank": 155,
+      "move": -7
     },
     {
       "id": "3133626",
@@ -2169,23 +2183,37 @@
         4.1,
         1.7
       ],
-      "score": 49.99,
-      "rank": 155,
-      "move": 3
+      "score": 50.16,
+      "rank": 156,
+      "move": -1
     },
     {
-      "id": "4684806",
-      "name": "Taylor Hendricks",
-      "team": "MEM",
-      "gp": 29,
+      "id": "5101761",
+      "name": "Mikel Brown Jr.",
+      "team": "BKN",
+      "gp": 27,
       "line": [
-        8.5,
-        3.4,
-        0.7
+        15.0,
+        2.4,
+        3.9
       ],
-      "score": 49.93,
-      "rank": 156,
-      "move": 20
+      "score": 50.16,
+      "rank": 157,
+      "move": -5
+    },
+    {
+      "id": "5041955",
+      "name": "Darryn Peterson",
+      "team": "UTAH",
+      "gp": 27,
+      "line": [
+        15.6,
+        4.0,
+        3.9
+      ],
+      "score": 49.81,
+      "rank": 158,
+      "move": -4
     },
     {
       "id": "3138160",
@@ -2197,23 +2225,23 @@
         3.4,
         2.8
       ],
-      "score": 49.77,
-      "rank": 157,
-      "move": -4
+      "score": 49.74,
+      "rank": 159,
+      "move": -2
     },
     {
-      "id": "3032976",
-      "name": "Rudy Gobert",
-      "team": "MIN",
-      "gp": 31,
+      "id": "4684806",
+      "name": "Taylor Hendricks",
+      "team": "MEM",
+      "gp": 29,
       "line": [
-        9.7,
-        10.6,
-        2.2
+        8.5,
+        3.4,
+        0.7
       ],
-      "score": 49.76,
-      "rank": 158,
-      "move": 11
+      "score": 49.68,
+      "rank": 160,
+      "move": -4
     },
     {
       "id": "3147657",
@@ -2225,9 +2253,23 @@
         3.6,
         3.0
       ],
-      "score": 49.63,
-      "rank": 159,
-      "move": 8
+      "score": 49.46,
+      "rank": 161,
+      "move": -2
+    },
+    {
+      "id": "4431893",
+      "name": "Jamison Battle",
+      "team": "TOR",
+      "gp": 28,
+      "line": [
+        9.6,
+        3.1,
+        0.5
+      ],
+      "score": 49.37,
+      "rank": 162,
+      "move": 3
     },
     {
       "id": "5211176",
@@ -2239,49 +2281,7 @@
         3.1,
         0.4
       ],
-      "score": 49.29,
-      "rank": 160,
-      "move": 13
-    },
-    {
-      "id": "4066354",
-      "name": "Payton Pritchard",
-      "team": "BOS",
-      "gp": 28,
-      "line": [
-        13.8,
-        2.8,
-        4.2
-      ],
-      "score": 49.27,
-      "rank": 161,
-      "move": -10
-    },
-    {
-      "id": "4066372",
-      "name": "Kevin Huerter",
-      "team": "DET",
-      "gp": 31,
-      "line": [
-        10.4,
-        3.1,
-        3.3
-      ],
-      "score": 49.16,
-      "rank": 162,
-      "move": 32
-    },
-    {
-      "id": "5093267",
-      "name": "Collin Murray-Boyles",
-      "team": "TOR",
-      "gp": 25,
-      "line": [
-        11.4,
-        5.7,
-        2.1
-      ],
-      "score": 49.12,
+      "score": 49.1,
       "rank": 163,
       "move": -3
     },
@@ -2295,37 +2295,37 @@
         2.7,
         4.2
       ],
-      "score": 49.09,
+      "score": 49.02,
       "rank": 164,
-      "move": 7
+      "move": 0
     },
     {
-      "id": "4431893",
-      "name": "Jamison Battle",
-      "team": "TOR",
-      "gp": 27,
+      "id": "4066372",
+      "name": "Kevin Huerter",
+      "team": "DET",
+      "gp": 31,
       "line": [
-        9.8,
+        10.4,
         3.1,
+        3.3
+      ],
+      "score": 48.78,
+      "rank": 165,
+      "move": -3
+    },
+    {
+      "id": "4277848",
+      "name": "Marvin Bagley III",
+      "team": "DEN",
+      "gp": 31,
+      "line": [
+        6.2,
+        3.6,
         0.5
       ],
-      "score": 48.94,
-      "rank": 165,
-      "move": -8
-    },
-    {
-      "id": "3138196",
-      "name": "Cameron Johnson",
-      "team": "DEN",
-      "gp": 27,
-      "line": [
-        12.0,
-        3.5,
-        2.3
-      ],
-      "score": 48.74,
+      "score": 48.49,
       "rank": 166,
-      "move": -11
+      "move": 12
     },
     {
       "id": "4896372",
@@ -2337,23 +2337,9 @@
         1.9,
         2.8
       ],
-      "score": 48.63,
+      "score": 48.31,
       "rank": 167,
-      "move": -11
-    },
-    {
-      "id": "4278402",
-      "name": "Jordan Goodwin",
-      "team": "PHX",
-      "gp": 27,
-      "line": [
-        8.0,
-        4.4,
-        2.6
-      ],
-      "score": 48.39,
-      "rank": 168,
-      "move": -5
+      "move": 0
     },
     {
       "id": "5075626",
@@ -2365,9 +2351,9 @@
         2.9,
         1.1
       ],
-      "score": 48.29,
-      "rank": 169,
-      "move": -5
+      "score": 48.24,
+      "rank": 168,
+      "move": 1
     },
     {
       "id": "4066648",
@@ -2379,9 +2365,9 @@
         6.1,
         1.5
       ],
-      "score": 48.28,
-      "rank": 170,
-      "move": -5
+      "score": 48.23,
+      "rank": 169,
+      "move": 1
     },
     {
       "id": "4277919",
@@ -2393,9 +2379,9 @@
         5.3,
         0.8
       ],
-      "score": 48.02,
-      "rank": 171,
-      "move": -1
+      "score": 48.11,
+      "rank": 170,
+      "move": 1
     },
     {
       "id": "4432165",
@@ -2407,7 +2393,21 @@
         5.5,
         5.0
       ],
-      "score": 47.95,
+      "score": 47.99,
+      "rank": 171,
+      "move": 1
+    },
+    {
+      "id": "5107173",
+      "name": "Danny Wolf",
+      "team": "BKN",
+      "gp": 27,
+      "line": [
+        8.7,
+        5.6,
+        2.1
+      ],
+      "score": 47.94,
       "rank": 172,
       "move": 2
     },
@@ -2421,23 +2421,23 @@
         3.5,
         2.5
       ],
-      "score": 47.8,
+      "score": 47.7,
       "rank": 173,
-      "move": 15
+      "move": 0
     },
     {
-      "id": "5107173",
-      "name": "Danny Wolf",
-      "team": "BKN",
-      "gp": 27,
+      "id": "4397040",
+      "name": "Brandon Williams",
+      "team": "GS",
+      "gp": 26,
       "line": [
-        8.7,
-        5.6,
-        2.1
+        11.6,
+        2.2,
+        2.3
       ],
-      "score": 47.69,
+      "score": 47.68,
       "rank": 174,
-      "move": 1
+      "move": 43
     },
     {
       "id": "3062679",
@@ -2449,9 +2449,9 @@
         6.8,
         4.8
       ],
-      "score": 47.6,
+      "score": 47.59,
       "rank": 175,
-      "move": 9
+      "move": 0
     },
     {
       "id": "5214640",
@@ -2463,9 +2463,23 @@
         2.6,
         3.0
       ],
-      "score": 47.45,
+      "score": 47.52,
       "rank": 176,
-      "move": 25
+      "move": 0
+    },
+    {
+      "id": "2595516",
+      "name": "Norman Powell",
+      "team": "CHI",
+      "gp": 21,
+      "line": [
+        21.2,
+        2.4,
+        2.1
+      ],
+      "score": 47.44,
+      "rank": 177,
+      "move": 5
     },
     {
       "id": "4592829",
@@ -2478,36 +2492,8 @@
         2.6
       ],
       "score": 47.43,
-      "rank": 177,
-      "move": 4
-    },
-    {
-      "id": "4277848",
-      "name": "Marvin Bagley III",
-      "team": "DEN",
-      "gp": 30,
-      "line": [
-        6.2,
-        3.6,
-        0.5
-      ],
-      "score": 47.43,
       "rank": 178,
-      "move": -10
-    },
-    {
-      "id": "4277811",
-      "name": "Collin Sexton",
-      "team": "LAL",
-      "gp": 31,
-      "line": [
-        10.2,
-        1.8,
-        2.3
-      ],
-      "score": 47.37,
-      "rank": 179,
-      "move": -7
+      "move": -1
     },
     {
       "id": "4280151",
@@ -2519,37 +2505,23 @@
         2.9,
         1.3
       ],
-      "score": 47.29,
-      "rank": 180,
-      "move": -1
+      "score": 47.25,
+      "rank": 179,
+      "move": 1
     },
     {
-      "id": "3934723",
-      "name": "Thomas Bryant",
-      "team": "CLE",
-      "gp": 23,
+      "id": "4437244",
+      "name": "Jalen Green",
+      "team": "PHX/NO",
+      "gp": 31,
       "line": [
-        7.3,
-        3.9,
-        0.7
-      ],
-      "score": 47.27,
-      "rank": 181,
-      "move": -15
-    },
-    {
-      "id": "2595516",
-      "name": "Norman Powell",
-      "team": "CHI",
-      "gp": 21,
-      "line": [
-        21.2,
-        2.4,
-        2.1
+        14.0,
+        3.4,
+        3.0
       ],
       "score": 47.2,
-      "rank": 182,
-      "move": 0
+      "rank": 180,
+      "move": 10
     },
     {
       "id": "4593125",
@@ -2561,23 +2533,37 @@
         3.6,
         1.4
       ],
-      "score": 46.94,
-      "rank": 183,
-      "move": 4
+      "score": 47.08,
+      "rank": 181,
+      "move": 2
     },
     {
-      "id": "4066211",
-      "name": "Robert Williams III",
-      "team": "POR",
-      "gp": 25,
+      "id": "4277811",
+      "name": "Collin Sexton",
+      "team": "LAL",
+      "gp": 31,
       "line": [
-        5.6,
-        6.6,
-        0.9
+        10.2,
+        1.8,
+        2.3
       ],
-      "score": 46.81,
-      "rank": 184,
-      "move": -7
+      "score": 46.96,
+      "rank": 182,
+      "move": -3
+    },
+    {
+      "id": "4278402",
+      "name": "Jordan Goodwin",
+      "team": "PHX",
+      "gp": 28,
+      "line": [
+        7.8,
+        4.4,
+        2.6
+      ],
+      "score": 46.93,
+      "rank": 183,
+      "move": -15
     },
     {
       "id": "4698719",
@@ -2589,9 +2575,23 @@
         4.6,
         0.3
       ],
-      "score": 46.8,
+      "score": 46.81,
+      "rank": 184,
+      "move": 1
+    },
+    {
+      "id": "4066211",
+      "name": "Robert Williams III",
+      "team": "POR",
+      "gp": 25,
+      "line": [
+        5.6,
+        6.6,
+        0.9
+      ],
+      "score": 46.69,
       "rank": 185,
-      "move": -2
+      "move": -1
     },
     {
       "id": "5060701",
@@ -2603,65 +2603,23 @@
         1.9,
         2.5
       ],
-      "score": 46.5,
+      "score": 46.53,
       "rank": 186,
-      "move": 4
+      "move": 0
     },
     {
-      "id": "4397475",
-      "name": "AJ Green",
-      "team": "MIL",
-      "gp": 32,
+      "id": "3138196",
+      "name": "Cameron Johnson",
+      "team": "DEN",
+      "gp": 28,
       "line": [
-        6.7,
-        1.8,
-        1.2
+        11.5,
+        3.4,
+        2.3
       ],
       "score": 46.38,
       "rank": 187,
-      "move": -25
-    },
-    {
-      "id": "3134907",
-      "name": "Kyle Kuzma",
-      "team": "MIL",
-      "gp": 26,
-      "line": [
-        13.1,
-        5.0,
-        2.5
-      ],
-      "score": 46.3,
-      "rank": 188,
-      "move": -3
-    },
-    {
-      "id": "4348700",
-      "name": "Goga Bitadze",
-      "team": "ORL",
-      "gp": 25,
-      "line": [
-        5.7,
-        6.1,
-        0.9
-      ],
-      "score": 46.29,
-      "rank": 189,
-      "move": -3
-    },
-    {
-      "id": "4437244",
-      "name": "Jalen Green",
-      "team": "PHX/NO",
-      "gp": 30,
-      "line": [
-        14.0,
-        3.5,
-        3.1
-      ],
-      "score": 46.12,
-      "rank": 190,
-      "move": -10
+      "move": -21
     },
     {
       "id": "2991070",
@@ -2673,9 +2631,9 @@
         2.0,
         1.7
       ],
-      "score": 46.11,
-      "rank": 191,
-      "move": -32
+      "score": 46.27,
+      "rank": 188,
+      "move": 3
     },
     {
       "id": "4683766",
@@ -2687,37 +2645,23 @@
         2.7,
         3.8
       ],
-      "score": 46.03,
-      "rank": 192,
-      "move": 8
+      "score": 46.25,
+      "rank": 189,
+      "move": 3
     },
     {
-      "id": "4997528",
-      "name": "Nikola Jovic",
-      "team": "MIA",
-      "gp": 23,
-      "line": [
-        5.5,
-        2.6,
-        2.2
-      ],
-      "score": 45.92,
-      "rank": 193,
-      "move": -4
-    },
-    {
-      "id": "4065731",
-      "name": "Jay Huff",
-      "team": "IND",
+      "id": "4348700",
+      "name": "Goga Bitadze",
+      "team": "ORL",
       "gp": 25,
       "line": [
-        6.7,
-        2.6,
-        0.6
+        5.7,
+        6.1,
+        0.9
       ],
-      "score": 45.89,
-      "rank": 194,
-      "move": 22
+      "score": 46.23,
+      "rank": 190,
+      "move": -1
     },
     {
       "id": "4278078",
@@ -2729,9 +2673,79 @@
         6.7,
         1.2
       ],
-      "score": 45.89,
-      "rank": 195,
+      "score": 46.21,
+      "rank": 191,
+      "move": 4
+    },
+    {
+      "id": "3134907",
+      "name": "Kyle Kuzma",
+      "team": "MIL",
+      "gp": 26,
+      "line": [
+        13.1,
+        5.0,
+        2.5
+      ],
+      "score": 46.18,
+      "rank": 192,
       "move": -4
+    },
+    {
+      "id": "4397475",
+      "name": "AJ Green",
+      "team": "MIL",
+      "gp": 32,
+      "line": [
+        6.7,
+        1.8,
+        1.2
+      ],
+      "score": 46.16,
+      "rank": 193,
+      "move": -6
+    },
+    {
+      "id": "4065731",
+      "name": "Jay Huff",
+      "team": "IND",
+      "gp": 25,
+      "line": [
+        6.7,
+        2.6,
+        0.6
+      ],
+      "score": 46.03,
+      "rank": 194,
+      "move": 0
+    },
+    {
+      "id": "4997528",
+      "name": "Nikola Jovic",
+      "team": "MIA",
+      "gp": 23,
+      "line": [
+        5.5,
+        2.6,
+        2.2
+      ],
+      "score": 45.87,
+      "rank": 195,
+      "move": -2
+    },
+    {
+      "id": "4888725",
+      "name": "Ryan Dunn",
+      "team": "PHX",
+      "gp": 32,
+      "line": [
+        4.5,
+        4.0,
+        1.2
+      ],
+      "score": 45.69,
+      "rank": 196,
+      "move": 9
     },
     {
       "id": "4395712",
@@ -2743,9 +2757,9 @@
         2.7,
         7.5
       ],
-      "score": 45.66,
-      "rank": 196,
-      "move": -18
+      "score": 45.58,
+      "rank": 197,
+      "move": -1
     },
     {
       "id": "4066436",
@@ -2757,9 +2771,23 @@
         3.8,
         3.2
       ],
-      "score": 45.28,
-      "rank": 197,
-      "move": -4
+      "score": 45.45,
+      "rank": 198,
+      "move": -1
+    },
+    {
+      "id": "3934723",
+      "name": "Thomas Bryant",
+      "team": "CLE",
+      "gp": 24,
+      "line": [
+        7.1,
+        3.8,
+        0.6
+      ],
+      "score": 45.4,
+      "rank": 199,
+      "move": -18
     },
     {
       "id": "4397183",
@@ -2771,9 +2799,9 @@
         3.3,
         2.2
       ],
-      "score": 45.25,
-      "rank": 198,
-      "move": -6
+      "score": 45.32,
+      "rank": 200,
+      "move": -2
     },
     {
       "id": "4278580",
@@ -2785,23 +2813,23 @@
         3.9,
         1.4
       ],
-      "score": 45.12,
-      "rank": 199,
-      "move": 6
+      "score": 44.96,
+      "rank": 201,
+      "move": -2
     },
     {
       "id": "4601023",
       "name": "Oso Ighodaro",
       "team": "PHX",
-      "gp": 29,
+      "gp": 30,
       "line": [
         5.4,
         4.8,
         2.9
       ],
-      "score": 45.11,
-      "rank": 200,
-      "move": -5
+      "score": 44.94,
+      "rank": 202,
+      "move": -2
     },
     {
       "id": "5279133",
@@ -2813,37 +2841,37 @@
         6.2,
         0.6
       ],
-      "score": 44.99,
-      "rank": 201,
-      "move": -4
-    },
-    {
-      "id": "4592691",
-      "name": "Jake LaRavia",
-      "team": "LAL",
-      "gp": 31,
-      "line": [
-        6.9,
-        4.3,
-        1.9
-      ],
-      "score": 44.64,
-      "rank": 202,
-      "move": 11
-    },
-    {
-      "id": "4432822",
-      "name": "Isaac Okoro",
-      "team": "CHI",
-      "gp": 31,
-      "line": [
-        7.8,
-        2.7,
-        1.8
-      ],
-      "score": 44.62,
+      "score": 44.8,
       "rank": 203,
-      "move": -7
+      "move": -2
+    },
+    {
+      "id": "5041951",
+      "name": "Meleek Thomas",
+      "team": "CLE",
+      "gp": 28,
+      "line": [
+        10.8,
+        2.5,
+        1.7
+      ],
+      "score": 44.48,
+      "rank": 204,
+      "move": 3
+    },
+    {
+      "id": "2991139",
+      "name": "Kris Dunn",
+      "team": "LAC/DEN",
+      "gp": 31,
+      "line": [
+        5.9,
+        3.7,
+        3.7
+      ],
+      "score": 44.41,
+      "rank": 205,
+      "move": 6
     },
     {
       "id": "2580365",
@@ -2855,65 +2883,51 @@
         2.3,
         0.6
       ],
-      "score": 44.46,
-      "rank": 204,
+      "score": 44.39,
+      "rank": 206,
       "move": -2
     },
     {
-      "id": "4888725",
-      "name": "Ryan Dunn",
-      "team": "PHX",
-      "gp": 31,
+      "id": "4683689",
+      "name": "Jordan Walsh",
+      "team": "BOS",
+      "gp": 30,
       "line": [
-        4.2,
-        3.9,
-        1.1
+        5.8,
+        3.2,
+        0.5
       ],
       "score": 44.36,
-      "rank": 205,
-      "move": -7
+      "rank": 207,
+      "move": 8
     },
     {
-      "id": "3064290",
-      "name": "Aaron Gordon",
-      "team": "DEN/LAC",
-      "gp": 27,
+      "id": "4592691",
+      "name": "Jake LaRavia",
+      "team": "LAL",
+      "gp": 31,
       "line": [
-        10.6,
-        5.1,
-        2.6
+        6.9,
+        4.3,
+        1.9
       ],
-      "score": 44.19,
-      "rank": 206,
-      "move": 1
+      "score": 44.35,
+      "rank": 208,
+      "move": -6
     },
     {
-      "id": "5041951",
-      "name": "Meleek Thomas",
-      "team": "CLE",
-      "gp": 27,
+      "id": "4432822",
+      "name": "Isaac Okoro",
+      "team": "CHI",
+      "gp": 31,
       "line": [
-        11.1,
-        2.6,
+        7.8,
+        2.7,
         1.8
       ],
-      "score": 44.19,
-      "rank": 207,
-      "move": 7
-    },
-    {
-      "id": "4712896",
-      "name": "Noah Clowney",
-      "team": "BKN",
-      "gp": 32,
-      "line": [
-        7.6,
-        3.8,
-        1.2
-      ],
-      "score": 44.16,
-      "rank": 208,
-      "move": -5
+      "score": 44.29,
+      "rank": 209,
+      "move": -6
     },
     {
       "id": "4278129",
@@ -2925,9 +2939,51 @@
         4.2,
         0.7
       ],
-      "score": 44.16,
-      "rank": 209,
-      "move": -10
+      "score": 44.08,
+      "rank": 210,
+      "move": -1
+    },
+    {
+      "id": "3064290",
+      "name": "Aaron Gordon",
+      "team": "DEN/LAC",
+      "gp": 27,
+      "line": [
+        10.6,
+        5.1,
+        2.6
+      ],
+      "score": 44.0,
+      "rank": 211,
+      "move": -5
+    },
+    {
+      "id": "4712896",
+      "name": "Noah Clowney",
+      "team": "BKN",
+      "gp": 32,
+      "line": [
+        7.6,
+        3.8,
+        1.2
+      ],
+      "score": 43.65,
+      "rank": 212,
+      "move": -4
+    },
+    {
+      "id": "4351852",
+      "name": "Mitchell Robinson",
+      "team": "BOS",
+      "gp": 25,
+      "line": [
+        5.4,
+        6.4,
+        0.8
+      ],
+      "score": 43.58,
+      "rank": 213,
+      "move": -1
     },
     {
       "id": "4683771",
@@ -2939,36 +2995,8 @@
         3.5,
         1.6
       ],
-      "score": 43.69,
-      "rank": 210,
-      "move": 7
-    },
-    {
-      "id": "2991139",
-      "name": "Kris Dunn",
-      "team": "LAC/DEN",
-      "gp": 30,
-      "line": [
-        5.9,
-        3.7,
-        3.8
-      ],
       "score": 43.51,
-      "rank": 211,
-      "move": 0
-    },
-    {
-      "id": "4351852",
-      "name": "Mitchell Robinson",
-      "team": "BOS",
-      "gp": 24,
-      "line": [
-        5.2,
-        6.5,
-        0.8
-      ],
-      "score": 43.44,
-      "rank": 212,
+      "rank": 214,
       "move": -4
     },
     {
@@ -2981,9 +3009,9 @@
         3.5,
         1.8
       ],
-      "score": 43.38,
-      "rank": 213,
-      "move": -9
+      "score": 43.06,
+      "rank": 215,
+      "move": -2
     },
     {
       "id": "2581018",
@@ -2995,23 +3023,23 @@
         2.5,
         1.4
       ],
-      "score": 42.86,
-      "rank": 214,
-      "move": 7
+      "score": 42.55,
+      "rank": 216,
+      "move": -2
     },
     {
-      "id": "4683689",
-      "name": "Jordan Walsh",
-      "team": "BOS",
-      "gp": 29,
+      "id": "4431675",
+      "name": "Trendon Watford",
+      "team": "NO",
+      "gp": 20,
       "line": [
-        5.8,
-        3.2,
-        0.5
+        5.4,
+        3.4,
+        1.1
       ],
-      "score": 42.76,
-      "rank": 215,
-      "move": -9
+      "score": 42.52,
+      "rank": 217,
+      "move": null
     },
     {
       "id": "5211175",
@@ -3023,23 +3051,23 @@
         4.3,
         1.1
       ],
-      "score": 42.72,
-      "rank": 216,
-      "move": -6
+      "score": 42.36,
+      "rank": 218,
+      "move": -2
     },
     {
-      "id": "4397040",
-      "name": "Brandon Williams",
-      "team": "GS",
-      "gp": 25,
+      "id": "5023693",
+      "name": "Tyrese Proctor",
+      "team": "CLE",
+      "gp": 28,
       "line": [
-        10.7,
-        2.1,
-        2.2
+        6.8,
+        2.4,
+        1.9
       ],
-      "score": 42.63,
-      "rank": 217,
-      "move": -8
+      "score": 42.33,
+      "rank": 219,
+      "move": 5
     },
     {
       "id": "4351851",
@@ -3051,23 +3079,37 @@
         1.6,
         1.2
       ],
-      "score": 42.18,
-      "rank": 218,
-      "move": 6
+      "score": 42.14,
+      "rank": 220,
+      "move": -2
+    },
+    {
+      "id": "4684272",
+      "name": "Ja'Kobe Walter",
+      "team": "TOR",
+      "gp": 32,
+      "line": [
+        10.8,
+        3.6,
+        2.0
+      ],
+      "score": 41.95,
+      "rank": 221,
+      "move": 1
     },
     {
       "id": "4702656",
       "name": "Alijah Martin",
       "team": "TOR",
-      "gp": 29,
+      "gp": 30,
       "line": [
-        5.0,
+        5.1,
         2.2,
         0.8
       ],
-      "score": 42.0,
-      "rank": 219,
-      "move": -4
+      "score": 41.91,
+      "rank": 222,
+      "move": -3
     },
     {
       "id": "4278594",
@@ -3079,9 +3121,9 @@
         2.4,
         2.8
       ],
-      "score": 41.95,
-      "rank": 220,
-      "move": 0
+      "score": 41.87,
+      "rank": 223,
+      "move": -3
     },
     {
       "id": "5149077",
@@ -3093,23 +3135,9 @@
         2.9,
         5.2
       ],
-      "score": 41.89,
-      "rank": 221,
-      "move": -9
-    },
-    {
-      "id": "4684272",
-      "name": "Ja'Kobe Walter",
-      "team": "TOR",
-      "gp": 31,
-      "line": [
-        10.9,
-        3.7,
-        2.1
-      ],
-      "score": 41.79,
-      "rank": 222,
-      "move": -4
+      "score": 41.69,
+      "rank": 224,
+      "move": -3
     },
     {
       "id": "5106262",
@@ -3121,23 +3149,9 @@
         4.0,
         1.2
       ],
-      "score": 41.39,
-      "rank": 223,
-      "move": -4
-    },
-    {
-      "id": "5023693",
-      "name": "Tyrese Proctor",
-      "team": "CLE",
-      "gp": 27,
-      "line": [
-        6.9,
-        2.5,
-        2.0
-      ],
-      "score": 40.97,
-      "rank": 224,
-      "move": 2
+      "score": 41.47,
+      "rank": 225,
+      "move": -2
     },
     {
       "id": "3912848",
@@ -3149,9 +3163,23 @@
         4.2,
         1.8
       ],
-      "score": 40.7,
-      "rank": 225,
-      "move": null
+      "score": 40.87,
+      "rank": 226,
+      "move": -1
+    },
+    {
+      "id": "4432241",
+      "name": "Jamal Shead",
+      "team": "TOR",
+      "gp": 32,
+      "line": [
+        7.6,
+        1.9,
+        5.8
+      ],
+      "score": 40.68,
+      "rank": 227,
+      "move": 0
     },
     {
       "id": "4065778",
@@ -3163,23 +3191,9 @@
         4.6,
         2.8
       ],
-      "score": 40.33,
-      "rank": 226,
-      "move": 8
-    },
-    {
-      "id": "4432241",
-      "name": "Jamal Shead",
-      "team": "TOR",
-      "gp": 31,
-      "line": [
-        7.7,
-        1.8,
-        5.8
-      ],
-      "score": 40.31,
-      "rank": 227,
-      "move": -5
+      "score": 40.26,
+      "rank": 228,
+      "move": -2
     },
     {
       "id": "2995706",
@@ -3191,51 +3205,9 @@
         4.9,
         1.5
       ],
-      "score": 40.21,
-      "rank": 228,
-      "move": -1
-    },
-    {
-      "id": "3064482",
-      "name": "Bobby Portis",
-      "team": "MIA",
-      "gp": 32,
-      "line": [
-        7.3,
-        5.3,
-        1.1
-      ],
-      "score": 40.08,
+      "score": 40.25,
       "rank": 229,
-      "move": 3
-    },
-    {
-      "id": "4431679",
-      "name": "Precious Achiuwa",
-      "team": "SAC",
-      "gp": 27,
-      "line": [
-        10.1,
-        5.7,
-        1.2
-      ],
-      "score": 39.88,
-      "rank": 230,
-      "move": -7
-    },
-    {
-      "id": "4873153",
-      "name": "Morez Johnson Jr.",
-      "team": "DAL",
-      "gp": 29,
-      "line": [
-        7.4,
-        5.4,
-        1.6
-      ],
-      "score": 39.86,
-      "rank": 231,
-      "move": -3
+      "move": -1
     },
     {
       "id": "4395723",
@@ -3247,23 +3219,65 @@
         5.2,
         2.2
       ],
-      "score": 39.79,
+      "score": 39.93,
+      "rank": 230,
+      "move": 2
+    },
+    {
+      "id": "4576087",
+      "name": "Peyton Watson",
+      "team": "CLE",
+      "gp": 28,
+      "line": [
+        11.2,
+        4.2,
+        2.0
+      ],
+      "score": 39.87,
+      "rank": 231,
+      "move": 15
+    },
+    {
+      "id": "3064482",
+      "name": "Bobby Portis",
+      "team": "MIA",
+      "gp": 32,
+      "line": [
+        7.3,
+        5.3,
+        1.1
+      ],
+      "score": 39.81,
       "rank": 232,
       "move": -3
     },
     {
-      "id": "3037789",
-      "name": "Bogdan Bogdanovic",
-      "team": "HOU",
+      "id": "4873153",
+      "name": "Morez Johnson Jr.",
+      "team": "DAL",
+      "gp": 29,
+      "line": [
+        7.4,
+        5.4,
+        1.6
+      ],
+      "score": 39.7,
+      "rank": 233,
+      "move": -2
+    },
+    {
+      "id": "4431679",
+      "name": "Precious Achiuwa",
+      "team": "SAC",
       "gp": 27,
       "line": [
-        4.3,
-        1.2,
-        1.1
+        10.1,
+        5.7,
+        1.2
       ],
-      "score": 39.49,
-      "rank": 233,
-      "move": -3
+      "score": 39.66,
+      "rank": 234,
+      "move": -4
     },
     {
       "id": "4277869",
@@ -3275,23 +3289,23 @@
         1.2,
         1.8
       ],
-      "score": 39.34,
-      "rank": 234,
-      "move": 12
+      "score": 39.41,
+      "rank": 235,
+      "move": -1
     },
     {
-      "id": "3913174",
-      "name": "Luke Kennard",
-      "team": "PHX",
-      "gp": 25,
+      "id": "3037789",
+      "name": "Bogdan Bogdanovic",
+      "team": "HOU",
+      "gp": 27,
       "line": [
-        6.8,
-        1.7,
-        1.4
+        4.3,
+        1.2,
+        1.1
       ],
-      "score": 38.93,
-      "rank": 235,
-      "move": 0
+      "score": 39.29,
+      "rank": 236,
+      "move": -3
     },
     {
       "id": "4711272",
@@ -3303,9 +3317,23 @@
         1.7,
         2.4
       ],
-      "score": 38.8,
-      "rank": 236,
-      "move": -11
+      "score": 38.76,
+      "rank": 237,
+      "move": -1
+    },
+    {
+      "id": "4432446",
+      "name": "Jabari Walker",
+      "team": "PHI",
+      "gp": 26,
+      "line": [
+        5.4,
+        4.0,
+        0.8
+      ],
+      "score": 38.73,
+      "rank": 238,
+      "move": 1
     },
     {
       "id": "6478",
@@ -3317,9 +3345,9 @@
         4.8,
         1.6
       ],
-      "score": 38.65,
-      "rank": 237,
-      "move": -4
+      "score": 38.66,
+      "rank": 239,
+      "move": -2
     },
     {
       "id": "3978",
@@ -3332,50 +3360,22 @@
         2.2
       ],
       "score": 38.64,
-      "rank": 238,
-      "move": -7
-    },
-    {
-      "id": "4432446",
-      "name": "Jabari Walker",
-      "team": "PHI",
-      "gp": 26,
-      "line": [
-        5.4,
-        4.0,
-        0.8
-      ],
-      "score": 38.6,
-      "rank": 239,
+      "rank": 240,
       "move": -2
     },
     {
-      "id": "5144126",
-      "name": "Will Riley",
-      "team": "WSH",
-      "gp": 30,
+      "id": "3913174",
+      "name": "Luke Kennard",
+      "team": "PHX",
+      "gp": 26,
       "line": [
-        5.4,
-        1.5,
-        0.8
+        6.6,
+        1.7,
+        1.4
       ],
-      "score": 38.54,
-      "rank": 240,
-      "move": 5
-    },
-    {
-      "id": "4845374",
-      "name": "Bub Carrington",
-      "team": "WSH",
-      "gp": 27,
-      "line": [
-        4.6,
-        1.5,
-        1.5
-      ],
-      "score": 38.44,
+      "score": 38.34,
       "rank": 241,
-      "move": 20
+      "move": -6
     },
     {
       "id": "5175643",
@@ -3387,9 +3387,23 @@
         2.1,
         2.8
       ],
-      "score": 38.35,
+      "score": 38.26,
       "rank": 242,
-      "move": -3
+      "move": 0
+    },
+    {
+      "id": "4845374",
+      "name": "Bub Carrington",
+      "team": "WSH",
+      "gp": 27,
+      "line": [
+        4.6,
+        1.5,
+        1.5
+      ],
+      "score": 38.22,
+      "rank": 243,
+      "move": -2
     },
     {
       "id": "5107157",
@@ -3401,9 +3415,9 @@
         1.7,
         1.6
       ],
-      "score": 38.21,
-      "rank": 243,
-      "move": 1
+      "score": 38.17,
+      "rank": 244,
+      "move": -1
     },
     {
       "id": "4683678",
@@ -3415,64 +3429,22 @@
         2.7,
         2.0
       ],
-      "score": 38.02,
-      "rank": 244,
-      "move": -3
+      "score": 38.1,
+      "rank": 245,
+      "move": -1
     },
     {
-      "id": "4702352",
-      "name": "Kobe Sanders",
-      "team": "LAC",
+      "id": "5144126",
+      "name": "Will Riley",
+      "team": "WSH",
       "gp": 30,
       "line": [
-        7.0,
-        2.2,
-        1.6
+        5.4,
+        1.5,
+        0.8
       ],
-      "score": 37.7,
-      "rank": 245,
-      "move": 10
-    },
-    {
-      "id": "4576087",
-      "name": "Peyton Watson",
-      "team": "CLE",
-      "gp": 27,
-      "line": [
-        11.0,
-        4.2,
-        2.0
-      ],
-      "score": 37.7,
+      "score": 38.09,
       "rank": 246,
-      "move": -6
-    },
-    {
-      "id": "5061568",
-      "name": "Carter Bryant",
-      "team": "SA",
-      "gp": 33,
-      "line": [
-        5.2,
-        2.5,
-        0.9
-      ],
-      "score": 37.38,
-      "rank": 247,
-      "move": 20
-    },
-    {
-      "id": "4066262",
-      "name": "Malik Monk",
-      "team": "SAC",
-      "gp": 26,
-      "line": [
-        7.8,
-        1.2,
-        2.9
-      ],
-      "score": 37.33,
-      "rank": 248,
       "move": -6
     },
     {
@@ -3485,9 +3457,51 @@
         3.2,
         0.9
       ],
-      "score": 37.3,
+      "score": 37.55,
+      "rank": 247,
+      "move": 2
+    },
+    {
+      "id": "4702352",
+      "name": "Kobe Sanders",
+      "team": "LAC",
+      "gp": 30,
+      "line": [
+        7.0,
+        2.2,
+        1.6
+      ],
+      "score": 37.46,
+      "rank": 248,
+      "move": -3
+    },
+    {
+      "id": "4066262",
+      "name": "Malik Monk",
+      "team": "SAC",
+      "gp": 26,
+      "line": [
+        7.8,
+        1.2,
+        2.9
+      ],
+      "score": 37.29,
       "rank": 249,
-      "move": 4
+      "move": -1
+    },
+    {
+      "id": "5061568",
+      "name": "Carter Bryant",
+      "team": "SA",
+      "gp": 33,
+      "line": [
+        5.2,
+        2.5,
+        0.9
+      ],
+      "score": 37.1,
+      "rank": 250,
+      "move": -3
     },
     {
       "id": "4432582",
@@ -3499,65 +3513,23 @@
         2.3,
         0.8
       ],
-      "score": 37.24,
-      "rank": 250,
-      "move": -12
-    },
-    {
-      "id": "3907498",
-      "name": "Matisse Thybulle",
-      "team": "LAL",
-      "gp": 31,
-      "line": [
-        6.5,
-        2.4,
-        1.0
-      ],
-      "score": 36.75,
+      "score": 37.07,
       "rank": 251,
-      "move": -4
-    },
-    {
-      "id": "4701233",
-      "name": "Craig Porter Jr.",
-      "team": "CLE",
-      "gp": 22,
-      "line": [
-        2.7,
-        2.7,
-        2.0
-      ],
-      "score": 36.6,
-      "rank": 252,
-      "move": 0
-    },
-    {
-      "id": "4397020",
-      "name": "Luguentz Dort",
-      "team": "ATL",
-      "gp": 29,
-      "line": [
-        10.4,
-        3.4,
-        1.4
-      ],
-      "score": 36.57,
-      "rank": 253,
-      "move": -17
+      "move": -1
     },
     {
       "id": "4897262",
       "name": "Will Richard",
       "team": "GS",
-      "gp": 29,
+      "gp": 30,
       "line": [
-        5.6,
+        5.5,
         2.3,
         1.1
       ],
-      "score": 36.55,
-      "rank": 254,
-      "move": -11
+      "score": 36.93,
+      "rank": 252,
+      "move": 2
     },
     {
       "id": "6589",
@@ -3569,23 +3541,9 @@
         4.5,
         5.7
       ],
-      "score": 36.55,
-      "rank": 255,
-      "move": -4
-    },
-    {
-      "id": "4997526",
-      "name": "Ousmane Dieng",
-      "team": "MIL",
-      "gp": 22,
-      "line": [
-        5.9,
-        2.7,
-        3.1
-      ],
-      "score": 36.46,
-      "rank": 256,
-      "move": -7
+      "score": 36.58,
+      "rank": 253,
+      "move": 2
     },
     {
       "id": "3032979",
@@ -3597,9 +3555,51 @@
         2.6,
         4.2
       ],
-      "score": 36.45,
+      "score": 36.44,
+      "rank": 254,
+      "move": 3
+    },
+    {
+      "id": "4997526",
+      "name": "Ousmane Dieng",
+      "team": "MIL",
+      "gp": 22,
+      "line": [
+        5.9,
+        2.7,
+        3.1
+      ],
+      "score": 36.37,
+      "rank": 255,
+      "move": 1
+    },
+    {
+      "id": "3907498",
+      "name": "Matisse Thybulle",
+      "team": "LAL",
+      "gp": 31,
+      "line": [
+        6.5,
+        2.4,
+        1.0
+      ],
+      "score": 36.23,
+      "rank": 256,
+      "move": -5
+    },
+    {
+      "id": "4397020",
+      "name": "Luguentz Dort",
+      "team": "ATL",
+      "gp": 29,
+      "line": [
+        10.4,
+        3.4,
+        1.4
+      ],
+      "score": 36.22,
       "rank": 257,
-      "move": null
+      "move": -4
     },
     {
       "id": "5104155",
@@ -3611,9 +3611,23 @@
         3.5,
         0.9
       ],
-      "score": 36.04,
+      "score": 35.69,
       "rank": 258,
-      "move": -10
+      "move": 0
+    },
+    {
+      "id": "4576086",
+      "name": "Bryce McGowens",
+      "team": "NO",
+      "gp": 20,
+      "line": [
+        6.0,
+        1.6,
+        1.1
+      ],
+      "score": 35.49,
+      "rank": 259,
+      "move": null
     },
     {
       "id": "3059319",
@@ -3625,23 +3639,9 @@
         2.6,
         1.4
       ],
-      "score": 35.88,
-      "rank": 259,
-      "move": -5
-    },
-    {
-      "id": "4594326",
-      "name": "Kris Murray",
-      "team": "MEM",
-      "gp": 29,
-      "line": [
-        4.5,
-        3.2,
-        1.6
-      ],
-      "score": 35.54,
+      "score": 35.28,
       "rank": 260,
-      "move": -10
+      "move": -1
     },
     {
       "id": "4278077",
@@ -3653,9 +3653,37 @@
         3.7,
         0.9
       ],
-      "score": 35.44,
+      "score": 35.26,
       "rank": 261,
-      "move": -5
+      "move": 0
+    },
+    {
+      "id": "4594326",
+      "name": "Kris Murray",
+      "team": "MEM",
+      "gp": 29,
+      "line": [
+        4.5,
+        3.2,
+        1.6
+      ],
+      "score": 35.18,
+      "rank": 262,
+      "move": -2
+    },
+    {
+      "id": "4701233",
+      "name": "Craig Porter Jr.",
+      "team": "CLE",
+      "gp": 23,
+      "line": [
+        2.6,
+        2.7,
+        2.0
+      ],
+      "score": 35.15,
+      "rank": 263,
+      "move": -11
     },
     {
       "id": "3213",
@@ -3667,23 +3695,9 @@
         3.7,
         1.8
       ],
-      "score": 35.03,
-      "rank": 262,
-      "move": -4
-    },
-    {
-      "id": "4433225",
-      "name": "Tyler Kolek",
-      "team": "NY",
-      "gp": 27,
-      "line": [
-        3.8,
-        1.6,
-        3.3
-      ],
-      "score": 34.84,
-      "rank": 263,
-      "move": -6
+      "score": 34.97,
+      "rank": 264,
+      "move": -2
     },
     {
       "id": "3133602",
@@ -3695,9 +3709,37 @@
         2.1,
         1.6
       ],
-      "score": 34.76,
-      "rank": 264,
-      "move": 5
+      "score": 34.79,
+      "rank": 265,
+      "move": -1
+    },
+    {
+      "id": "5149115",
+      "name": "Allen Graves",
+      "team": "TOR",
+      "gp": 32,
+      "line": [
+        6.1,
+        4.3,
+        0.7
+      ],
+      "score": 34.77,
+      "rank": 266,
+      "move": 0
+    },
+    {
+      "id": "4433225",
+      "name": "Tyler Kolek",
+      "team": "NY",
+      "gp": 27,
+      "line": [
+        3.8,
+        1.6,
+        3.3
+      ],
+      "score": 34.74,
+      "rank": 267,
+      "move": -4
     },
     {
       "id": "4431772",
@@ -3709,37 +3751,23 @@
         2.1,
         0.7
       ],
-      "score": 34.68,
-      "rank": 265,
-      "move": -5
+      "score": 34.32,
+      "rank": 268,
+      "move": -3
     },
     {
-      "id": "5149115",
-      "name": "Allen Graves",
-      "team": "TOR",
-      "gp": 31,
+      "id": "2990969",
+      "name": "Georges Niang",
+      "team": "GS",
+      "gp": 33,
       "line": [
-        6.2,
-        4.3,
-        0.7
-      ],
-      "score": 34.11,
-      "rank": 266,
-      "move": -7
-    },
-    {
-      "id": "4602025",
-      "name": "Sion James",
-      "team": "CHA",
-      "gp": 30,
-      "line": [
-        4.8,
-        3.0,
-        2.1
+        6.5,
+        2.5,
+        1.4
       ],
       "score": 34.02,
-      "rank": 267,
-      "move": -5
+      "rank": 269,
+      "move": 0
     },
     {
       "id": "4431687",
@@ -3751,23 +3779,51 @@
         3.0,
         1.5
       ],
-      "score": 33.3,
-      "rank": 268,
+      "score": 33.72,
+      "rank": 270,
+      "move": -2
+    },
+    {
+      "id": "4602025",
+      "name": "Sion James",
+      "team": "CHA",
+      "gp": 30,
+      "line": [
+        4.8,
+        3.0,
+        2.1
+      ],
+      "score": 33.65,
+      "rank": 271,
       "move": -4
     },
     {
-      "id": "2990969",
-      "name": "Georges Niang",
+      "id": "3134903",
+      "name": "Gary Payton II",
       "team": "GS",
-      "gp": 32,
+      "gp": 30,
       "line": [
-        6.2,
-        2.4,
-        1.4
+        5.2,
+        2.6,
+        1.1
       ],
-      "score": 32.85,
-      "rank": 269,
-      "move": -6
+      "score": 32.64,
+      "rank": 272,
+      "move": 2
+    },
+    {
+      "id": "4997538",
+      "name": "Karlo Matkovic",
+      "team": "NO",
+      "gp": 21,
+      "line": [
+        5.4,
+        3.3,
+        0.7
+      ],
+      "score": 32.48,
+      "rank": 273,
+      "move": -2
     },
     {
       "id": "4432808",
@@ -3779,23 +3835,9 @@
         3.8,
         0.3
       ],
-      "score": 32.59,
-      "rank": 270,
-      "move": 0
-    },
-    {
-      "id": "4997538",
-      "name": "Karlo Matkovic",
-      "team": "NO",
-      "gp": 20,
-      "line": [
-        5.6,
-        3.5,
-        0.8
-      ],
-      "score": 32.44,
-      "rank": 271,
-      "move": -5
+      "score": 32.45,
+      "rank": 274,
+      "move": -4
     },
     {
       "id": "2990992",
@@ -3807,9 +3849,9 @@
         2.7,
         2.9
       ],
-      "score": 31.73,
-      "rank": 272,
-      "move": -7
+      "score": 31.82,
+      "rank": 275,
+      "move": -3
     },
     {
       "id": "5242496",
@@ -3821,23 +3863,9 @@
         2.9,
         0.6
       ],
-      "score": 31.13,
-      "rank": 273,
-      "move": -5
-    },
-    {
-      "id": "3134903",
-      "name": "Gary Payton II",
-      "team": "GS",
-      "gp": 29,
-      "line": [
-        5.1,
-        2.7,
-        1.1
-      ],
-      "score": 30.85,
-      "rank": 274,
-      "move": -2
+      "score": 31.06,
+      "rank": 276,
+      "move": -3
     },
     {
       "id": "5106060",
@@ -3850,8 +3878,8 @@
         1.6
       ],
       "score": 30.63,
-      "rank": 275,
-      "move": -1
+      "rank": 277,
+      "move": -2
     },
     {
       "id": "2596112",
@@ -3863,9 +3891,9 @@
         2.4,
         0.4
       ],
-      "score": 29.95,
-      "rank": 276,
-      "move": -3
+      "score": 29.79,
+      "rank": 278,
+      "move": -2
     },
     {
       "id": "5164559",
@@ -3877,9 +3905,9 @@
         3.1,
         0.7
       ],
-      "score": 29.69,
-      "rank": 277,
-      "move": 0
+      "score": 29.49,
+      "rank": 279,
+      "move": -2
     },
     {
       "id": "5238230",
@@ -3891,9 +3919,9 @@
         1.8,
         0.9
       ],
-      "score": 28.9,
-      "rank": 278,
-      "move": -3
+      "score": 28.57,
+      "rank": 280,
+      "move": -2
     },
     {
       "id": "4431823",
@@ -3905,63 +3933,35 @@
         1.8,
         1.0
       ],
-      "score": 27.97,
-      "rank": 279,
-      "move": -1
+      "score": 27.99,
+      "rank": 281,
+      "move": -2
     },
     {
       "id": "5061589",
       "name": "Yves Missi",
       "team": "NO",
-      "gp": 21,
+      "gp": 22,
       "line": [
-        5.5,
-        7.5,
+        5.3,
+        7.3,
         1.2
       ],
-      "score": 27.85,
-      "rank": 280,
-      "move": -4
+      "score": 27.83,
+      "rank": 282,
+      "move": -2
     },
     {
       "id": "5175647",
       "name": "Hugo Gonzalez",
       "team": "BOS",
-      "gp": 31,
+      "gp": 32,
       "line": [
-        4.1,
+        4.0,
         2.7,
         0.7
       ],
-      "score": 26.76,
-      "rank": 281,
-      "move": -2
-    },
-    {
-      "id": "3133635",
-      "name": "Jevon Carter",
-      "team": "ORL",
-      "gp": 25,
-      "line": [
-        3.9,
-        1.1,
-        1.5
-      ],
-      "score": 26.61,
-      "rank": 282,
-      "move": -2
-    },
-    {
-      "id": "4595400",
-      "name": "Olivier-Maxence Prosper",
-      "team": "MEM",
-      "gp": 23,
-      "line": [
-        4.7,
-        1.8,
-        0.4
-      ],
-      "score": 26.44,
+      "score": 27.58,
       "rank": 283,
       "move": -2
     },
@@ -3975,23 +3975,37 @@
         2.8,
         1.3
       ],
-      "score": 26.43,
+      "score": 26.5,
       "rank": 284,
-      "move": -2
+      "move": 0
     },
     {
-      "id": "4065663",
-      "name": "Josh Okogie",
-      "team": "UTAH",
-      "gp": 32,
+      "id": "3133635",
+      "name": "Jevon Carter",
+      "team": "ORL",
+      "gp": 25,
       "line": [
-        3.7,
-        2.6,
-        1.0
+        3.9,
+        1.1,
+        1.5
       ],
-      "score": 26.31,
+      "score": 26.37,
       "rank": 285,
-      "move": 1
+      "move": -3
+    },
+    {
+      "id": "4595400",
+      "name": "Olivier-Maxence Prosper",
+      "team": "MEM",
+      "gp": 23,
+      "line": [
+        4.7,
+        1.8,
+        0.4
+      ],
+      "score": 26.27,
+      "rank": 286,
+      "move": -3
     },
     {
       "id": "3134916",
@@ -4003,9 +4017,37 @@
         1.7,
         1.5
       ],
-      "score": 26.0,
-      "rank": 286,
-      "move": -2
+      "score": 25.99,
+      "rank": 287,
+      "move": -1
+    },
+    {
+      "id": "4065663",
+      "name": "Josh Okogie",
+      "team": "UTAH",
+      "gp": 32,
+      "line": [
+        3.7,
+        2.6,
+        1.0
+      ],
+      "score": 25.87,
+      "rank": 288,
+      "move": -3
+    },
+    {
+      "id": "4277813",
+      "name": "Herbert Jones",
+      "team": "NO",
+      "gp": 32,
+      "line": [
+        5.5,
+        2.6,
+        1.4
+      ],
+      "score": 25.8,
+      "rank": 289,
+      "move": 0
     },
     {
       "id": "4702177",
@@ -4017,9 +4059,9 @@
         1.7,
         1.4
       ],
-      "score": 25.74,
-      "rank": 287,
-      "move": 0
+      "score": 25.57,
+      "rank": 290,
+      "move": -3
     },
     {
       "id": "4702384",
@@ -4031,23 +4073,9 @@
         2.0,
         0.6
       ],
-      "score": 25.14,
-      "rank": 288,
-      "move": -5
-    },
-    {
-      "id": "4277813",
-      "name": "Herbert Jones",
-      "team": "NO",
-      "gp": 31,
-      "line": [
-        5.5,
-        2.5,
-        1.4
-      ],
-      "score": 24.97,
-      "rank": 289,
-      "move": -4
+      "score": 24.68,
+      "rank": 291,
+      "move": -3
     },
     {
       "id": "4433174",
@@ -4059,9 +4087,9 @@
         4.3,
         0.6
       ],
-      "score": 22.97,
-      "rank": 290,
-      "move": null
+      "score": 22.76,
+      "rank": 292,
+      "move": -2
     },
     {
       "id": "6585",
@@ -4073,23 +4101,9 @@
         6.6,
         0.8
       ],
-      "score": 22.53,
-      "rank": 291,
-      "move": -3
-    },
-    {
-      "id": "4278572",
-      "name": "Jamal Cain",
-      "team": "ORL",
-      "gp": 24,
-      "line": [
-        3.8,
-        2.3,
-        0.2
-      ],
-      "score": 21.6,
-      "rank": 292,
-      "move": -3
+      "score": 22.49,
+      "rank": 293,
+      "move": -2
     },
     {
       "id": "5105637",
@@ -4102,7 +4116,21 @@
         0.6
       ],
       "score": 21.6,
-      "rank": 293,
+      "rank": 294,
+      "move": -1
+    },
+    {
+      "id": "4278572",
+      "name": "Jamal Cain",
+      "team": "ORL",
+      "gp": 24,
+      "line": [
+        3.8,
+        2.3,
+        0.2
+      ],
+      "score": 21.6,
+      "rank": 295,
       "move": -3
     },
     {
@@ -4115,9 +4143,9 @@
         2.8,
         0.7
       ],
-      "score": 21.42,
-      "rank": 294,
-      "move": null
+      "score": 21.33,
+      "rank": 296,
+      "move": -2
     },
     {
       "id": "6578",
@@ -4129,9 +4157,9 @@
         1.2,
         0.8
       ],
-      "score": 21.18,
-      "rank": 295,
-      "move": -3
+      "score": 20.87,
+      "rank": 297,
+      "move": -2
     },
     {
       "id": "5106058",
@@ -4143,23 +4171,9 @@
         1.3,
         0.8
       ],
-      "score": 20.84,
-      "rank": 296,
-      "move": -5
-    },
-    {
-      "id": "6609",
-      "name": "Khris Middleton",
-      "team": "WSH",
-      "gp": 23,
-      "line": [
-        3.3,
-        1.8,
-        1.0
-      ],
-      "score": 18.73,
-      "rank": 297,
-      "move": -3
+      "score": 20.6,
+      "rank": 298,
+      "move": -2
     },
     {
       "id": "4432811",
@@ -4171,9 +4185,23 @@
         1.8,
         0.9
       ],
-      "score": 18.68,
-      "rank": 298,
-      "move": -5
+      "score": 18.71,
+      "rank": 299,
+      "move": -1
+    },
+    {
+      "id": "6609",
+      "name": "Khris Middleton",
+      "team": "WSH",
+      "gp": 23,
+      "line": [
+        3.3,
+        1.8,
+        1.0
+      ],
+      "score": 18.56,
+      "rank": 300,
+      "move": -3
     },
     {
       "id": "4432185",
@@ -4185,9 +4213,9 @@
         3.6,
         0.6
       ],
-      "score": 18.25,
-      "rank": 299,
-      "move": -4
+      "score": 18.43,
+      "rank": 301,
+      "move": -2
     },
     {
       "id": "4683934",
@@ -4199,9 +4227,9 @@
         1.6,
         1.1
       ],
-      "score": 16.9,
-      "rank": 300,
-      "move": null
+      "score": 16.93,
+      "rank": 302,
+      "move": -2
     },
     {
       "id": "4279318",
@@ -4213,9 +4241,9 @@
         1.2,
         0.4
       ],
-      "score": 13.4,
-      "rank": 301,
-      "move": null
+      "score": 13.42,
+      "rank": 303,
+      "move": -2
     },
     {
       "id": "4703889",
@@ -4227,11 +4255,11 @@
         2.1,
         0.3
       ],
-      "score": 12.74,
-      "rank": 302,
-      "move": -6
+      "score": 12.75,
+      "rank": 304,
+      "move": -2
     }
   ],
-  "checked": "2026-12-27",
-  "refreshedAt": "2026-12-28T20:12:40+00:00"
+  "checked": "2026-12-28",
+  "refreshedAt": "2026-12-29T17:26:31+00:00"
 }

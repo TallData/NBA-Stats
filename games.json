@@ -1,5 +1,129 @@
 [
   {
+    "id": "401910210",
+    "date": "2026-12-28",
+    "teams": [
+      [
+        "MIN",
+        113,
+        66,
+        33,
+        14,
+        55.0
+      ],
+      [
+        "DEN",
+        101,
+        48,
+        39,
+        14,
+        45.8
+      ]
+    ],
+    "headline": "MIN gained 18 points on two-point baskets and won by 12",
+    "body": [
+      "MIN got 66 points from two-point baskets to 48 for DEN. DEN led by 6 on all other scoring combined.",
+      "Accounting for the extra value of threes, MIN shot 55.0% on effective field goals and DEN shot 45.8%.",
+      "Jaden McDaniels scored 25 of MIN’s 113 points (22.1%). For context, Jaden McDaniels averaged 14.8 points per game in 2025–26 and rated 63.12 in TPVI Classic that season."
+    ],
+    "recap": "AP",
+    "analysis": "The final margin was 12 points. Where did the sides differ? MIN built a bigger advantage on two-point baskets than its final margin, enough to offset a 6-point deficit elsewhere.",
+    "current": "After the 2026-12-28 slate, Jaden McDaniels ranked #22 of 304 in 2026–27 TPVI Classic at 71.62 (unchanged since the previous slate)."
+  },
+  {
+    "id": "401910209",
+    "date": "2026-12-28",
+    "teams": [
+      [
+        "PHX",
+        110,
+        62,
+        36,
+        12,
+        53.3
+      ],
+      [
+        "GS",
+        107,
+        58,
+        30,
+        19,
+        53.0
+      ]
+    ],
+    "headline": "PHX gained 6 points on three-pointers and won by 3",
+    "body": [
+      "PHX got 36 points from three-pointers to 30 for GS. GS led by 3 on all other scoring combined.",
+      "Accounting for the extra value of threes, PHX shot 53.3% on effective field goals and GS shot 53.0%.",
+      "Devin Booker scored 32 of PHX’s 110 points (29.1%). For context, Devin Booker averaged 26.1 points per game in 2025–26 and rated 69.25 in TPVI Classic that season."
+    ],
+    "recap": "AP",
+    "analysis": "The recap highlights a short-handed roster. Here’s where the teams separated. PHX built a bigger advantage on two-point baskets than its final margin, enough to offset a 1-point deficit elsewhere.",
+    "current": "After the 2026-12-28 slate, Devin Booker ranked #21 of 304 in 2026–27 TPVI Classic at 71.82 (up 5 since the previous slate)."
+  },
+  {
+    "id": "401910208",
+    "date": "2026-12-28",
+    "teams": [
+      [
+        "BOS",
+        134,
+        52,
+        63,
+        19,
+        61.2
+      ],
+      [
+        "CLE",
+        120,
+        46,
+        48,
+        26,
+        56.0
+      ]
+    ],
+    "headline": "BOS gained 15 points on three-pointers and won by 14",
+    "body": [
+      "BOS got 63 points from three-pointers to 48 for CLE. CLE led by 1 on all other scoring combined.",
+      "Accounting for the extra value of threes, BOS shot 61.2% on effective field goals and CLE shot 56.0%.",
+      "Payton Pritchard scored 28 of BOS’s 134 points (20.9%). For context, Payton Pritchard averaged 17.0 points per game in 2025–26 and rated 70.33 in TPVI Classic that season."
+    ],
+    "recap": "AP",
+    "analysis": "The final margin was 14 points. Where did the sides differ? BOS built a bigger advantage on threes than its final margin, enough to offset a 1-point deficit elsewhere.",
+    "current": "After the 2026-12-28 slate, Payton Pritchard ranked #129 of 304 in 2026–27 TPVI Classic at 53.15 (up 32 since the previous slate)."
+  },
+  {
+    "id": "401910207",
+    "date": "2026-12-28",
+    "teams": [
+      [
+        "TOR",
+        108,
+        64,
+        30,
+        14,
+        52.2
+      ],
+      [
+        "NO",
+        95,
+        52,
+        27,
+        16,
+        52.7
+      ]
+    ],
+    "headline": "TOR gained 12 points on two-point baskets and won by 13",
+    "body": [
+      "TOR got 64 points from two-point baskets to 52 for NO. TOR led by 1 on all other scoring combined.",
+      "Accounting for the extra value of threes, TOR shot 52.2% on effective field goals and NO shot 52.7%.",
+      "RJ Barrett scored 27 of TOR’s 108 points (25.0%). For context, RJ Barrett averaged 19.3 points per game in 2025–26 and rated 65.49 in TPVI Classic that season."
+    ],
+    "recap": "AP",
+    "analysis": "The final margin was 13 points. Where did the sides differ? NO outscored TOR by 2 on foul shots, but gave up 15 more points across the other two categories.",
+    "current": "After the 2026-12-28 slate, RJ Barrett ranked #116 of 304 in 2026–27 TPVI Classic at 53.86 (up 5 since the previous slate)."
+  },
+  {
     "id": "401910206",
     "date": "2026-12-27",
     "teams": [
@@ -1734,129 +1858,5 @@
     "recap": "AP",
     "analysis": "The final margin was 3 points. Where did the sides differ? Both teams scored 46 points on two-point baskets. The difference came elsewhere.",
     "current": "After the 2026-12-20 slate, Jayson Tatum ranked #13 of 278 in 2026–27 TPVI Classic at 74.50 (up 2 since the previous slate)."
-  },
-  {
-    "id": "401910155",
-    "date": "2026-12-20",
-    "teams": [
-      [
-        "SA",
-        109,
-        52,
-        33,
-        24,
-        46.7
-      ],
-      [
-        "NO",
-        96,
-        56,
-        24,
-        16,
-        44.4
-      ]
-    ],
-    "headline": "SA gained 9 points on three-pointers and won by 13",
-    "body": [
-      "SA got 33 points from three-pointers to 24 for NO. SA led by 4 on all other scoring combined.",
-      "Accounting for the extra value of threes, SA shot 46.7% on effective field goals and NO shot 44.4%.",
-      "Victor Wembanyama scored 27 of SA’s 109 points (24.8%). For context, Victor Wembanyama averaged 25.0 points per game in 2025–26 and rated 78.49 in TPVI Classic that season."
-    ],
-    "recap": "AP",
-    "analysis": "The final margin was 13 points. Where did the sides differ? NO outscored SA by 4 on two-point baskets, but gave up 17 more points across the other two categories.",
-    "current": "After the 2026-12-20 slate, Victor Wembanyama ranked #1 of 278 in 2026–27 TPVI Classic at 84.07 (unchanged since the previous slate)."
-  },
-  {
-    "id": "401910154",
-    "date": "2026-12-20",
-    "teams": [
-      [
-        "OKC",
-        120,
-        62,
-        33,
-        25,
-        57.9
-      ],
-      [
-        "ATL",
-        110,
-        52,
-        45,
-        13,
-        52.2
-      ]
-    ],
-    "headline": "OKC gained 12 points on free throws and won by 10",
-    "body": [
-      "OKC got 25 points from free throws to 13 for ATL. ATL led by 2 on all other scoring combined.",
-      "Accounting for the extra value of threes, OKC shot 57.9% on effective field goals and ATL shot 52.2%.",
-      "Shai Gilgeous-Alexander scored 34 of OKC’s 120 points (28.3%). For context, Shai Gilgeous-Alexander averaged 31.1 points per game in 2025–26 and rated 84.53 in TPVI Classic that season."
-    ],
-    "recap": "AP",
-    "analysis": "The recap highlights a season high. The team totals add context. The difference on two-point baskets accounted for the entire margin. The remaining scoring categories canceled out.",
-    "current": "After the 2026-12-20 slate, Shai Gilgeous-Alexander ranked #25 of 278 in 2026–27 TPVI Classic at 69.85 (up 1 since the previous slate)."
-  },
-  {
-    "id": "401910153",
-    "date": "2026-12-20",
-    "teams": [
-      [
-        "MIA",
-        119,
-        54,
-        36,
-        29,
-        50.0
-      ],
-      [
-        "SAC",
-        107,
-        62,
-        33,
-        12,
-        49.5
-      ]
-    ],
-    "headline": "MIA gained 17 points on free throws and won by 12",
-    "body": [
-      "MIA got 29 points from free throws to 12 for SAC. SAC led by 5 on all other scoring combined.",
-      "Accounting for the extra value of threes, MIA shot 50.0% on effective field goals and SAC shot 49.5%.",
-      "Giannis Antetokounmpo scored 33 of MIA’s 119 points (27.7%). For context, Giannis Antetokounmpo averaged 27.6 points per game in 2025–26 and rated 81.54 in TPVI Classic that season."
-    ],
-    "recap": "AP",
-    "analysis": "The final margin was 12 points. Where did the sides differ? SAC outscored MIA by 8 on two-point baskets, but gave up 20 more points across the other two categories.",
-    "current": "After the 2026-12-20 slate, Giannis Antetokounmpo ranked #2 of 278 in 2026–27 TPVI Classic at 83.96 (up 1 since the previous slate)."
-  },
-  {
-    "id": "401910152",
-    "date": "2026-12-20",
-    "teams": [
-      [
-        "CLE",
-        119,
-        44,
-        51,
-        24,
-        60.1
-      ],
-      [
-        "UTAH",
-        115,
-        58,
-        39,
-        18,
-        52.2
-      ]
-    ],
-    "headline": "CLE gained 12 points on three-pointers and won by 4",
-    "body": [
-      "CLE got 51 points from three-pointers to 39 for UTAH. UTAH led by 8 on all other scoring combined.",
-      "Accounting for the extra value of threes, CLE shot 60.1% on effective field goals and UTAH shot 52.2%.",
-      "Donovan Mitchell scored 28 of CLE’s 119 points (23.5%). For context, Donovan Mitchell averaged 27.9 points per game in 2025–26 and rated 78.22 in TPVI Classic that season."
-    ],
-    "recap": "AP",
-    "analysis": "The final margin was 4 points. Where did the sides differ? UTAH outscored CLE by 14 on two-point baskets, but gave up 18 more points across the other two categories.",
-    "current": "After the 2026-12-20 slate, Donovan Mitchell ranked #16 of 278 in 2026–27 TPVI Classic at 74.03 (up 2 since the previous slate)."
   }
 ]
