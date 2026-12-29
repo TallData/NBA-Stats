@@ -94,7 +94,34 @@ async function showCurrent(out){
   render();
 }
 
-function view({seasons, careers, defense}) {
+function defenseAudit(audit,tier,year){
+  if(!audit) return '';
+  const season=audit.seasons.find(r=>r.tier===tier&&r.season===year);
+  const filter=rows=>rows.filter(r=>r.tier===tier&&r.season===year);
+  const pct=(a,b)=>(100*a/b).toFixed(1)+'%';
+  const val=x=>x==null?'—':x.toFixed(3);
+  const metric=(title,key)=>[title,val(season[key]),season[key+'_n']||'—'];
+  const winner=season.winner?escapeText(season.winner)+(season.dpoy?' · #'+season.dpoy:' · unrated'):'Award introduced in 1982–83';
+  const decades=audit.eras.filter(r=>r.tier===tier);
+  return '<section class="audit"><h3>How well did the model perform?</h3>'+
+    '<p><b>'+escapeText(year)+' · DPOY</b> '+winner+'<br><b>All-Defensive</b> '+season.hits+' of '+season.awards+
+    ' selections in the top 10%. '+season.covered+' selections rated.</p>'+
+    '<details><summary>All-Defensive selections and ranks</summary>'+table(['Player','Rank'],filter(audit.awards).map(r=>[r.player,r.rank||'Unrated']))+'</details>'+
+    '<details open><summary>Defensive impact · '+escapeText(year)+'</summary>'+
+    table(['Outcome','Spearman ρ','Players'],[metric('Next year · RAPTOR on/off','raptor'),metric('Next year · defensive rating','rating'),metric('Next year · DBPM','dbpm'),metric('Same year · PBP Stats','pbp')])+
+    '<p>Positive correlations indicate agreement. Lower points allowed is better. A dash means unavailable. Future tests include returning qualifiers only. DBPM shares box-score signals. On-court results include teammate effects.</p></details>'+
+    '<details><summary>Position and era checks</summary><p>Share of each group in the top tenth of its season. Wings include both forward positions. Decades use season start years. The first and last may be partial.</p>'+
+    table(['Period','Guards','Wings','Centers'],[year,...new Set(decades.map(r=>r.decade))].map(t=>[t===year?t:t+'s',...['Guards','Wings','Centers'].map(g=>{
+      const row=(t===year?filter(audit.positions):decades.filter(r=>r.decade===t)).find(r=>r.group===g);
+      return row?pct(row.top,row.n):'—';
+    })]))+'<p>Differences flag possible role or coverage effects. They do not establish bias by themselves.</p></details>'+
+    '<details><summary>Compare all four models</summary><p>Mean annual rank correlation with next-season outcomes on a common starting sample of 1,252 player-seasons, 2017–18 through 2020–21. Each outcome uses available matches.</p>'+
+    table(['Model','RAPTOR','Def. rating','DBPM'],audit.matched.map(r=>[r.tier,val(r.raptor),val(r.rating),val(r.dbpm)]))+
+    '<p>All available years by model. DPOY counts winners in the top ten. All-Defense counts selections in the top tenth, including unrated selections in the denominator.</p>'+
+    table(['Model','DPOY','All-Defense'],audit.summary.map(r=>[r.tier,r.top10+'/'+r.winners,r.hits+'/'+r.awards]))+'</details></section>';
+}
+
+function view({seasons, careers, defense, audit}) {
   // Preserve source IDs and scores while making both names searchable.
   for (const rows of [seasons, careers]) for (const row of rows) {
     if (row.playerID === "johnsma02") row.player_name = "Magic Johnson";
@@ -189,20 +216,24 @@ function view({seasons, careers, defense}) {
       '<div class="card"><div class="eyebrow">#'+rank+' / '+detail+(career&&['total','average'].includes(metric)?' seasons':'')+'</div><h3>'+escapeText(name)+'</h3><strong>'+n+'</strong></div>').join('')+'</div>';
     if(tdi){
       const r=rows[0][4];
-      out.insertAdjacentHTML('afterbegin','<p>'+escapeText(value('tier'))+' · '+cohort+' rated players · '+(r.tier?'Reduced model with rescaled weights. ':'Eight-factor beta. ')+'<a href="#methods">Coverage and limits</a></p>');
+      out.insertAdjacentHTML('afterbegin','<p>'+escapeText(value('tier'))+' · '+cohort+' rated players · '+(r.tier?'Reduced model with rescaled weights. ':'Eight-factor beta. ')+'<a href="#methods">Coverage and limits</a> · <button type="button" class="auditJump">See validation ↓</button></p>');
       out.innerHTML+='<details><summary style="cursor:pointer;padding:16px 0">'+escapeText(r.player)+' · defensive factors</summary>'+
         Object.entries({events:'Steals and blocks',rebounding:'Defensive rebounding',suppression:'Shooting suppression',rim:'Rim protection',onoff:'On/off',team:'Team defense',versatility:'Versatility',difficulty:'Matchup difficulty'}).filter(([k])=>r[k]!=null).map(([k,v])=>'<div class="meter">'+v+' · '+score(r[k])+'<div class="track"><div style="width:'+Number(r[k])+'%"></div></div></div>').join('')+'</details>';
     }
     const detail=tdi?'Pos':career?(metric==='prime'?'Years':metric==='peak'?'Season':'Years'):'Season';
     out.innerHTML+='<h3>'+rows.length.toLocaleString()+' results</h3><section></section><button>Show more</button>';
     let limit=0;
-    const more=out.querySelector('button');
+    const more=out.querySelector('button:not(.auditJump)');
     more.onclick=()=>{
       limit+=25;
       out.querySelector('section').innerHTML=table(['#','Player',detail,label],rows.slice(0,limit).map(r=>r.slice(0,4)));
       more.hidden=limit>=rows.length;
     };
     more.onclick();
+    if(tdi && audit){
+      out.insertAdjacentHTML('beforeend',defenseAudit(audit,value('tier'),value('year')));
+      out.querySelector('.auditJump').onclick=()=>out.querySelector('.audit').scrollIntoView();
+    }
   });
 }
 Promise.all([fetch('ratings.json').then(r=>r.json()), fetch('methods.html').then(r=>r.ok?r.text():'Methods unavailable.') .catch(()=>'Methods unavailable.')]).then(([data,guide])=>{

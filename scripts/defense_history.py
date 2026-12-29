@@ -42,7 +42,7 @@ def build(folder):
         d = d.dropna(subset=['stl','blk','drb_percent','team']).copy()
         d['events'] = sum((d[k]/d.mp).groupby(d.pos).transform(percentile) for k in ['stl','blk'])/2
         d['rebounding'] = d.groupby('pos').drb_percent.transform(percentile)
-        h = honors[(honors.season==year)&(honors.type=='All-Defense')]
+        h = honors[(honors.lg=="NBA")&(honors.season==year)&(honors.type=='All-Defense')]
         d['honor'] = d.index.isin(h.player_id)
         t = shots[shots.season==label]
         t = shot_rates(t[~t.name.duplicated(False)]).set_index('name')
@@ -65,7 +65,7 @@ def build(folder):
             subset['tier'] = tier
             results.append(subset.reset_index()[['tier','season','rank','player_id','player','pos','tdi']+fields])
             audit.append(dict(tier=tier,season=label,eligible=eligible,rated=len(subset),
-                honors=int(subset.honor.sum()),top_decile_honors=int(subset.nlargest(len(subset)//10,'tdi').honor.sum())))
+                honors=int(subset.honor.sum()) if len(h) else None,top_decile_honors=int(subset.nlargest(len(subset)//10,'tdi').honor.sum()) if len(h) else None))
     return pd.concat(results,ignore_index=True),pd.DataFrame(audit)
 
 

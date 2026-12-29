@@ -77,3 +77,24 @@ The downloader checks [snapshot hashes](sources.sha256). If an upstream latest r
 The standalone beta is available via `shiny::runApp("defense")`. The Classic dashboard also includes a TDI tab. Neither exposes Complete ratings.
 
 Run `python scripts/complete_trial.py /tmp/tdi-inputs/teamsR.csv` after building the two snapshots. The [trial](complete_trial.csv) replaces 10%, 15% or 20% of Classic with TDI only for matched seasons. Among 1,120 returning observations, mean annual rank correlations with next-season overall on/off were .329 for Classic and .346, .352 and .360 for the three blends. Defensive correlations were −.006, .023, .039 and .057. TDI includes the same source's previous on/off signal. This is exploratory evidence of persistence over four seasons. No integration weight has been selected.
+
+## External checks and deployment decision
+
+**Hold the expanded rankings for review.** The [season audit](checks.csv), [position by decade](position_era.csv) and [dashboard data](audit.json) cover all four models. The historical and tracking models remain estimates. Classic and the original ratings are unchanged.
+
+Reproduce with the pinned defense sources and the following additional inputs, from the repository root.
+
+```sh
+mkdir -p "$INPUT_DIR/impact"
+for y in 2019 2021; do
+  curl -fsSL "https://api.pbpstats.com/get-totals/nba?Season=$y-$((y-1999))&SeasonType=Regular%20Season&Type=Player" -o "$INPUT_DIR/impact/$y.json"
+done
+python scripts/audit_defense.py "$INPUT_DIR"
+python tests/defense_checks.py
+```
+
+- NBA only. The pinned award tables end in 2024–25. The script adds the final year from [NBA All-Defensive history](https://www.nba.com/news/history-all-defensive-team) and [NBA DPOY history](https://www.nba.com/news/history-defensive-player-of-the-year-winners). Include ties. DPOY starts in 1982–83. Count ranks 1–10 for winners and ranks through floor(N/10) for team selections. The audit includes unrated selections in the denominator. Use checks.csv for awards since coverage.csv only contains the pinned source.
+- All correlations use within-season Spearman ranks with at least 20 matches, then equal weighting across seasons. For the matched comparison start with the 1,252 player-seasons common to all models. For each outcome restrict to available matches. The next-season tests require 500 minutes and 20 games, plus 500 possessions for RAPTOR or a unique normalized name and games within three for defensive rating. Returning-player selection matters. Next-year data are outside the scoring window, but use related source families. DBPM shares box-score inputs. No later season was used for scoring.
+- PBP Stats on-court defense uses negative opponent points per 100 defensive possessions, excluding traded players, ambiguous matches and fewer than 500 possessions. Only 2019–20 and 2021–22 player responses were usable (500 rows each). Only 2019–20 overlaps Full. Team responses could not be paired reliably. This measures team outcomes while playing, not isolated individual impact. No independent adjusted lineup regression was available. Same-year RAPTOR on/off is an input to two models and excluded as a validation target.
+- Guards are PG/SG, wings SF/PF and centers C. Compare mean percentile and top-decile frequency within each model, including season-start decades. Uneven representation is descriptive, not proof of discrimination. Awards are affected by voting, positional quotas and eligibility rules. Historical top-decile capture varied from 21/74 selections in the partial 1970s to 60/102 in the 2000s. Full has only one 2020s season. Do not infer a long-term trend from that split.
+- Matched next-year RAPTOR agreement was .207 Historical, .225 Tracking, .275 On/off and .277 Full. A .002 difference over four seasons does not establish incremental value. Validate on new seasons with independently adjusted possession data before changing weights or promoting the research tiers.

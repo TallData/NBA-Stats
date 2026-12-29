@@ -21,6 +21,7 @@ def load(name, fields):
         return [{key: row[key] for key in fields.split()} for row in csv.DictReader(file)]
 
 data = dict(
+    audit=json.loads(Path('outputs/defense/audit.json').read_text()),
     seasons=load('tpvi2/all_seasons', 'playerID player_name year hybrid hybrid_rank'),
     careers=load('career_tpvi', 'playerID player_name seasons total average peak prime total_rank average_rank peak_rank prime_rank peak_year prime_start'),
     defense=load('defense/ratings', 'season player pos rank tdi events rebounding suppression rim onoff team versatility difficulty')

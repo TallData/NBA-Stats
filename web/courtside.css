@@ -99,3 +99,10 @@ footer{flex-wrap:wrap;gap:12px}.guide{margin:25px auto}
  .live-table small{display:block;font:12px/1.4 Arial;color:#536165;text-transform:none}
  .live-table td,.live-table th{padding:10px 3px}
 }
+.audit{border-top:4px solid #00766e;margin:26px 0;background:#edf6f4;padding:16px}
+.audit details{border-top:1px solid #b9d4ce;padding:12px 0;overflow:auto}
+.audit summary{cursor:pointer;font-weight:bold}
+.audit p{font-size:15px;line-height:1.5}
+.audit table{background:white;margin:12px 0}
+.audit :is(td,th){white-space:normal;overflow-wrap:anywhere}
+@media(max-width:600px){.audit{padding:10px}.audit :is(th,td){font-size:12px;padding:8px 3px}}
