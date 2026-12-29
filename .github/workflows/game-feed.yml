@@ -24,6 +24,7 @@ jobs:
       - name: Verify scoring and batch behavior
         run: |
           python3 tests/current.py
+          python3 tests/player_cards.py
           python3 tests/reconciliation.py
           python3 tests/freshness.py
       - name: Close previous Eastern date
@@ -32,11 +33,12 @@ jobs:
         run: |
           python3 scripts/current.py published
           python3 scripts/freshness.py published
+          python3 scripts/player_cards.py published
       - name: Publish rankings and briefs together
         if: github.ref == 'refs/heads/master'
         working-directory: published
         run: |
-          git add games.json slates.json current.json
+          git add games.json slates.json current.json players.json
           if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
