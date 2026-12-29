@@ -51,14 +51,20 @@ def render(day):
 
 def publish(dest, day=None):
     day = day or datetime.now(ZoneInfo("America/New_York")).date().isoformat()
+    (dest / "player-cards.js").write_bytes(Path("web/player-cards.js").read_bytes())
+
+    def article(filename, html):
+        tag = '<script defer src="player-cards.js"></script>'
+        (dest / filename).write_text(html.replace("</body>", tag + "</body>") if "</body>" in html else html + tag)
+
     if day >= LAUNCH_DATE and LAUNCH.is_file():
-        (dest / "alien.html").write_bytes(LAUNCH.read_bytes())
+        article("alien.html", LAUNCH.read_text())
     else:
         (dest / "alien.html").unlink(missing_ok=True)
     print("Eastern publication date", day)
     if day >= PACE_DATE:
-        (dest / "pace.html").write_bytes(Path("features/pace.html").read_bytes())
-    (dest / "index.html").write_text(render(day))
+        article("pace.html", Path("features/pace.html").read_text())
+    article("index.html", render(day))
 
 
 if __name__ == "__main__":

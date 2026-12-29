@@ -24,11 +24,12 @@ jobs:
           python3 tests/research.py
           python3 scripts/research.py site
           cp web/publication.js site/
+          python3 scripts/player_cards.py site
       - working-directory: site
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add index.html publication.js
+          git add index.html publication.js player-cards.js players.json
           if [ -f alien.html ] || git ls-files --error-unmatch alien.html >/dev/null 2>&1; then git add -A -- alien.html; fi
           if [ -f pace.html ]; then git add pace.html; fi
           if ! git diff --cached --quiet; then
