@@ -16,25 +16,40 @@
   style.textContent = `
     button.td-name{all:unset;display:inline;cursor:pointer;color:inherit;text-decoration:underline dotted #00877e;text-underline-offset:3px}
     button.td-name:is(:focus-visible,:hover){outline:2px solid #00877e;outline-offset:2px}
-    dialog#td-card{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(440px,94vw);max-width:none;max-height:90dvh;overflow:auto;padding:20px;background:white;color:#152d35;border:0;border-top:5px solid #00766e;border-radius:12px;font:15px/1.45 system-ui;text-align:left;font-variant-numeric:tabular-nums}
-    #td-card::backdrop{background:#0c202ab8}
-    #td-card .td-close{all:revert;float:right;cursor:pointer;font:24px system-ui;border:none;border-radius:50%;width:38px;height:38px}
-    #td-card img{float:left;width:23%;margin-right:10px;background:#edf6f5;border-radius:8px}
-    #td-card h2{margin:0;font:700 23px/1.15 Georgia;color:inherit}
-    #td-card small{font:12px/1.5 system-ui;color:#46616a}
-    #td-card .td-row{display:grid;grid-template-columns:1fr 1.7fr 1fr 1fr;align-items:center;text-align:right;padding:9px 0;border-bottom:1px solid #dae3e3}
-    #td-card .td-row>*:first-child{text-align:left}
-    #td-card svg{width:100%;height:auto;display:block}
-    #td-card .td-note{clear:both;padding-top:16px;font-size:13px}
-    #td-card .td-rating{background:#eef6f5;padding:10px;margin-top:14px;font-size:13px}
-    #td-card summary{cursor:pointer;font-weight:600;margin-top:12px}
   `;
   document.head.append(style);
+  // Keep typography and table styles independent of the host article.
+  const host = document.createElement('div');
+  document.body.append(host);
+  const shadow = host.attachShadow({mode:'open'});
+  const css = document.createElement('style');
+  css.textContent = `
+    dialog{width:min(420px,90vw);max-height:92dvh;padding:0;border:none;border-radius:14px;color:#16344a;background:white;font:16px Arial;text-align:left;letter-spacing:normal;text-transform:none;overscroll-behavior:contain}
+    dialog::backdrop{background:#051d32aa}
+    header{background:#102f46;color:white;padding:18px;font-weight:bold}
+    img{display:block;margin:auto;width:160px;height:116px;object-fit:contain}
+    h2{margin:8px 0;font-size:28px;letter-spacing:-1px}
+    article{padding:16px}
+    small{font-size:12px;color:#00746c}
+    button{float:right;border-radius:20px;padding:8px 12px;border:1px solid #00746c;color:#00746c;background:white;cursor:pointer}
+    .stats{display:flex;justify-content:space-between;margin:12px 0 14px;font-weight:bold}
+    .stats span{display:block;font-size:23px}
+    table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+    td,th{padding:6px 2px;font-size:14px;border-bottom:1px solid #ccd7df;white-space:nowrap}
+    caption{font-size:13px;margin-bottom:3px}
+    summary{cursor:pointer;color:#00665d;font-size:14px;font-weight:bold;padding:10px 0}
+    svg{width:100%;display:block;max-height:42px}
+    .trend td,.trend th{text-align:right;padding:4px 2px}
+    .trend th:first-child{text-align:left}
+    .trend td:first-of-type{width:40%}
+    .trend td:last-child{font-weight:bold;color:#ad400c}
+    @media(max-width:350px){article{padding:12px}td,th{font-size:12px}}
+  `;
   const card = document.createElement('dialog');
   card.id = 'td-card';
   card.setAttribute('aria-labelledby','td-player');
-  document.body.append(card);
-  card.onclick = e => { if (e.target === card || e.target.closest('.td-close')) card.close(); };
+  shadow.append(css,card);
+  card.onclick = e => { if (e.target === card || e.target.closest('button')) card.close(); };
   const escape = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
   function spark(log, i, avg) {
     const vals = log.map(g => g[i+1]);
@@ -49,24 +64,31 @@
   }
   function open(p) {
     const live = !!p.log, n = live ? p.log.length : p.gp;
-    const label = live ? `${escape(data.season)} · Through ${escape(data.through)}` :
-      `Best Classic season · ${p.year}–${String(p.year+1).slice(-2)}`;
-    card.innerHTML = `<button class="td-close" aria-label="Close player card">×</button>
-      <h2 id="td-player">${escape(p.name)}</h2><small>${escape(p.team)} · ${n} GP</small>
-      <div class="td-note">${label}</div>
-      <div class="td-row"><small>Per game</small><small>${live?'Game log':''}</small><small>Season</small><small>${live?'Last '+Math.min(5,n):''}</small></div>
-      ${['PTS','REB','AST'].map((stat,i)=>`<div class="td-row"><b>${stat}</b><span>${live?spark(p.log,i,p.season[i]):''}</span>
-        <span>${p.season[i].toFixed(1)}</span><b>${live?p.recent[i].toFixed(1):''}</b></div>`).join('')}
-      ${live?`<small>Oldest to newest · Dashed line shows season average. Orange marks recent appearances. Each row has its own scale.</small>
-      <details><summary>All appearances</summary><div class="td-row"><b>Date</b><b>PTS</b><b>REB</b><b>AST</b></div>
-      ${p.log.slice().reverse().map(g=>'<div class="td-row">'+g.map(v=>'<span>'+escape(v)+'</span>').join('')+'</div>').join('')}</details>`:'<small>Historical season averages only.</small>'}
-      <div class="td-rating">${live?'Provisional ':''}TPVI Classic · ${p.score == null?'Unranked':p.score.toFixed(2)}${p.rank?' · #'+Number(p.rank):''}</div>`;
+    const season = live ? escape(data.season) : p.year+'–'+String(p.year+1).slice(-2);
+    const date = new Date(data.through+'T00:00:00Z').toLocaleDateString('en-US',{timeZone:'UTC',month:'short',day:'numeric',year:'numeric'});
+    const games = live ? [...p.log].reverse() : [];
+    const table = (rows,title) => `<table><caption>${title}</caption>
+      <thead><tr>${['Date','Opp','MIN','PTS','REB','AST'].map(k=>'<th>'+k+'</th>').join('')}</tr></thead>
+      <tbody>${rows.map(([day,pts,reb,ast,opp,min])=>'<tr>'+[day.slice(5),opp??'—',min??'—',pts,reb,ast].map(v=>'<td>'+escape(v)+'</td>').join('')+'</tr>').join('')}</tbody></table>`;
+    card.innerHTML = `<header><button autofocus>Close ×</button>${escape(p.team)} · ${season}
+      <h2 id="td-player">${escape(p.name)}</h2></header>
+      <article><small>${live?'Season through '+date:'Best recorded Classic season'}</small>
+      <div class="stats">${['PPG','RPG','APG','GP'].map((k,i)=>`<div>${k}<span>${i===3?n:p.season[i].toFixed(1)}</span></div>`).join('')}</div>
+      ${live?`${table(games.slice(0,3),n>=3?'Last three appearances':'Recent appearances')}
+      <details open><summary>Season trends</summary>
+      <table class="trend"><thead><tr><th>Stat</th><th>Game log</th><th>Season</th><th>Last ${Math.min(n,5)}</th></tr></thead>
+      <tbody>${['PTS','REB','AST'].map((k,i)=>`<tr><th>${k}</th><td>${spark(p.log,i,p.season[i])}</td><td>${p.season[i].toFixed(1)}</td><td>${p.recent[i].toFixed(1)}</td></tr>`).join('')}</tbody></table>
+      <small>Orange marks recent games. Dashes show the average. Each row has its own scale.</small></details>
+      ${n>3?`<details><summary>All ${n} appearances</summary>${table(games,'Newest first')}</details>`:''}`:''}
+      <p>${live?'Season':'Historical'} Classic · ${p.score == null?'Unranked':p.score.toFixed(2)}${p.rank?' · #'+Number(p.rank):''}</p>
+      <small>${live?'Game log and photo via ESPN · Provisional ':''}TallData Classic</small></article>`;
     if (live && /^\d+$/.test(p.id)) {
       const photo = new Image();
       photo.alt = '';
+      photo.referrerPolicy = 'no-referrer';
       photo.onerror = () => photo.remove();
       photo.src = 'https://a.espncdn.com/i/headshots/nba/players/full/'+p.id+'.png';
-      card.prepend(photo);
+      card.querySelector('h2').before(photo);
     }
     card.showModal();
     card.scrollTop = 0;

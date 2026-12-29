@@ -13,13 +13,14 @@ def build(state, current):
     for game in games:
         seen = set()
         for team, rows in game["teams"].items():
+            opponent = next((t for t in game["teams"] if t != team), "—")
             for pid, name, minutes, pts, reb, ast, *_ in rows:
                 if pid in seen:
                     raise ValueError("Duplicate appearance")
                 seen.add(pid)
                 player = players.setdefault(pid, dict(log=[]))
                 player.update(name=name, team=team)
-                player["log"].append([game["date"], pts, reb, ast])
+                player["log"].append([game["date"], pts, reb, ast, opponent, minutes])
     for player in players.values():
         log = player["log"]
         for key, sample in [("season", log), ("recent", log[-5:])]:
