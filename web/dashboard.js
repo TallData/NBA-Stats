@@ -147,9 +147,11 @@ function view({seasons, careers, defense}) {
   }
   const tdi=active.hash==='#defense', career=active.hash==='#careers';
   const years=[...new Set(seasons.map(r=>r.year))].sort().reverse();
-  const coverage=[...new Set(defense.map(r=>r.season))].sort().reverse();
-  const out=tdi?panel('TallData Defensive Index','Compare defenders within one season. Eight factors, 2017–18 through 2020–21.',
-    select('Season','year',coverage.map(y=>[y,y]))+search,'Independent research / Beta'):
+  const tiers=[['Historical','Historical · 3 factors'],['Tracking','Tracking · 5 factors'],['On/off','Tracking + on/off · 6 factors'],['Full','Full TDI · 8 factors']];
+  const inTier = r=>(r.tier || 'Full')===value('tier');
+  let previousTier;
+  const out=tdi?panel('TallData Defensive Index','Compare players within one season and one model. Historical estimates begin in 1973–74. Full TDI requires matchup data.',
+    select('Model','tier',tiers)+select('Season','year',[])+search,'Independent research / Beta'):
     career?panel('Career leaders','Average requires five rated seasons. Prime uses five consecutive rated seasons.',
       select('Rank by','metric',metrics)+search):
     panel('The Best Seasons In NBA History','Compare 19,057 player-seasons from 1951–52 through 2025–26. TallData’s Player Value Index (TPVI) rates each player against the league that year.',
@@ -164,12 +166,21 @@ function view({seasons, careers, defense}) {
       rows=careers.filter(r=>r[key]).sort((a,b)=>a[key]-b[key]).map(r=>[r[key],r.player_name,
         metric==='peak'?season(r.peak_year):metric==='prime'?r.prime_start+'–'+String(+r.prime_start+5).slice(-2):r.seasons,score(r[metric])]);
     }else if(tdi){
-      rows=defense.filter(r=>r.season===value('year')).map(r=>[r.rank,r.player,r.pos,score(r.tdi),r]);
+      if(previousTier!==value('tier')){
+        const years=[...new Set(defense.filter(inTier).map(r=>r.season))].sort().reverse();
+        const selected=value('year');
+        const picker=document.getElementById('year');
+        picker.replaceChildren(...years.map(y=>new Option(y,y)));
+        if(years.includes(selected)) picker.value=selected;
+        previousTier=value('tier');
+      }
+      rows=defense.filter(r=>inTier(r)&&r.season===value('year')).map(r=>[r.rank,r.player,r.pos,score(r.tdi),r]);
     }else{
       const seen=new Set(), year=value('year'), peak=value('scope')==='peak';
       rows=seasons.filter(r=>(!year||r.year===year)&&(!peak||(!seen.has(r.playerID)&&seen.add(r.playerID))))
         .map((r,i)=>[i+1,r.player_name,season(r.year),score(r.hybrid),r]);
     }
+    const cohort=rows.length;
     const q=normalize(value('query'));
     if(q) rows=rows.filter(r=>normalize(r[1]+(r[1]==='Magic Johnson'?' Earvin Johnson':'')).includes(q));
     if(!rows.length){out.innerHTML='<p>No matching players. Try another name or filter.</p>';return;}
@@ -178,8 +189,9 @@ function view({seasons, careers, defense}) {
       '<div class="card"><div class="eyebrow">#'+rank+' / '+detail+(career&&['total','average'].includes(metric)?' seasons':'')+'</div><h3>'+escapeText(name)+'</h3><strong>'+n+'</strong></div>').join('')+'</div>';
     if(tdi){
       const r=rows[0][4];
+      out.insertAdjacentHTML('afterbegin','<p>'+escapeText(value('tier'))+' · '+cohort+' rated players · '+(r.tier?'Reduced model with rescaled weights. ':'Eight-factor beta. ')+'<a href="#methods">Coverage and limits</a></p>');
       out.innerHTML+='<details><summary style="cursor:pointer;padding:16px 0">'+escapeText(r.player)+' · defensive factors</summary>'+
-        Object.entries({events:'Steals and blocks',rebounding:'Defensive rebounding',suppression:'Shooting suppression',rim:'Rim protection',onoff:'On/off',team:'Team defense',versatility:'Versatility',difficulty:'Matchup difficulty'}).map(([k,v])=>'<div class="meter">'+v+' · '+score(r[k])+'<div class="track"><div style="width:'+Number(r[k])+'%"></div></div></div>').join('')+'</details>';
+        Object.entries({events:'Steals and blocks',rebounding:'Defensive rebounding',suppression:'Shooting suppression',rim:'Rim protection',onoff:'On/off',team:'Team defense',versatility:'Versatility',difficulty:'Matchup difficulty'}).filter(([k])=>r[k]!=null).map(([k,v])=>'<div class="meter">'+v+' · '+score(r[k])+'<div class="track"><div style="width:'+Number(r[k])+'%"></div></div></div>').join('')+'</details>';
     }
     const detail=tdi?'Pos':career?(metric==='prime'?'Years':metric==='peak'?'Season':'Years'):'Season';
     out.innerHTML+='<h3>'+rows.length.toLocaleString()+' results</h3><section></section><button>Show more</button>';

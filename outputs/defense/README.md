@@ -1,5 +1,23 @@
 # TallData Defensive Index · research version 0.1
 
+## Historical coverage study
+
+[Season coverage](coverage.csv) · [Reduced model ratings](history.csv)
+
+Compare within a season and model. The original eight-factor beta remains unchanged. These research variants retain the relative weights of included factors, dividing by their sum. They do not impute missing statistics.
+
+| Model | Seasons | Rated / eligible | Included factors | Agreement with full |
+|---|---|---:|---|---:|
+| Historical | 1973–74 to 2025–26 | 15,864 / 15,864 | Events, defensive rebounding, team | .611 |
+| Tracking | 2013–14 to 2025–26 | 4,137 / 4,669 | Historical plus rim and non-rim defense | .900 |
+| Tracking + on/off | 2013–14 to 2021–22 | 2,862 / 3,193 | Tracking plus defensive RAPTOR on/off | .980 |
+
+Agreement is pooled Spearman correlation across the same 1,252 overlapping player-seasons. Shared inputs inflate agreement. These are descriptive comparisons, not independent validation. Counts overlap across models. Historical coverage begins with recorded steals and blocks. The 2026–27 season is incomplete. Missing award records cannot establish absence of recognition.
+
+Run the pinned fetch script below, then `python scripts/defense_history.py INPUT_DIR` and `python tests/defense_history.py`.
+
+## Original eight-factor study
+
 [Season rankings and eight components](ratings.csv) · [Validation by season](validation.csv) · [Implementation](../../scripts/defensive_index.py)
 
 **Decision.** Prioritize defensive research and retain the existing TPVI candidates. These are experimental single-season ratings covering 1,252 of 1,413 eligible player-seasons in the four seasons with overlapping sources. Do not substitute zeros or extrapolate to other eras.

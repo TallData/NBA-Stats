@@ -26,6 +26,9 @@ data = dict(
     defense=load('defense/ratings', 'season player pos rank tdi events rebounding suppression rim onoff team versatility difficulty')
 )
 assert len(data['seasons']) == 19057 and len(data['defense']) == 1252
+history = load('defense/history','tier season player pos rank tdi events rebounding team suppression rim onoff')
+assert len(history) == 15864 + 4137 + 2862
+data['defense'].extend({k:v for k,v in row.items() if v} for row in history)
 stats = {(r['playerID'],r['year']):r for r in load('season_lines','playerID year tmID GP points rebounds assists')}
 assert len(stats) == len(data['seasons'])
 for row in data['seasons']:
