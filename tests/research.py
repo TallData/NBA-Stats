@@ -40,3 +40,12 @@ with TemporaryDirectory() as tmp:
             due = date >= "2027-03-01"
             assert (dest / "alien.html").exists() == due
             assert (dest / "index.html").read_text().count('href="alien.html"') == int(due)
+
+for date, mode, target in [('2027-03-08','photo','#kobe'),('2027-03-15','graph','#positions'),
+                          ('2027-04-26','photo','#lebron'),('2027-05-07','graph','pace.html')]:
+    page=render(date)
+    assert f'class="featured {mode}"><a href="{target}"' in page
+    assert page.count('href="'+target+'"')==1
+    if date>='2027-04-26':
+        assert page.count('class="archive"')==1
+        assert page.split('<aside>')[1].split('</aside>')[0].count('class="story"')==3

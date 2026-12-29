@@ -46,7 +46,55 @@ def render(day):
                 '<h3>' + re.search(r'<h1>([^<]+)</h1>', LAUNCH.read_text()).group(1) + '</h3>'
                 '<p>Explore the numbers behind a Christmas Day win in four charts.</p></a>')
         html = html.replace(marker, marker + card)
-    return html
+    return front_page(html,day)
+
+# Editorial artwork is explicit. Never infer the subject from incidental names.
+PORTRAITS = {"kobe":110, "wemby":5104157, "westbrook":3468, "curry":3975, "lebron":1966}
+
+def front_page(html, day):
+    """Select only from the articles that survived the release checks."""
+    if day < LAUNCH_DATE:
+        return html
+    stories = []
+    for key, date in sorted(DATES.items(), key=lambda pair:pair[1], reverse=True):
+        if date<=day:
+            title=re.search(f'<template id="{key}">.*?<h2>(.*?)</h2>',html,re.S)[1]
+            stories.append((key,'#'+key,title,date))
+    if day>=PACE_DATE:
+        stories.insert(0,('pace','pace.html','Did NBA players get better, or just faster?',PACE_DATE))
+    if 'href="alien.html"' in html:
+        stories.append(('alien','alien.html',re.search('<a class="story" href="alien.html">.*?<h3>(.*?)</h3>',html,re.S)[1],LAUNCH_DATE))
+    key,url,title,date=stories.pop(0)
+    def stamp(date):
+        return datetime.fromisoformat(date).strftime('%b %d, %Y')
+    def card(item):
+        _,link,name,day=item
+        return f'<a class="story" href="{link}"><small>{stamp(day)}</small><h3>{name}</h3></a>'
+    if key in PORTRAITS:
+        art=f'<img referrerpolicy="no-referrer" src="https://a.espncdn.com/i/headshots/nba/players/full/{PORTRAITS[key]}.png" alt="">'
+    elif key=='magic':
+        art='<img src="playmaker.svg" alt="">'
+    elif key=='positions':
+        art='<p>Chris Paul’s three-year peak rank</p>'+''.join(f'<div>{name} · #{n}<div style="background:#ff9256;height:10px;width:{n*2}%"></div></div>' for name,n in [('Classic',50),('By position',16)])
+    else:
+        import json
+        values=json.loads(re.search('const data=(.*)',Path('features/pace.html').read_text())[1])
+        points=' '.join(f'{i*20},{155-(r[1]-98)*6:.2f}' for i,r in enumerate(values))
+        art=f'''<p>Team points per 100 possessions</p>
+        <svg viewBox="0 0 500 180" role="img" aria-label="From {values[0][1]} in 2000–01 to {values[-1][1]} in 2025–26">
+        <path stroke="#ffffff44" d="M0 23H500M0 80H500M0 136H500"/>
+        <polyline fill="none" stroke="#ff9256" stroke-width="5" points="{points}"/>
+        <g fill="white" font-size="17"><text y="110">{values[0][1]}</text><text x="498" text-anchor="end" y="27">{values[-1][1]}</text>
+        <text y="176">2000–01</text><text text-anchor="end" x="500" y="176">2025–26</text></g></svg>'''
+    mode='photo' if key in PORTRAITS or key=='magic' else 'graph'
+    lead=f'''<article class="featured {mode}"><a href="{url}"><div class="eyebrow">Featured research · {stamp(date)}</div>
+    <h1>{title}</h1>{art}<span>Read the feature →</span></a></article>'''
+    cards=list(map(card,stories))
+    if len(cards)<3:
+        cards.append('<a class="story" href="nba.html#players"><small>Interactive</small><h3>LeBron vs. Jordan, Season by Season →</h3></a>')
+    sidebar='<aside><h2>More to explore</h2>'+''.join(cards[:3])+'</aside></div>'
+    rail='<h2 id="archive">More from TallData</h2><div class="archive">'+''.join(cards[3:])+'</div>' if len(cards)>3 else ''
+    return html[:html.index('<article class="lead">')]+lead+sidebar+rail+html[html.index('<section id="tools"'):]
 
 
 def publish(dest, day=None):
