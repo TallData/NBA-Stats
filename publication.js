@@ -223,3 +223,54 @@ function equalMinutes(){
   get('matchMinutes').onclick=()=>{stop();draw(2316)};
   draw(2316);
 }
+
+// Keep the archive in reading order, including when scripting or motion is off.
+function storyRail(rail) {
+  if (!rail || !rail.children.length) return;
+  const heading=document.getElementById('archive');
+  const controls=add(heading,'span','');
+  controls.className='rail-controls';
+  const count=add(controls,'span','');
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  let paused=motion.matches;
+  const prev=add(controls,'button','←');
+  const toggle=add(controls,'button',paused?'Play':'Pause');
+  const next=add(controls,'button','→');
+  prev.setAttribute('aria-label','Previous story');
+  next.setAttribute('aria-label','Next story');
+  rail.setAttribute('aria-label','More from TallData');
+  rail.setAttribute('role','region');
+  const step=()=>rail.children[1]?.offsetLeft-rail.children[0].offsetLeft || rail.clientWidth;
+  function update(){
+    controls.hidden=rail.scrollWidth<=rail.clientWidth+1;
+    const first=Math.round(rail.scrollLeft/step())+1;
+    const last=Math.min(rail.children.length,first+Math.round(rail.clientWidth/step())-1);
+    count.textContent=(first===last?first:first+'–'+last)+' / '+rail.children.length;
+  }
+  function move(direction){
+    const limit=rail.scrollWidth-rail.clientWidth;
+    let left=rail.scrollLeft+direction*step();
+    if(direction>0 && rail.scrollLeft>=limit-2) left=0;
+    if(direction<0 && rail.scrollLeft<=2) left=limit;
+    rail.scrollTo({left,behavior:motion.matches?'instant':'smooth'});
+  }
+  function pause(value){
+    paused=value;
+    toggle.textContent=paused?'Play':'Pause';
+  }
+  prev.onclick=()=>{pause(true);move(-1)};
+  next.onclick=()=>{pause(true);move(1)};
+  toggle.onclick=()=>pause(!paused);
+  motion.addEventListener('change',()=>pause(motion.matches));
+  rail.addEventListener('pointerdown',()=>pause(true));
+  rail.addEventListener('scroll',update,{passive:true});
+  new ResizeObserver(update).observe(rail);
+  update();
+  setInterval(()=>{
+    const rect=rail.getBoundingClientRect();
+    if(!paused && !controls.hidden && !document.hidden && !dialog.open &&
+       rect.top<innerHeight-60 && rect.bottom>60 && !rail.matches(':hover,:focus-within') &&
+       !heading.matches(':hover') && !controls.matches(':has(:focus-visible)')) move(1);
+  },6000);
+}
+storyRail(document.querySelector('.archive'));
