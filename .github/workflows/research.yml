@@ -20,6 +20,11 @@ jobs:
         with:
           ref: gh-pages
           path: site
+      - name: Restore launch feature from editorial draft when due
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/restore_launch.py
       - run: |
           python3 tests/research.py
           python3 scripts/research.py site
