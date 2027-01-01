@@ -107,7 +107,7 @@ def publish(dest, day=None):
 
     if day >= LAUNCH_DATE and LAUNCH.is_file():
         article("alien.html", LAUNCH.read_text())
-    else:
+    elif day < LAUNCH_DATE:
         (dest / "alien.html").unlink(missing_ok=True)
     print("Eastern publication date", day)
     if day >= PACE_DATE:

@@ -23,8 +23,11 @@ jobs:
       - name: Restore launch feature from editorial draft when due
         env:
           GH_TOKEN: ${{ github.token }}
+        id: restore
+        continue-on-error: true
         run: |
           python3 scripts/restore_launch.py
+
       - run: |
           python3 tests/research.py
           python3 scripts/research.py site
@@ -47,3 +50,6 @@ jobs:
           if ! curl -fsSL "https://talldata.github.io/NBA-Stats/?revision=$(git rev-parse HEAD)" | cmp - index.html; then
             gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
           fi
+      - name: Report missing launch file after publishing other due stories
+        if: steps.restore.outcome == 'failure'
+        run: exit 1

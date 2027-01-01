@@ -12,6 +12,12 @@ DIGEST = "dea612660386285157efccaa7a79d81936b5767a0d4e6ed23f24aaaaa4fca701"
 def restore(day):
     if day < LAUNCH_DATE:
         return
+    published = LAUNCH.parent.parent / "site" / "alien.html"
+    if published.is_file():
+        raw = published.read_bytes().replace(b'<script defer src="player-cards.js"></script>', b"")
+        if hashlib.sha256(raw).hexdigest() == DIGEST:
+            LAUNCH.write_bytes(raw)
+            return
     repo = os.environ["GITHUB_REPOSITORY"]
     releases = json.loads(subprocess.check_output(
         ["gh", "api", f"repos/{repo}/releases?per_page=100"]))
