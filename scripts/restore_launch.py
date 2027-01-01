@@ -1,4 +1,6 @@
 """Retrieve the approved article only on the release runner after its ET embargo."""
+import base64
+import gzip
 import hashlib
 import json
 import os
@@ -6,7 +8,7 @@ import subprocess
 
 from research import LAUNCH, LAUNCH_DATE, datetime, ZoneInfo
 
-DIGEST = "dea612660386285157efccaa7a79d81936b5767a0d4e6ed23f24aaaaa4fca701"
+DIGEST = "53c666606e04bfd2248b1007217b316ad82becf2462ffb0adbff9e444c21bd64"
 
 
 def restore(day):
@@ -19,14 +21,12 @@ def restore(day):
             LAUNCH.write_bytes(raw)
             return
     repo = os.environ["GITHUB_REPOSITORY"]
-    releases = json.loads(subprocess.check_output(
-        ["gh", "api", f"repos/{repo}/releases?per_page=100"]))
-    assets = [a for r in releases if r["draft"] and r["tag_name"] == "editorial-2027-03-01"
-              for a in r["assets"] if a["name"] == "alien.html"]
-    if len(assets) != 1:
-        raise RuntimeError("Expected one approved launch asset in the editorial draft")
-    data = subprocess.check_output(["gh", "api", "-H", "Accept: application/octet-stream",
-                                    f"repos/{repo}/releases/assets/{assets[0]['id']}"])
+    draft = json.loads(subprocess.check_output(
+        ["gh", "api", f"repos/{repo}/releases/506892287"]))
+    if not draft["draft"] or draft["id"] != 506892287:
+        raise RuntimeError("Expected private editorial draft")
+    archive = draft["body"].splitlines()[-1]
+    data = gzip.decompress(base64.b64decode(archive, validate=True))
     if hashlib.sha256(data).hexdigest() != DIGEST:
         raise ValueError("Unexpected launch asset")
     LAUNCH.write_bytes(data)
